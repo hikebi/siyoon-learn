@@ -1,4 +1,5 @@
 import { pixelAlphabet, pixelArt } from './pixelbolt-art.mjs'
+import { CHARACTER_PALETTE, getDefaultCharacterGrid } from './character-sprites.mjs'
 
 function rect(context, color, x, y, width, height) {
   context.fillStyle = color
@@ -136,12 +137,36 @@ export function buildVillage() {
   return sprite('village', 'island')
 }
 
+function renderCozyPlayer(pose) {
+  const key = 'cozy:' + pose
+  if (surfaces.has(key)) return surfaces.get(key)
+  const rows = getDefaultCharacterGrid(pose)
+  const { canvas, context } = pixelSurface(32, 32)
+  const pixels = context.createImageData(32, 32)
+  for (let y = 0; y < 32; y++) {
+    const row = rows[y]
+    for (let x = 0; x < 32; x++) {
+      const hex = CHARACTER_PALETTE[row[x]]
+      if (!hex) continue
+      const color = Number.parseInt(hex.slice(1), 16)
+      const offset = (y * 32 + x) * 4
+      pixels.data[offset] = color >>> 24
+      pixels.data[offset + 1] = (color >>> 16) & 255
+      pixels.data[offset + 2] = (color >>> 8) & 255
+      pixels.data[offset + 3] = color & 255
+    }
+  }
+  context.putImageData(pixels, 0, 0)
+  surfaces.set(key, canvas)
+  return canvas
+}
+
 export function playerFrame(walking, facing, time, appearance) {
   const idle = time % 3700 > 3590 ? 'blink' : ['idle', 'breathe'][Math.floor(time / 880) % 2]
   const phase = walking ? ['idle', 'step-a', 'idle', 'step-b'][Math.floor(time / 95) % 4] : idle
   const pose = facing + '-' + phase
   if (!appearance || (appearance.hair === 'braids' && appearance.outfit === 'explorer')) {
-    return sprite('player', pose)
+    return renderCozyPlayer(pose)
   }
   const { hair, outfit } = appearance
   const key = 'avatar:' + hair + ':' + outfit + ':' + pose
@@ -159,9 +184,9 @@ export function drawPlayer(context, player, walking, facing, time, appearance) {
   const x = Math.round(player.x)
   const y = Math.round(player.y)
   context.imageSmoothingEnabled = false
-  rect(context, '#324a4660', x - 10, y - 1, 20, 4)
-  rect(context, '#324a4660', x - 7, y + 3, 14, 1)
-  context.drawImage(playerFrame(walking, facing, time, appearance), x - 20, y - 37, 40, 40)
+  rect(context, 'rgba(58, 86, 78, 0.30)', x - 8, y - 2, 16, 4)
+  rect(context, 'rgba(58, 86, 78, 0.22)', x - 6, y + 2, 12, 1)
+  context.drawImage(playerFrame(walking, facing, time, appearance), x - 16, y - 29, 32, 32)
 }
 
 export function drawInterior(context, house, appearance) {

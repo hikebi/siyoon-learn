@@ -59,7 +59,7 @@ export function cameraFor(player, width, height) {
   const { x, y, width: mapWidth, height: mapHeight } = villageBounds
   return {
     x: Math.max(x, Math.min(player.x - visibleWidth / 2, x + mapWidth - visibleWidth)),
-    y: Math.max(y, Math.min(player.y - visibleHeight * 0.8, y + mapHeight - visibleHeight)),
+    y: Math.max(y, Math.min(player.y - visibleHeight * 0.58, y + mapHeight - visibleHeight)),
     zoom
   }
 }

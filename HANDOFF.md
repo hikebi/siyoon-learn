@@ -38,6 +38,8 @@
 | `game.mjs` | 입력, 카메라 업데이트, 화면 렌더링, 퀴즈 진행, 별 저장, 옷장 해금과 착용 |
 | `learning.mjs` | 과목별 문제, 집 위치, 맵 경계, 충돌과 카메라, 퀴즈 상태 함수 |
 | `art.mjs` | 픽셀 데이터의 Canvas 변환, 타일·마을·교실 렌더링, 캐릭터 레이어 합성 |
+| `character-sprites.mjs` | 32×32 파스텔 SD 기본 캐릭터(20프레임) 픽셀 그리드 및 팔레트 |
+| `docs/references/` | 고해상도 치비 도트 목표 스타일(`style-reference.png`) 및 시윤이 메인 시안(`siyoon-hires-hero.jpg`) |
 | `tools/draw-pixelbolt.mjs` | Pixelbolt 레시피 작성과 빌드. 마을·교실·캐릭터 프레임 생성 |
 | `tools/wardrobe-recipes.mjs` | 머리 앞·뒤 레이어와 복장 레시피 |
 | `pixelbolt-art.mjs` | 빌드된 픽셀 데이터. 레시피를 수정하고 다시 생성한다 |
@@ -62,6 +64,21 @@ node tools/draw-pixelbolt.mjs /path/to/Pixelbolt /tmp/siyoon-pixelbolt-recipes
 ```
 
 클라우드 시안은 `/workspace/generated_images`에 있다. 최신 복장 비교는 `pixelbolt-outfits-12.png`, 추가 헤어는 `pixelbolt-hairstyles-new.png`, 옷장 화면은 `pixelbolt-wardrobe-unlock.png`다. 그래픽 빌드 소스는 위 프로젝트 파일에 포함된다.
+
+## 최근 진행 현황 및 다음 작업 (2026-12-02 리디자인)
+
+### 완료된 1단계 작업
+- **메인 화면 풀스크린 리디자인** (`index.html`, `style.css`, `game.mjs`, `learning.mjs`): 태블릿 가로(`1180×820`) 풀스크린 마을 맵 + 반투명 파스텔 플로팅 HUD(상단 타이틀·과목별 별 뱃지·옷장 버튼, 하단 둥근 방향키·캐릭터 말풍선·골드 `들어가기` 버튼) 적용. 카메라 중심을 `0.58`로 조정.
+- **기본 캐릭터 32×32 코지 도트 개선** (`character-sprites.mjs`, `art.mjs`, `serve.mjs`): 동물의 숲·스타듀밸리 풍 코코아 플럼 외곽선 및 파스텔 민트 탐험복 20프레임 적용. (`npm test` 5/5 통과 확인)
+- **고해상도 치비 도트 목표 시안 확정**: 사용자가 원하는 최종 퀄리티(~96–128px급 고해상도 치비 도트)에 맞춰 [style-reference.png](docs/references/style-reference.png) 및 정면 시안 [siyoon-hires-hero.jpg](docs/references/siyoon-hires-hero.jpg) 생성·저장 완료.
+
+### 합의된 다음 방향 (옵션 B: 캐릭터 + 마을 배경 전체 고해상도 업그레이드)
+1. **고해상도 도트 에셋 제작 및 투명 PNG 추출 (`assets/`)**
+   - `docs/references/siyoon-hires-hero.jpg`를 흰 배경 제거·정제해 `assets/char-down.png`로 저장하고, 동일 스타일의 뒷면/좌/우 캐릭터(`char-up.png`, `char-left.png`, `char-right.png`), 과목별 집 3채(`house-korean.png`, `house-english.png`, `house-math.png`), 나무·꽃덤불·표지판(`tree-green.png`, `tree-peach.png`, `bush-flowers.png`, `signpost.png`) 생성. *(이전 작업 시 이미지 생성 서버 일시 503으로 정면 시안만 저장됨)*
+2. **2× 고해상도 마을 지형 & Y-정렬 렌더링 적용 (`serve.mjs`, `art.mjs`, `game.mjs`)**
+   - `PIXEL_SCALE = 2` 고해상도 Canvas 지형(`1408×880`) 및 Y-정렬로 집·나무·캐릭터 자연스럽게 배치, 걷기 바운스/숨쉬기 애니메이션 및 말풍선·교실 초상화 교체. `learning.mjs` 충돌 판정과 `npm test` 5/5 유지.
+3. **2단계 옷장 & 교실 퀴즈 UI/UX 통일**
+   - 옷장 헤어·복장 커스터마이징을 새 스타일에 맞춰 정리하고, 옷장 및 집 내부 퀴즈 모달 디자인·인터랙션을 풀스크린 파스텔 감성과 통일.
 
 ## 후속 작업에 참고할 현재 범위
 

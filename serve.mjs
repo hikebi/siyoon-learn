@@ -8,6 +8,7 @@ const files = new Map([
   ['/game.mjs', ['game.mjs', 'text/javascript']],
   ['/learning.mjs', ['learning.mjs', 'text/javascript']],
   ['/art.mjs', ['art.mjs', 'text/javascript']],
+  ['/character-sprites.mjs', ['character-sprites.mjs', 'text/javascript']],
   ['/pixelbolt-art.mjs', ['pixelbolt-art.mjs', 'text/javascript']],
 ])
 

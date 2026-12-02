@@ -3,17 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f9e9d7">
+  <meta name="theme-color" content="#5daeb8">
   <meta name="description" content="국어, 영어, 수학의 집을 찾아 별을 모으는 초등학교 2학년 학습 게임">
   <title>시윤이의 공부마을</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main class="site">
-    <header class="masthead">
-      <div class="identity">
-        <canvas id="brand-book" class="brand-icon" width="32" height="32" aria-hidden="true"></canvas>
-        <h1>시윤이의 공부마을</h1>
+    <section class="game" aria-label="공부마을 지도">
+      <div class="stage">
+        <canvas id="world" width="500" height="290" role="img" aria-label="분홍색 국어 집, 파란색 영어 집, 주황색 수학 집이 있는 마을 지도"></canvas>
+        <div id="map-labels" class="map-labels" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <header class="hud-top">
+      <div class="hud-left">
+        <div class="brand-pill">
+          <canvas id="brand-book" class="brand-icon" width="32" height="32" aria-hidden="true"></canvas>
+          <h1>시윤이의 공부마을</h1>
+        </div>
+        <aside class="mission" aria-label="과목별 별 획득 현황">
+          <ul id="mission-list"></ul>
+          <p id="mission-guide" class="mission-complete-badge" role="status" hidden>모든 별 완료!</p>
+        </aside>
       </div>
       <div class="mast-actions">
         <div class="score" aria-live="polite">
@@ -27,20 +40,8 @@
       </div>
     </header>
 
-    <div class="game-layout">
-      <section class="game" aria-label="공부마을 지도">
-        <div class="stage">
-          <canvas id="world" width="500" height="290" role="img" aria-label="분홍색 국어 집, 파란색 영어 집, 주황색 수학 집이 있는 마을 지도"></canvas>
-          <div id="map-labels" class="map-labels" aria-hidden="true"></div>
-        </div>
-      </section>
-
-      <aside class="mission" aria-label="과목별 별 획득 현황">
-        <p id="mission-guide" role="status" hidden>모든 집의 별을 모았어요!</p>
-        <ul id="mission-list"></ul>
-      </aside>
-
-      <section class="control-deck" aria-label="마을 조작">
+    <section class="hud-bottom" aria-label="마을 조작">
+      <div class="dpad-dock">
         <div class="dpad" aria-label="화면 방향키" role="group">
           <button class="up" type="button" data-direction="up" aria-label="위로 이동"><span class="arrow" aria-hidden="true"></span></button>
           <button class="left" type="button" data-direction="left" aria-label="왼쪽으로 이동"><span class="arrow" aria-hidden="true"></span></button>
@@ -48,15 +49,22 @@
           <button class="right" type="button" data-direction="right" aria-label="오른쪽으로 이동"><span class="arrow" aria-hidden="true"></span></button>
           <button class="down" type="button" data-direction="down" aria-label="아래로 이동"><span class="arrow" aria-hidden="true"></span></button>
         </div>
-        <div class="guide-area">
-          <canvas id="guide-avatar" width="28" height="43" aria-hidden="true"></canvas>
-          <p id="guide" role="status">방향키로 집 앞까지 이동해 보세요.</p>
+      </div>
+
+      <div class="guide-pill guide-area">
+        <div class="guide-avatar-frame">
+          <canvas id="guide-avatar" width="32" height="32" aria-hidden="true"></canvas>
         </div>
-        <div class="action-area">
-          <button type="button" id="enter" class="enter" aria-describedby="guide" disabled><span class="door-icon" aria-hidden="true"></span>들어가기</button>
-        </div>
-      </section>
-    </div>
+        <p id="guide" role="status">방향키로 집 앞까지 걸어가 볼까요?</p>
+      </div>
+
+      <div class="action-dock action-area">
+        <button type="button" id="enter" class="enter" aria-describedby="guide" disabled>
+          <span class="door-icon" aria-hidden="true"></span>
+          <span>들어가기</span>
+        </button>
+      </div>
+    </section>
   </main>
 
   <dialog id="room" class="room" aria-labelledby="room-title">
@@ -70,6 +78,7 @@
       </div>
     </div>
   </dialog>
+
   <dialog id="wardrobe" class="wardrobe" aria-labelledby="wardrobe-title">
     <header class="wardrobe-header">
       <div><h2 id="wardrobe-title">시윤이의 옷장</h2><p id="wardrobe-progress" aria-live="polite"></p></div>

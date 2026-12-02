@@ -34,7 +34,10 @@ const guide = byId('guide')
 const scoreStars = [...document.querySelectorAll('.score-stars .pixel-star')]
 const directionButtons = [...document.querySelectorAll('[data-direction]')]
 const directions = { up: [0,-1], down: [0,1], left: [-1,0], right: [1,0] }
-const arrowKey = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' }
+const arrowKey = {
+  ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
+  w: 'up', W: 'up', s: 'down', S: 'down', a: 'left', A: 'left', d: 'right', D: 'right'
+}
 const icons = { korean: '가', english: 'A', math: '+' }
 const colors = { korean: ['#f7dce0', '#823d52'], english: ['#dceafa', '#315980'], math: ['#f9e7c9', '#7c491f'] }
 const starKey = id => 'siyoon-learn-star:' + id
@@ -116,11 +119,27 @@ function drawWardrobePortrait(canvas, selection) {
   preview.drawImage(playerFrame(false, 'down', 0, selection), 0, 0)
 }
 
+function resizeWorld() {
+  const stage = world.parentElement
+  if (!stage) return
+  const rect = stage.getBoundingClientRect()
+  if (!rect.width || !rect.height) return
+  const targetHeight = Math.max(240, Math.min(360, Math.round(rect.height * 0.42)))
+  const targetWidth = Math.max(220, Math.min(640, Math.round(targetHeight * rect.width / rect.height)))
+  if (world.width !== targetWidth || world.height !== targetHeight) {
+    world.width = targetWidth
+    world.height = targetHeight
+    context.imageSmoothingEnabled = false
+    camera = cameraFor(player, world.width, world.height)
+  }
+}
+
 function updateGuideAvatar() {
   const canvas = byId('guide-avatar')
   const preview = canvas.getContext('2d')
+  preview.imageSmoothingEnabled = false
   preview.clearRect(0, 0, canvas.width, canvas.height)
-  drawPlayer(preview, { x: 14, y: 39 }, false, 'down', 0, appearance)
+  preview.drawImage(playerFrame(false, 'down', 0, appearance), 0, 0)
 }
 
 function renderWardrobe() {
@@ -196,21 +215,25 @@ function syncDoor() {
   if (door) {
     missionRows.get(door.id).row.setAttribute('aria-current', 'location')
     mapLabels.get(door.id).classList.add('nearby')
-    guide.textContent = door.name + '에 들어갈 수 있어요.'
+    guide.textContent = door.name + '에 들어갈 수 있어요!'
   } else {
-    guide.textContent = '방향키로 집 앞까지 이동해 보세요.'
+    guide.textContent = '방향키로 집 앞까지 걸어가 볼까요?'
   }
 }
 
 function drawDoor(time) {
   if (!door) return
-  const pulse = Math.floor(time / 260) % 2
-  const x = door.x
-  const y = door.y + 10 + pulse
-  context.fillStyle = '#7e5b3d'
-  context.fillRect(x - 10, y - 1, 20, 7)
-  context.fillStyle = '#ffed9e'
-  context.fillRect(x - 9, y, 18, 5)
+  const bob = Math.round(Math.sin(time / 220) * 1.5)
+  const x = Math.round(door.x)
+  const y = Math.round(door.y + 11 + bob)
+  context.fillStyle = 'rgba(255, 232, 128, 0.35)'
+  context.fillRect(x - 11, door.y + 7, 22, 9)
+  context.fillStyle = '#9e5a1d'
+  context.fillRect(x - 9, y - 1, 18, 7)
+  context.fillStyle = '#ffe580'
+  context.fillRect(x - 8, y, 16, 5)
+  context.fillStyle = '#fff9d6'
+  context.fillRect(x - 6, y + 1, 12, 2)
 }
 
 function steer(direction, distance) {
@@ -256,7 +279,7 @@ function frame(time) {
   drawPlayer(context, player, walking && !reducedMotion.matches, facing, reducedMotion.matches ? 0 : time, appearance)
   for (const house of houses) {
     const label = mapLabels.get(house.id)
-    const position = worldToView({ x: house.x, y: house.y - 56 }, camera)
+    const position = worldToView({ x: house.x, y: house.y - 42 }, camera)
     label.style.left = (position.x * 100 / world.width) + '%'
     label.style.top = (position.y * 100 / world.height) + '%'
   }
@@ -456,6 +479,11 @@ for (const button of filters) {
     renderWardrobe()
   })
 }
+resizeWorld()
+if (typeof ResizeObserver === 'function' && world.parentElement) {
+  new ResizeObserver(resizeWorld).observe(world.parentElement)
+}
+window.addEventListener('resize', resizeWorld)
 updateProgress()
 syncDoor()
 refreshButtons()
