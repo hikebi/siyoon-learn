@@ -53,7 +53,7 @@
 
       <div class="guide-pill guide-area">
         <div class="guide-avatar-frame">
-          <canvas id="guide-avatar" width="32" height="32" aria-hidden="true"></canvas>
+          <canvas id="guide-avatar" width="128" height="128" aria-hidden="true"></canvas>
         </div>
         <p id="guide" role="status">방향키로 집 앞까지 걸어가 볼까요?</p>
       </div>
@@ -86,13 +86,14 @@
     </header>
     <div class="wardrobe-body">
       <div class="wardrobe-preview">
-        <canvas id="wardrobe-avatar" width="32" height="32" aria-hidden="true"></canvas>
+        <canvas id="wardrobe-avatar" width="128" height="128" aria-hidden="true"></canvas>
         <p id="wardrobe-wearing" aria-live="polite"></p>
       </div>
       <div>
         <div class="wardrobe-filters" role="group" aria-label="꾸미기 종류">
           <button type="button" data-wardrobe-kind="hair" aria-pressed="true">머리</button>
           <button type="button" data-wardrobe-kind="outfit" aria-pressed="false">복장</button>
+          <button type="button" data-wardrobe-kind="glasses" aria-pressed="false">안경</button>
         </div>
         <ul id="wardrobe-items" class="wardrobe-items" aria-label="옷장 아이템"></ul>
       </div>

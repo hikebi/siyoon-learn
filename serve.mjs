@@ -15,6 +15,17 @@ const files = new Map([
 const port = Number(process.env.PORT || 3000)
 createServer(async (request, response) => {
   const path = request.url.split('?')[0]
+  const assetMatch = path.match(/^\/assets\/([a-z0-9-]+)\.png$/)
+  if (assetMatch) {
+    try {
+      const asset = await readFile(new URL('assets/' + assetMatch[1] + '.png', import.meta.url))
+      response.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-cache' })
+      response.end(asset)
+    } catch {
+      response.writeHead(404).end()
+    }
+    return
+  }
   const file = files.get(path)
   if (!file) {
     response.writeHead(path === '/favicon.ico' ? 204 : 404).end()

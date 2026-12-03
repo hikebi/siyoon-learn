@@ -479,8 +479,9 @@ h1 {
 }
 
 #guide-avatar {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 
 #guide {
@@ -633,7 +634,7 @@ h1 {
   font-size: .83rem;
   font-weight: 750;
 }
-.wardrobe-preview canvas { width: min(100%, 128px); height: auto; aspect-ratio: 1; }
+.wardrobe-preview canvas { width: min(100%, 144px); height: auto; aspect-ratio: 1; }
 .wardrobe-filters { display: flex; gap: 6px; margin-bottom: 9px; }
 .wardrobe-filters button {
   min-height: 44px;
@@ -663,7 +664,7 @@ h1 {
 }
 .wardrobe-item[aria-pressed="true"] { border-color: #487e6b; background: #dcebdc; }
 .wardrobe-item:disabled { background: #f3e8dc; color: #735763; cursor: default; }
-.wardrobe-item canvas { width: 54px; height: 54px; }
+.wardrobe-item canvas { width: 68px; height: 68px; }
 .wardrobe-item:disabled canvas { opacity: .68; }
 .wardrobe-item small { color: inherit; font-size: .72rem; font-weight: 650; }
 

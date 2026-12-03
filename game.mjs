@@ -1,5 +1,5 @@
 import { advanceQuiz, cameraFor, chooseAnswer, houses, movePlayer, nearbyHouse, spawn, startQuiz, viewToWorld, villageBounds, worldToView } from './learning.mjs'
-import { buildVillage, drawInterior, drawPlayer, drawUiGraphics, playerFrame } from './art.mjs'
+import { buildVillage, drawInterior, drawPlayer, drawPortrait, drawUiGraphics, drawVillageScene, onArtReady } from './art.mjs'
 
 const byId = id => document.getElementById(id)
 const world = byId('world')
@@ -27,6 +27,14 @@ const catalog = {
     ['raincoat', '노란 비옷', 1], ['sporty', '줄무늬 운동복', 1], ['school', '학교 교복', 1], ['denim', '청 멜빵바지', 1],
     ['dress', '보라 원피스', 2], ['winter', '겨울 패딩', 2], ['baker', '제빵사 앞치마', 2], ['gardener', '정원사 작업복', 2],
     ['cape', '별빛 망토', 3], ['artist', '화가 작업복', 3], ['space', '우주 탐험복', 3]
+  ],
+  glasses: [
+    ['none', '안경 없음', 0],
+    ['round', '동글이 뿔테', 0],
+    ['pink', '분홍 안경', 0],
+    ['gold', '금테 동글이', 1],
+    ['mint', '민트 뿔테', 2],
+    ['star', '별빛 안경', 3]
   ]
 }
 const quizPanel = byId('quiz')
@@ -45,8 +53,10 @@ const activePointers = new Map()
 const activeKeys = new Set()
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const PIXEL_SCALE = 2
+let viewSize = { width: 500, height: 290 }
 let player = { ...spawn }
-let camera = cameraFor(player, world.width, world.height)
+let camera = cameraFor(player, viewSize.width, viewSize.height)
 let facing = 'down'
 let door
 let quiz
@@ -113,10 +123,7 @@ for (const house of houses) {
 }
 
 function drawWardrobePortrait(canvas, selection) {
-  const preview = canvas.getContext('2d')
-  preview.imageSmoothingEnabled = false
-  preview.clearRect(0, 0, canvas.width, canvas.height)
-  preview.drawImage(playerFrame(false, 'down', 0, selection), 0, 0)
+  drawPortrait(canvas, selection)
 }
 
 function resizeWorld() {
@@ -126,20 +133,19 @@ function resizeWorld() {
   if (!rect.width || !rect.height) return
   const targetHeight = Math.max(240, Math.min(360, Math.round(rect.height * 0.42)))
   const targetWidth = Math.max(220, Math.min(640, Math.round(targetHeight * rect.width / rect.height)))
-  if (world.width !== targetWidth || world.height !== targetHeight) {
-    world.width = targetWidth
-    world.height = targetHeight
+  const pixelWidth = targetWidth * PIXEL_SCALE
+  const pixelHeight = targetHeight * PIXEL_SCALE
+  if (world.width !== pixelWidth || world.height !== pixelHeight || viewSize.width !== targetWidth || viewSize.height !== targetHeight) {
+    viewSize = { width: targetWidth, height: targetHeight }
+    world.width = pixelWidth
+    world.height = pixelHeight
     context.imageSmoothingEnabled = false
-    camera = cameraFor(player, world.width, world.height)
+    camera = cameraFor(player, viewSize.width, viewSize.height)
   }
 }
 
 function updateGuideAvatar() {
-  const canvas = byId('guide-avatar')
-  const preview = canvas.getContext('2d')
-  preview.imageSmoothingEnabled = false
-  preview.clearRect(0, 0, canvas.width, canvas.height)
-  preview.drawImage(playerFrame(false, 'down', 0, appearance), 0, 0)
+  drawPortrait(byId('guide-avatar'), appearance)
 }
 
 function renderWardrobe() {
@@ -147,8 +153,10 @@ function renderWardrobe() {
   byId('wardrobe-progress').textContent = '모은 별 ' + stars + ' / ' + houses.length +
     (stars === houses.length ? ' · 모든 아이템이 열렸어요!' : ' · 별이 쌓이면 아이템이 열려요.')
   drawWardrobePortrait(byId('wardrobe-avatar'), appearance)
-  byId('wardrobe-wearing').textContent = Object.entries(appearance).map(([kind, id]) =>
-    catalog[kind].find(([item]) => item === id)[1]).join(' · ')
+  byId('wardrobe-wearing').textContent = Object.entries(appearance)
+    .filter(([kind, id]) => !(kind === 'glasses' && id === 'none'))
+    .map(([kind, id]) => catalog[kind].find(([item]) => item === id)[1])
+    .join(' · ')
 
   const list = byId('wardrobe-items')
   const focused = list.contains(document.activeElement) ? document.activeElement.dataset.item : undefined
@@ -162,7 +170,7 @@ function renderWardrobe() {
     button.disabled = locked
     button.setAttribute('aria-pressed', selected)
     const portrait = element('canvas')
-    portrait.width = portrait.height = 32
+    portrait.width = portrait.height = 128
     portrait.setAttribute('aria-hidden', 'true')
     drawWardrobePortrait(portrait, { ...appearance, [wardrobeKind]: id })
     const status = locked ? '별 ' + (threshold - stars) + '개 더' : selected ? '착용 중' : '착용하기'
@@ -221,21 +229,6 @@ function syncDoor() {
   }
 }
 
-function drawDoor(time) {
-  if (!door) return
-  const bob = Math.round(Math.sin(time / 220) * 1.5)
-  const x = Math.round(door.x)
-  const y = Math.round(door.y + 11 + bob)
-  context.fillStyle = 'rgba(255, 232, 128, 0.35)'
-  context.fillRect(x - 11, door.y + 7, 22, 9)
-  context.fillStyle = '#9e5a1d'
-  context.fillRect(x - 9, y - 1, 18, 7)
-  context.fillStyle = '#ffe580'
-  context.fillRect(x - 8, y, 16, 5)
-  context.fillStyle = '#fff9d6'
-  context.fillRect(x - 6, y + 1, 12, 2)
-}
-
 function steer(direction, distance) {
   const [x, y] = directions[direction]
   facing = direction
@@ -264,7 +257,7 @@ function frame(time) {
   const previous = player
   if (moving && !modalOpen()) steer(moving, elapsed * .086)
   const walking = previous.x !== player.x || previous.y !== player.y
-  const target = cameraFor(player, world.width, world.height)
+  const target = cameraFor(player, viewSize.width, viewSize.height)
   if (reducedMotion.matches) {
     camera = target
   } else {
@@ -273,15 +266,14 @@ function frame(time) {
     camera.y = Math.abs(target.y - camera.y) < .1 ? target.y : camera.y + (target.y - camera.y) * blend
   }
   const { zoom } = camera
-  context.setTransform(zoom, 0, 0, zoom, -camera.x * zoom, -camera.y * zoom)
-  context.drawImage(village, villageBounds.x, villageBounds.y)
-  drawDoor(time)
-  drawPlayer(context, player, walking && !reducedMotion.matches, facing, reducedMotion.matches ? 0 : time, appearance)
+  const scale = zoom * PIXEL_SCALE
+  context.setTransform(scale, 0, 0, scale, -camera.x * scale, -camera.y * scale)
+  drawVillageScene(context, village, player, walking && !reducedMotion.matches, facing, reducedMotion.matches ? 0 : time, appearance, door)
   for (const house of houses) {
     const label = mapLabels.get(house.id)
-    const position = worldToView({ x: house.x, y: house.y - 42 }, camera)
-    label.style.left = (position.x * 100 / world.width) + '%'
-    label.style.top = (position.y * 100 / world.height) + '%'
+    const position = worldToView({ x: house.x + 8, y: house.y - 62 }, camera)
+    label.style.left = (position.x * 100 / viewSize.width) + '%'
+    label.style.top = (position.y * 100 / viewSize.height) + '%'
   }
   requestAnimationFrame(frame)
 }
@@ -441,8 +433,8 @@ function enterOnDoorTap(event) {
   if (!door) return
   const bounds = world.getBoundingClientRect()
   const { x, y } = viewToWorld({
-    x: (event.clientX - bounds.left) * world.width / bounds.width,
-    y: (event.clientY - bounds.top) * world.height / bounds.height
+    x: (event.clientX - bounds.left) * viewSize.width / bounds.width,
+    y: (event.clientY - bounds.top) * viewSize.height / bounds.height
   }, camera)
   if (Math.abs(x - door.x) <= 16 && y >= door.y - 29 && y <= door.y + 12) enterHouse()
 }
@@ -479,6 +471,11 @@ for (const button of filters) {
     renderWardrobe()
   })
 }
+onArtReady(() => {
+  updateGuideAvatar()
+  if (wardrobe.open) renderWardrobe()
+  if (room.open && quiz?.house) drawInterior(byId('interior').getContext('2d'), quiz.house, appearance)
+})
 resizeWorld()
 if (typeof ResizeObserver === 'function' && world.parentElement) {
   new ResizeObserver(resizeWorld).observe(world.parentElement)
