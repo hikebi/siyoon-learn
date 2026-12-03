@@ -26,6 +26,17 @@ createServer(async (request, response) => {
     }
     return
   }
+  const questionMatch = path.match(/^\/questions\/([a-z0-9-]+)\.json$/)
+  if (questionMatch) {
+    try {
+      const asset = await readFile(new URL('questions/' + questionMatch[1] + '.json', import.meta.url))
+      response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' })
+      response.end(asset)
+    } catch {
+      response.writeHead(404).end()
+    }
+    return
+  }
   const file = files.get(path)
   if (!file) {
     response.writeHead(path === '/favicon.ico' ? 204 : 404).end()

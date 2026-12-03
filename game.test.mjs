@@ -61,3 +61,45 @@ test('the trails extend west and south past the old island boundary', async () =
   assert.deepEqual(movePlayer({ x: 14, y: 170 }, -14, 0), { x: 0, y: 170 })
   assert.deepEqual(movePlayer({ x: 246, y: 282 }, 0, 14), { x: 246, y: 296 })
 })
+
+test('random question draws never repeat previously used questions and cover all 180 bank items', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { houses, drawQuizQuestions, questionKey, startQuiz, chooseAnswer, advanceQuiz } = await import('./learning.mjs')
+
+  let seed = 42
+  const deterministicRandom = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return seed / 0x100000000
+  }
+
+  for (const house of houses) {
+    const bank = JSON.parse(readFileSync(new URL('./questions/' + house.id + '.json', import.meta.url), 'utf8'))
+    assert.equal(bank.length, 60)
+    const used = new Set()
+    for (let round = 0; round < 12; round++) {
+      const { selected, remainingCount } = drawQuizQuestions(bank, used, 5, deterministicRandom)
+      assert.equal(selected.length, 5)
+      assert.equal(remainingCount, 60 - (round + 1) * 5)
+      for (const item of selected) {
+        const key = questionKey(item)
+        assert.ok(key)
+        assert.equal(used.has(key), false, 'question should never repeat: ' + key)
+        assert.ok(item.options.includes(item.answer))
+        used.add(key)
+      }
+      if (round === 0) {
+        let quiz = startQuiz(house, selected)
+        for (const item of selected) {
+          quiz = chooseAnswer(quiz, item.answer)
+          assert.equal(quiz.correct, true)
+          quiz = advanceQuiz(quiz)
+        }
+        assert.equal(quiz.finished, true)
+      }
+    }
+    assert.equal(used.size, 60)
+    const exhausted = drawQuizQuestions(bank, used, 5, deterministicRandom)
+    assert.equal(exhausted.selected.length, 0)
+    assert.equal(exhausted.remainingCount, 0)
+  }
+})

@@ -95,19 +95,39 @@ export function movePlayer(player, dx, dy) {
   return { x, y }
 }
 
-export function startQuiz(house) {
-  return { house, index: 0, choice: null, correct: false, finished: false }
+export function questionKey(item) {
+  return item?.id ?? item?.prompt ?? ''
+}
+
+export function drawQuizQuestions(pool, usedIds = new Set(), count = 5, random = Math.random) {
+  const seen = usedIds instanceof Set ? usedIds : new Set(usedIds)
+  const unseen = pool.filter(item => !seen.has(questionKey(item)))
+  for (let index = unseen.length - 1; index > 0; index--) {
+    const swap = Math.floor(random() * (index + 1))
+    ;[unseen[index], unseen[swap]] = [unseen[swap], unseen[index]]
+  }
+  const selected = unseen.slice(0, count)
+  return {
+    selected,
+    remainingCount: unseen.length - selected.length
+  }
+}
+
+export function startQuiz(house, questions = house.questions) {
+  return { house, questions, index: 0, choice: null, correct: false, finished: questions.length === 0 }
 }
 
 export function chooseAnswer(quiz, choice) {
   if (quiz.correct || quiz.finished) return quiz
-  const question = quiz.house.questions[quiz.index]
-  if (!question.options.includes(choice)) return quiz
+  const list = quiz.questions ?? quiz.house.questions
+  const question = list[quiz.index]
+  if (!question || !question.options.includes(choice)) return quiz
   return { ...quiz, choice, correct: choice === question.answer }
 }
 
 export function advanceQuiz(quiz) {
   if (!quiz.correct || quiz.finished) return quiz
-  if (quiz.index === quiz.house.questions.length - 1) return { ...quiz, finished: true }
+  const list = quiz.questions ?? quiz.house.questions
+  if (quiz.index === list.length - 1) return { ...quiz, finished: true }
   return { ...quiz, index: quiz.index + 1, choice: null, correct: false }
 }
