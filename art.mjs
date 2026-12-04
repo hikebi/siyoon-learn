@@ -25,14 +25,25 @@ const GLASSES_COLORS = {
   mint: '#62cfb4',
   star: '#4f62a8'
 }
+const WALK_BODY_OUTFITS = ['explorer']
+const HAIR_4DIR_IDS = [
+  'braids', 'bob', 'ponytail', 'pixie', 'tucked',
+  'lowtwins', 'bun', 'waves', 'doubles', 'straight',
+  'headband', 'sidebraid', 'bubble'
+]
 const outfitImages = new Map()
 const bodyImages = new Map()
 const hairFrontImages = new Map()
 const hairBackImages = new Map()
 const hairOverImages = new Map()
+const hairUpImages = new Map()
+const hairSideImages = new Map()
+const walkBodyImages = new Map()
 const glassesImages = new Map()
+const glassesSideImages = new Map()
 const villageImages = new Map()
 const artListeners = new Set()
+let walkExplorerImg = null
 
 if (typeof Image !== 'undefined') {
   const notifyReady = () => {
@@ -44,18 +55,30 @@ if (typeof Image !== 'undefined') {
     img.src = path
     map.set(id, img)
   }
+  walkExplorerImg = new Image()
+  walkExplorerImg.addEventListener('load', notifyReady)
+  walkExplorerImg.src = '/assets/walk-explorer-braids.png'
   for (const id of OUTFIT_IDS) {
     loadAsset(outfitImages, id, '/assets/outfit-' + id + '.png')
     loadAsset(bodyImages, id, '/assets/body-' + id + '.png')
   }
+  for (const id of WALK_BODY_OUTFITS) {
+    loadAsset(walkBodyImages, id, '/assets/walk-body-' + id + '.png')
+  }
+  loadAsset(hairFrontImages, 'braids', '/assets/hair-braids-front.png')
   loadAsset(hairOverImages, 'braids', '/assets/hair-braids-over.png')
   for (const id of HAIR_IDS) {
     loadAsset(hairFrontImages, id, '/assets/hair-' + id + '-front.png')
     loadAsset(hairBackImages, id, '/assets/hair-' + id + '-back.png')
     loadAsset(hairOverImages, id, '/assets/hair-' + id + '-over.png')
   }
+  for (const id of HAIR_4DIR_IDS) {
+    loadAsset(hairUpImages, id, '/assets/hair-' + id + '-up.png')
+    loadAsset(hairSideImages, id, '/assets/hair-' + id + '-side.png')
+  }
   for (const id of GLASSES_IDS) {
     loadAsset(glassesImages, id, '/assets/glasses-' + id + '.png')
+    loadAsset(glassesSideImages, id, '/assets/glasses-' + id + '-side.png')
   }
   for (const id of VILLAGE_ASSET_IDS) {
     loadAsset(villageImages, id, '/assets/' + id + '.png')
@@ -715,7 +738,10 @@ export function drawVillageScene(context, villageCanvas, player, walking, facing
 
   renderables.push({
     sortY: player.y,
-    draw: () => drawPlayer(context, player, walking, facing, time, appearance)
+    draw: () => {
+      updateAndDrawFootPuffs(context, player, walking, facing, time)
+      drawPlayer(context, player, walking, facing, time, appearance)
+    }
   })
 
   renderables.sort((a, b) => a.sortY - b.sortY)
@@ -780,28 +806,214 @@ export function drawPortrait(canvas, appearance) {
   }
 }
 
+const WALK_CYCLE_COLS = [0, 1, 2, 1]
+const WALK_DOWN_GLASSES_OFFSET = [[1, 2], [0, -1], [1, 2]]
+const WALK_RIGHT_EYE_X = [75, 74, 75]
+
+const footPuffs = []
+let lastStepSign = 0
+
+function updateAndDrawFootPuffs(context, player, walking, facing, time) {
+  if (time <= 0) return
+  if (walking) {
+    const stride = Math.sin(time / 115)
+    const sign = stride >= 0 ? 1 : -1
+    if (lastStepSign !== 0 && sign !== lastStepSign) {
+      const backX = facing === 'left' ? 5 : facing === 'right' ? -5 : sign * 3.5
+      const backY = facing === 'up' ? 2.5 : facing === 'down' ? -1.5 : 0.5
+      footPuffs.push(
+        { x: player.x + backX, y: player.y - 1 + backY, vx: backX * 0.008, vy: -0.018, born: time, life: 380, size: 2.2 },
+        { x: player.x + backX * 0.55, y: player.y + backY, vx: backX * 0.004, vy: -0.012, born: time, life: 300, size: 1.5 }
+      )
+      while (footPuffs.length > 14) footPuffs.shift()
+    }
+    lastStepSign = sign
+  } else {
+    lastStepSign = 0
+  }
+
+  for (let i = footPuffs.length - 1; i >= 0; i--) {
+    const puff = footPuffs[i]
+    const age = time - puff.born
+    if (age < 0 || age >= puff.life) {
+      footPuffs.splice(i, 1)
+      continue
+    }
+    const t = age / puff.life
+    const px = puff.x + puff.vx * age
+    const py = puff.y + puff.vy * age
+    const r = puff.size * (1 - t * 0.35)
+    context.fillStyle = `rgba(255, 246, 224, ${(0.68 * (1 - t)).toFixed(2)})`
+    context.beginPath()
+    context.arc(px, py, r, 0, Math.PI * 2)
+    context.fill()
+  }
+}
+
+function drawEyeBlink(context, hair) {
+  context.fillStyle = '#fedcc6'
+  context.fillRect(72, 36, 7, 7)
+  context.fillRect(73, 43, 5, 1)
+  if (hair !== 'bob') {
+    context.fillRect(55, 36, 8, 7)
+    context.fillRect(57, 43, 5, 1)
+  }
+  context.fillStyle = '#4b2b23'
+  context.fillRect(72, 39, 1, 1)
+  context.fillRect(73, 40, 5, 1)
+  context.fillRect(78, 39, 1, 1)
+  if (hair !== 'bob') {
+    context.fillRect(55, 39, 1, 1)
+    context.fillRect(56, 40, 6, 1)
+    context.fillRect(62, 39, 1, 1)
+  }
+}
+
+function drawSideWalkGlasses(context, glassesId, col) {
+  const frameColor = GLASSES_COLORS[glassesId]
+  if (!frameColor) return
+  const ex = WALK_RIGHT_EYE_X[col] ?? 75
+  const lx = ex - 5
+  const ly = 35
+  // Dark outer frame & translucent tinted lens + temple arm
+  context.fillStyle = '#3c2420'
+  context.fillRect(lx - 7, ly + 3, 7, 3)
+  context.fillRect(lx, ly, 10, 10)
+  context.fillStyle = frameColor
+  context.fillRect(lx - 6, ly + 4, 6, 1)
+  context.fillRect(lx + 1, ly + 1, 8, 8)
+  context.fillStyle = 'rgba(240, 250, 255, 0.35)'
+  context.fillRect(lx + 2, ly + 2, 6, 6)
+}
+
 export function drawPlayer(context, player, walking, facing, time, appearance) {
   const x = Math.round(player.x)
   const y = Math.round(player.y)
   context.imageSmoothingEnabled = false
-  rect(context, 'rgba(58, 86, 78, 0.30)', x - 8, y - 2, 16, 4)
-  rect(context, 'rgba(58, 86, 78, 0.22)', x - 6, y + 2, 12, 1)
+  const hair = appearance?.hair ?? 'braids'
+  const outfit = appearance?.outfit ?? 'explorer'
+  const glassesId = appearance?.glasses && appearance.glasses !== 'none' ? appearance.glasses : null
+  const glassesImg = glassesId && isLoaded(glassesImages.get(glassesId)) ? glassesImages.get(glassesId) : null
+  const glassesSideImg = glassesId && isLoaded(glassesSideImages.get(glassesId)) ? glassesSideImages.get(glassesId) : null
+  const overImg = glassesImg && isLoaded(hairOverImages.get(hair)) ? hairOverImages.get(hair) : null
+
+  if (hair === 'braids' && outfit === 'explorer' && isLoaded(walkExplorerImg)) {
+    const row = facing === 'up' ? 1 : (facing === 'right' || facing === 'left') ? 2 : 0
+    const flipX = facing === 'left' ? -1 : 1
+    const col = walking && time > 0 ? WALK_CYCLE_COLS[Math.floor(time / 145) % 4] : 1
+    const stepBounce = time > 0
+      ? (walking ? (col !== 1 ? 0.65 : 0) : Math.sin(time / 480) * 0.25)
+      : 0
+    const sw = col !== 1 ? 15 : 16
+    rect(context, 'rgba(58, 86, 78, 0.30)', x - Math.round(sw / 2), y - 2, sw, 4)
+    rect(context, 'rgba(58, 86, 78, 0.22)', x - Math.round((sw - 4) / 2), y + 2, sw - 4, 1)
+
+    context.save()
+    context.translate(x, y - stepBounce)
+    if (flipX < 0) context.scale(-1, 1)
+    context.translate(-20, -37)
+    context.scale(40 / 128, 40 / 128)
+    context.drawImage(walkExplorerImg, col * 128, row * 128, 128, 128, 0, 0, 128, 128)
+    if (glassesId) {
+      if (row === 0 && glassesImg) {
+        const [dx, dy] = WALK_DOWN_GLASSES_OFFSET[col] ?? [0, -1]
+        context.drawImage(glassesImg, dx, dy)
+        if (col === 1 && overImg) context.drawImage(overImg, dx, dy)
+      } else if (row === 2) {
+        if (glassesSideImg) context.drawImage(glassesSideImg, 0, 0)
+        else drawSideWalkGlasses(context, glassesId, col)
+      }
+    }
+    context.restore()
+    return
+  }
+
+  // Full 4-direction paper-doll layering for every outfit & hair whose 4-dir assets are ready
+  const walkBodyImg = walkBodyImages.get(outfit)
+  const hairUpImg = hairUpImages.get(hair)
+  const hairSideImg = hairSideImages.get(hair)
+  const hairFrontImg = hairFrontImages.get(hair)
+  const hairBackImg = hair === 'braids' ? null : hairBackImages.get(hair)
+  if (isLoaded(walkBodyImg) && isLoaded(hairUpImg) && isLoaded(hairSideImg) && isLoaded(hairFrontImg) && (hair === 'braids' || isLoaded(hairBackImg))) {
+    const row = facing === 'up' ? 1 : (facing === 'right' || facing === 'left') ? 2 : 0
+    const flipX = facing === 'left' ? -1 : 1
+    const col = walking && time > 0 ? WALK_CYCLE_COLS[Math.floor(time / 145) % 4] : 1
+    const stepBounce = time > 0
+      ? (walking ? (col !== 1 ? 0.65 : 0) : Math.sin(time / 480) * 0.25)
+      : 0
+    const blinking = time > 0 && !walking && (time % 3600 > 3470)
+    const sw = col !== 1 ? 15 : 16
+    rect(context, 'rgba(58, 86, 78, 0.30)', x - Math.round(sw / 2), y - 2, sw, 4)
+    rect(context, 'rgba(58, 86, 78, 0.22)', x - Math.round((sw - 4) / 2), y + 2, sw - 4, 1)
+
+    context.save()
+    context.translate(x, y - stepBounce)
+    if (flipX < 0) context.scale(-1, 1)
+    context.translate(-20, -37)
+    context.scale(40 / 128, 40 / 128)
+
+    if (row === 0) {
+      const headDy = col === 1 ? -1 : 0
+      if (hairBackImg) context.drawImage(hairBackImg, 0, headDy)
+      context.drawImage(walkBodyImg, col * 128, 0, 128, 128, 0, 0, 128, 128)
+      context.drawImage(hairFrontImg, 0, headDy)
+      if (blinking) {
+        context.save()
+        context.translate(0, headDy)
+        drawEyeBlink(context, hair)
+        context.restore()
+      }
+      if (glassesImg) context.drawImage(glassesImg, 0, headDy)
+      if (overImg) context.drawImage(overImg, 0, headDy)
+    } else if (row === 1) {
+      context.drawImage(walkBodyImg, col * 128, 128, 128, 128, 0, 0, 128, 128)
+      context.drawImage(hairUpImg, 0, 0)
+    } else {
+      context.drawImage(walkBodyImg, col * 128, 256, 128, 128, 0, 0, 128, 128)
+      context.drawImage(hairSideImg, 0, 0)
+      if (glassesSideImg) context.drawImage(glassesSideImg, 0, 0)
+      else if (glassesId) drawSideWalkGlasses(context, glassesId, col)
+    }
+
+    context.restore()
+    return
+  }
+
   const layers = getHiResLayers(appearance)
   if (layers) {
-    const hop = time > 0 ? (walking ? Math.abs(Math.sin(time / 110)) * 2.4 : Math.sin(time / 420) * 0.45) : 0
-    const tilt = time > 0 && walking ? Math.sin(time / 110) * 0.055 : 0
+    const hop = time > 0 ? (walking ? Math.abs(Math.sin(time / 110)) * 2.2 : Math.sin(time / 440) * 0.4) : 0
+    const tilt = time > 0 && walking ? Math.sin(time / 110) * 0.05 : 0
     const flipX = facing === 'left' ? -1 : 1
+    const blinking = time > 0 && !walking && (time % 3600 > 3470)
+
+    rect(context, 'rgba(58, 86, 78, 0.30)', x - 8, y - 2, 16, 4)
+    rect(context, 'rgba(58, 86, 78, 0.22)', x - 6, y + 2, 12, 1)
+
     context.save()
     context.translate(x, y - hop)
     if (tilt) context.rotate(tilt)
     if (flipX < 0) context.scale(-1, 1)
-    for (const layer of layers) context.drawImage(layer, -20, -37, 40, 40)
+    context.translate(-20, -37)
+    context.scale(40 / 128, 40 / 128)
+    if (hair === 'braids') {
+      context.drawImage(layers[0], 0, 0)
+    } else {
+      context.drawImage(layers[0], 0, 0)
+      context.drawImage(layers[1], 0, 0)
+      context.drawImage(layers[2], 0, 0)
+    }
+    if (blinking) drawEyeBlink(context, hair)
+    if (glassesImg) context.drawImage(glassesImg, 0, 0)
+    if (overImg) context.drawImage(overImg, 0, 0)
     context.restore()
     return
   }
+
+  rect(context, 'rgba(58, 86, 78, 0.30)', x - 8, y - 2, 16, 4)
+  rect(context, 'rgba(58, 86, 78, 0.22)', x - 6, y + 2, 12, 1)
   context.drawImage(playerFrame(walking, facing, time, appearance), x - 16, y - 29, 32, 32)
-  if (appearance?.glasses && appearance.glasses !== 'none') {
-    drawLegacyGlasses(context, appearance.glasses, facing, x - 16, y - 29, 1)
+  if (glassesId) {
+    drawLegacyGlasses(context, glassesId, facing, x - 16, y - 29, 1)
   }
 }
 

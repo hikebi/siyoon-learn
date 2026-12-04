@@ -27,7 +27,7 @@
 - 세 집을 처음 완료할 때마다 별을 하나 얻는다. 같은 집을 다시 풀어도 별이 중복 지급되지 않는다. 별은 총 3개이며, 아이템을 선택해도 차감되지 않는다.
 - 기본 조합은 양갈래(`braids`) + 민트 탐험복(`explorer`) + 안경 없음(`none`)이다. 옷장에서 헤어스타일 16종·복장 12벌·안경 6종(안경 없음 + 5종)을 독립적으로 고를 수 있어 **총 1,152가지 조합**을 지원하며, `옆 앞머리 단발` 한 가지에서만 정면의 한쪽 눈을 가린다.
 - 누적 별 1·2·3개에서 단계별로 머리·복장·안경이 자동으로 열린다. 별 3개에서 전체 아이템을 사용할 수 있다. 잠긴 카드에는 필요한 남은 별 수가 표시되고 미리보기는 볼 수 있다. 정확한 아이템별 기준은 `game.mjs`의 `catalog`를 확인한다.
-- 고른 모습은 `128×128` 고해상도 치비 도트 페이퍼돌 합성(`hair-back → body → hair-front → glasses → hair-over`, 양갈래 기본 헤어는 `outfit-*.png` 직접 사용 후 `glasses → hair-braids-over` 순으로 합성)으로 마을 캐릭터·하단 말풍선·교실·옷장 미리보기에 반영된다. 앞머리·옆머리가 안경알과 다리 위로 자연스럽게 내려오며, 걷기 바운스/숨쉬기/방향 틸트·좌우 반전을 지원한다. 에셋 로딩 전 폴백으로 32×32 픽셀 프레임이 유지된다.
+- 고른 모습은 `128×128` 고해상도 치비 도트 페이퍼돌 합성(`hair-back → body → hair-front → glasses → hair-over`, 양갈래 기본 헤어는 `outfit-*.png` 직접 사용 후 `glasses → hair-braids-over` 순으로 합성)으로 마을 캐릭터·하단 말풍선·교실·옷장 미리보기에 반영된다. 걷기 방향이 `explorer` + 13종 준비 헤어(`HAIR_4DIR_IDS`) 조합일 때는 `384×384` 3×3 시트(`walk-explorer-braids.png`, `walk-body-explorer.png`)와 뒷·옆 헤어(`hair-*-{up,side}.png`)·측면 안경(`glasses-*-side.png`)으로 상/하/좌/우 4방향 페이퍼돌 걷기와 발밑 흙먼지·대기 눈 깜빡임을 렌더링하며, 미생성 조합(`crown`·`halfup`·`curls` 및 나머지 11벌 복장)은 기존 걷기 바운스/숨쉬기/틸트·좌우 반전 폴백으로 동작한다. 에셋 로딩 전 폴백으로 32×32 픽셀 프레임이 유지된다.
 - 별과 착용 선택은 같은 브라우저의 `localStorage`에 저장된다. 집별 별 키는 `siyoon-learn-star:<houseId>`, 착용 키는 `siyoon-learn-wardrobe`다.
 - 맵 카메라가 플레이어를 따라가며 줌은 현재 1.55다. `PIXEL_SCALE = 2` 고해상도 마을 캔버스(`1408×880`)와 3차 베지어·픽셀 SDF 도트 길/광장·Y-정렬 렌더링을 사용하며, 키보드 방향키와 화면 방향키, 집 입구 근처 들어가기 버튼으로 이용할 수 있다.
 
@@ -38,8 +38,8 @@
 | `index.html`, `style.css` | 풀스크린 마을 HUD, 방향키, 문제 풀이, 옷장(`헤어`·`복장`·`안경` 탭) UI와 반응형 레이아웃 |
 | `game.mjs` | 입력, 카메라 업데이트, `PIXEL_SCALE = 2` 화면 렌더링, 퀴즈 진행, 별 저장, 옷장 해금(`catalog`)과 착용 |
 | `learning.mjs` | 과목별 문제, 집 위치, 맵 경계, 충돌과 카메라, 퀴즈 상태 함수 |
-| `art.mjs` | `/assets/*.png` 프리로드, `128×128` 캐릭터 페이퍼돌(`hair-over` 포함) 레이어 합성, 2× 픽셀 SDF 도트 마을 지형·Y-정렬 씬·교실 렌더링 |
-| `assets/*.png` | 고해상도 치비 도트 투명 PNG 82개 (복장 12, 분리 바디 12, 헤어 15종 앞/뒤 30, 안경 위 앞머리 16, 안경 5, 집 3, 나무·꽃덤불·표지판 4) |
+| `art.mjs` | `/assets/*.png` 프리로드, `128×128` 캐릭터 페이퍼돌(`hair-over` 포함) 및 4방향 페이퍼돌 걷기(`WALK_BODY_OUTFITS`, `HAIR_4DIR_IDS`) 합성, 2× 픽셀 SDF 도트 마을 지형·Y-정렬 씬·교실 렌더링 |
+| `assets/*.png` | 고해상도 치비 도트 투명 PNG 116개 (복장 12, 분리 바디 12, 4방향 걷기 시트 2, 헤어 15종 앞/뒤 30 + `hair-braids-front` 1 + 안경 위 앞머리 16 + 뒷·옆 헤어 26, 안경 정면 5 + 측면 5, 집 3, 나무·꽃덤불·표지판 4) |
 | `character-sprites.mjs` | 32×32 파스텔 SD 기본 캐릭터(20프레임) 픽셀 그리드 및 폴백 팔레트 |
 | `docs/references/` | 고해상도 치비 도트 목표 스타일(`style-reference.png`) 및 시윤이 메인 시안(`siyoon-hires-hero.jpg`) |
 | `tools/draw-pixelbolt.mjs` | Pixelbolt 레시피 작성과 빌드. 마을·교실·캐릭터 프레임 생성 |
@@ -90,9 +90,18 @@ node tools/draw-pixelbolt.mjs /path/to/Pixelbolt /tmp/siyoon-pixelbolt-recipes
   - 16종 앞머리·옆머리 오버레이(`assets/hair-*-over.png`) 추가 및 `glasses` 위 합성 적용(`옆 앞머리 단발`의 왼쪽 앞머리가 안경알 위로 자연스럽게 내려오도록 처리).
 - **검증 현황**: `npm test` 5/5 통과(`learning.mjs` 무변경), 태블릿 가로(`1180×820`) 브라우저에서 `/assets/*.png` 정상 로드·콘솔/네트워크 오류 0건·교실/옷장/마을 화면 정상 확인.
 
+### 완료된 3단계 작업 (2026-12-04, 4방향 진짜 걷기 아키텍처 & 1단계 78조합)
+- **기본 시윤이 4방향 걷기 시트 구축 & 보정** (`assets/walk-explorer-braids.png`, `art.mjs`):
+  - `384×384` 3×3 걷기 시트(Down / Up / Right, Left는 `art.mjs` 좌우 반전)를 적용하고, Down 걷기 시 `Idle`을 `outfit-explorer.png` 기준(`dy=-1`)으로 교체 및 `Step B` 상체(가방·머리핀)를 `Step A`에서 이식해 깜빡임을 제거하고 `Up Idle` 등 가방을 보정했다.
+- **13종 헤어·측면 안경·탐험복 4방향 페이퍼돌 1단계** (`assets/walk-body-explorer.png`, `assets/hair-*-{up,side}.png`, `assets/hair-braids-front.png`, `assets/glasses-*-side.png`, `art.mjs`):
+  - 13종 헤어(`braids`, `bob`, `ponytail`, `pixie`, `tucked`, `lowtwins`, `bun`, `waves`, `doubles`, `straight`, `headband`, `sidebraid`, `bubble`) 뒷·옆모습(`hair-*-{up,side}.png`), `hair-braids-front.png`, 측면 안경 5종(`glasses-*-side.png`), 숏헤어 걷기 바디 `walk-body-explorer.png`를 생성·정렬해 `art.mjs`(`WALK_BODY_OUTFITS`, `HAIR_4DIR_IDS`)에 연결하고 발밑 흙먼지(`updateAndDrawFootPuffs`)·대기 눈 깜빡임(`drawEyeBlink`)·미생성 조합 폴백을 적용했다.
+- **검증 현황**: `npm test` 6/6 통과, 태블릿 가로(`1180×820`) 브라우저에서 4방향 걷기 및 `높은 포니테일 + 민트 탐험복 + 분홍 안경` 착용 상태 콘솔/네트워크 오류 0건 확인. (이미지 생성기 429 할당량 한도로 나머지 3종 헤어 + 11벌 복장은 다음 세션 확장 대기)
+
 ### 다음 추천 작업
-1. **교실 퀴즈(`#room`) 및 옷장(`#wardrobe`) 모달 UI 파스텔 리뉴얼**: 풀스크린 마을과 어울리는 동물의 숲/스타듀밸리 풍 모달 디자인·인터랙션 통일.
-2. **캐릭터 뒷모습·옆모습 고해상도 방향 프레임 (선택)**: 현재 고해상도 정면 페이퍼돌 합성에 좌우 반전/틸트 애니메이션을 적용 중이며, 필요 시 상/하/좌/우 전용 고해상도 프레임 확장 가능.
+1. **나머지 4방향 에셋 생성으로 1,152조합 완성 (할당량 초기화 후)**:
+   - ① 나머지 헤어 3종(`crown`, `halfup`, `curls`) 뒷·옆 3×2 시트 1장을 생성·슬라이싱해 `assets/hair-*-{up,side}.png`를 추가하고 `art.mjs`의 `HAIR_4DIR_IDS`에 편입.
+   - ② 나머지 11벌 복장(`raincoat`~`space`) 숏헤어 3×3 걷기 바디(`assets/walk-body-<outfit>.png`)를 생성해 `art.mjs`의 `WALK_BODY_OUTFITS`에 추가.
+2. **교실 퀴즈(`#room`) 및 옷장(`#wardrobe`) 모달 UI 파스텔 리뉴얼**: 풀스크린 마을과 어울리는 동물의 숲/스타듀밸리 풍 모달 디자인·인터랙션 통일.
 
 ## 후속 작업에 참고할 현재 범위
 
