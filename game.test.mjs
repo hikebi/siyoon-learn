@@ -103,3 +103,70 @@ test('random question draws never repeat previously used questions and cover all
     assert.equal(exhausted.remainingCount, 0)
   }
 })
+
+test('personal home house opens at its threshold and blocks walking through its walls', async () => {
+  const { houses, allHouses, homeHouse, nearbyHouse, movePlayer } = await import('./learning.mjs')
+  assert.deepEqual(houses.map(h => h.id), ['korean', 'english', 'math'])
+  assert.equal(allHouses.length, 4)
+  assert.equal(nearbyHouse({ x: homeHouse.x, y: homeHouse.y + 14 }), homeHouse)
+  assert.notEqual(nearbyHouse({ x: homeHouse.x, y: homeHouse.y + 42 }), homeHouse)
+  assert.deepEqual(movePlayer({ x: homeHouse.x, y: homeHouse.y + 16 }, 0, -40), { x: homeHouse.x, y: homeHouse.y + 16 })
+})
+
+test('home interior supports walking, furniture collision, door threshold, zones, and centered camera', async () => {
+  const { homeRoom, homeCameraFor, moveHomePlayer, nearbyHomeZone } = await import('./learning.mjs')
+  // Spawn is clear and has no active zone
+  assert.equal(nearbyHomeZone(homeRoom.spawn), undefined)
+
+  // Walking up from spawn reaches center open floor
+  const stepped = moveHomePlayer(homeRoom.spawn, 0, -30)
+  assert.deepEqual(stepped, { x: homeRoom.spawn.x, y: homeRoom.spawn.y - 30 })
+
+  // Furniture obstacles block entry (wardrobe, desk, bed)
+  assert.deepEqual(moveHomePlayer({ x: 60, y: 88 }, 0, -20), { x: 60, y: 88 })
+  assert.deepEqual(moveHomePlayer({ x: 215, y: 92 }, 0, -20), { x: 215, y: 92 })
+  assert.deepEqual(moveHomePlayer({ x: 86, y: 136 }, -20, 0), { x: 86, y: 136 })
+
+  // Door threshold is walkable downward while side walls stop walking
+  assert.deepEqual(moveHomePlayer({ x: 140, y: 166 }, 0, 8), { x: 140, y: 174 })
+  assert.deepEqual(moveHomePlayer({ x: 100, y: 166 }, 0, 10), { x: 100, y: 166 })
+
+  // Zones detect wardrobe, review desk, and exit door
+  assert.equal(nearbyHomeZone({ x: 61, y: 96 })?.id, 'wardrobe')
+  assert.equal(nearbyHomeZone({ x: 215, y: 98 })?.id, 'review')
+  assert.equal(nearbyHomeZone({ x: 140, y: 165 })?.id, 'exit')
+
+  // Camera centers room inside viewport
+  const cam = homeCameraFor(500, 290)
+  assert.ok(cam.zoom >= 0.95 && cam.zoom <= 2.2)
+  assert.ok(cam.x < 0 && cam.y < 0)
+})
+
+test('review collection orders newest solved questions first, filters by subject, and draws without mutating', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { houses, collectReviewQuestions, drawReviewQuizQuestions } = await import('./learning.mjs')
+  const banks = new Map(houses.map(h => [
+    h.id,
+    JSON.parse(readFileSync(new URL('./questions/' + h.id + '.json', import.meta.url), 'utf8'))
+  ]))
+  const solved = new Map([
+    ['korean', new Set(['kor-001', 'kor-003'])],
+    ['english', new Set(['eng-002'])],
+    ['math', new Set(['mat-004', 'mat-005', 'mat-006'])]
+  ])
+
+  const allReview = collectReviewQuestions(banks, solved, 'all')
+  assert.equal(allReview.length, 6)
+  // First house korean newest first -> kor-003 then kor-001
+  assert.equal(allReview[0].question.id, 'kor-003')
+  assert.equal(allReview[1].question.id, 'kor-001')
+
+  const mathOnly = collectReviewQuestions(banks, solved, 'math')
+  assert.deepEqual(mathOnly.map(r => r.question.id), ['mat-006', 'mat-005', 'mat-004'])
+
+  const snapshot = allReview.map(r => r.question.id)
+  const drawn = drawReviewQuizQuestions(allReview, 5, () => 0.25)
+  assert.equal(drawn.length, 5)
+  assert.deepEqual(allReview.map(r => r.question.id), snapshot)
+})
+

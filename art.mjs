@@ -1,6 +1,6 @@
 import { pixelAlphabet, pixelArt } from './pixelbolt-art.mjs'
 import { CHARACTER_PALETTE, getDefaultCharacterGrid } from './character-sprites.mjs'
-import { houses, island, villageBounds } from './learning.mjs'
+import { allHouses, homeRoom, houses, island, villageBounds } from './learning.mjs'
 
 const OUTFIT_IDS = [
   'explorer', 'raincoat', 'sporty', 'school',
@@ -15,7 +15,7 @@ const HAIR_IDS = [
 ]
 const GLASSES_IDS = ['round', 'pink', 'gold', 'mint', 'star']
 const VILLAGE_ASSET_IDS = [
-  'house-korean', 'house-english', 'house-math',
+  'house-korean', 'house-english', 'house-math', 'house-home',
   'tree-green', 'tree-peach', 'bush-flowers', 'signpost'
 ]
 const GLASSES_COLORS = {
@@ -49,15 +49,16 @@ if (typeof Image !== 'undefined') {
   const notifyReady = () => {
     for (const listener of artListeners) listener()
   }
-  const loadAsset = (map, id, path) => {
+  const loadImage = path => {
     const img = new Image()
     img.addEventListener('load', notifyReady)
     img.src = path
-    map.set(id, img)
+    return img
   }
-  walkExplorerImg = new Image()
-  walkExplorerImg.addEventListener('load', notifyReady)
-  walkExplorerImg.src = '/assets/walk-explorer-braids.png'
+  const loadAsset = (map, id, path) => {
+    map.set(id, loadImage(path))
+  }
+  walkExplorerImg = loadImage('/assets/walk-explorer-braids.png')
   for (const id of OUTFIT_IDS) {
     loadAsset(outfitImages, id, '/assets/outfit-' + id + '.png')
     loadAsset(bodyImages, id, '/assets/body-' + id + '.png')
@@ -432,7 +433,7 @@ export function buildVillage() {
     [475, 165, 52, 36, -1], [95, 315, 54, 30, -1], [380, 320, 48, 28, -1]
   ]
 
-  // Smooth curved footpaths connecting all 3 house doorways, central plaza & trails
+  // Smooth curved footpaths connecting all 3 subject houses, Siyoon's home, central plaza & trails
   const trailCurves = [
     { pts: sampleCubicBezier([246, 105], [246, 134], [246, 162], [246, 190], 10), hw: 12.5 },
     { pts: sampleCubicBezier([246, 190], [243, 245], [249, 305], [246, 360], 18), hw: 12.5 },
@@ -441,7 +442,8 @@ export function buildVillage() {
     { pts: sampleCubicBezier([120, 167], [84, 174], [32, 174], [-34, 174], 14), hw: 12.5 },
     { pts: sampleCubicBezier([375, 133], [375, 148], [374, 160], [371, 170], 8), hw: 11.5 },
     { pts: sampleCubicBezier([371, 170], [336, 181], [294, 189], [246, 190], 14), hw: 12.5 },
-    { pts: sampleCubicBezier([371, 170], [412, 184], [458, 200], [506, 210], 14), hw: 12.5 }
+    { pts: sampleCubicBezier([371, 170], [412, 184], [458, 200], [506, 210], 14), hw: 12.5 },
+    { pts: sampleCubicBezier([162, 291], [164, 306], [202, 314], [246, 306], 12), hw: 11.5 }
   ].map(curve => {
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
     for (const [cx, cy] of curve.pts) {
@@ -457,7 +459,8 @@ export function buildVillage() {
   const aprons = [
     [115, 130, 13],
     [246, 108, 14],
-    [375, 136, 13]
+    [375, 136, 13],
+    [162, 293, 13]
   ]
 
   const roadSdfRaw = (wx, wy) => {
@@ -572,7 +575,7 @@ export function buildVillage() {
   }
 
   // Doorstep welcome stones
-  for (const [dx, dy] of [[115, 134], [115, 141], [246, 113], [246, 121], [375, 141], [375, 149]]) {
+  for (const [dx, dy] of [[115, 134], [115, 141], [246, 113], [246, 121], [375, 141], [375, 149], [162, 297], [162, 305]]) {
     const [sx, sy] = toTerrain(dx, dy)
     drawPixelStone(tctx, sx, sy, 2, 0)
   }
@@ -591,7 +594,7 @@ export function buildVillage() {
       if (accum >= 18) {
         accum = 0
         const nearPlaza = Math.hypot(bx - 246, by - 190) < 27
-        const nearDoor = houses.some(house => Math.hypot(bx - house.x, by - house.y) < 17)
+        const nearDoor = allHouses.some(house => Math.hypot(bx - house.x, by - house.y) < 17)
         if (!nearPlaza && !nearDoor) {
           const nx = -(by - ay) / segLen
           const ny = (bx - ax) / segLen
@@ -616,7 +619,7 @@ export function buildVillage() {
     return roadDistGrid[iy * logicalW + ix]
   }
   const nearHouseCheck = (gx, gy) =>
-    houses.some(house => Math.abs(gx - house.x) < 42 && gy > house.y - 72 && gy < house.y + 18)
+    allHouses.some(house => Math.abs(gx - house.x) < 42 && gy > house.y - 72 && gy < house.y + 18)
 
   for (let i = 0; i < 250; i++) {
     const gx = -55 + rand() * 620
@@ -673,15 +676,15 @@ const VILLAGE_PROPS = [
   { kind: 'tree-green', x: 516, y: 146, w: 54, h: 62 },
   { kind: 'tree-peach', x: 14, y: 146, w: 54, h: 62 },
   { kind: 'tree-green', x: 54, y: 256, w: 56, h: 64 },
-  { kind: 'tree-peach', x: 156, y: 294, w: 56, h: 64 },
+  { kind: 'tree-peach', x: 90, y: 292, w: 56, h: 64 },
   { kind: 'tree-peach', x: 342, y: 288, w: 56, h: 64 },
   { kind: 'tree-green', x: 454, y: 248, w: 54, h: 62 },
-  { kind: 'tree-green', x: 182, y: 346, w: 52, h: 60 },
+  { kind: 'tree-green', x: 112, y: 346, w: 52, h: 60 },
   { kind: 'tree-peach', x: 312, y: 340, w: 52, h: 60 },
   { kind: 'bush-flowers', x: 168, y: 128, w: 30, h: 25 },
   { kind: 'bush-flowers', x: 322, y: 132, w: 30, h: 25 },
   { kind: 'bush-flowers', x: 64, y: 212, w: 30, h: 25 },
-  { kind: 'bush-flowers', x: 202, y: 238, w: 30, h: 25 },
+  { kind: 'bush-flowers', x: 226, y: 292, w: 30, h: 25 },
   { kind: 'bush-flowers', x: 294, y: 240, w: 30, h: 25 },
   { kind: 'bush-flowers', x: 428, y: 160, w: 30, h: 25 },
   { kind: 'signpost', x: 215, y: 164, w: 26, h: 30 }
@@ -694,7 +697,38 @@ function drawEllipseShadow(context, cx, cy, rx, ry) {
   context.fill()
 }
 
-export function drawVillageScene(context, villageCanvas, player, walking, facing, time, appearance, door) {
+function drawOpenDoorway(context, house) {
+  const dx = Math.round(house.x - 7)
+  const dy = Math.round(house.y - 26)
+  const dw = 16
+  const dh = 22
+  context.save()
+  context.fillStyle = '#5b372c'
+  context.beginPath()
+  context.arc(dx + dw / 2, dy + 8, dw / 2 + 1, Math.PI, 0)
+  context.lineTo(dx + dw + 1, dy + dh)
+  context.lineTo(dx - 1, dy + dh)
+  context.closePath()
+  context.fill()
+
+  const glow = context.createLinearGradient(0, dy, 0, dy + dh)
+  glow.addColorStop(0, '#fff4c4')
+  glow.addColorStop(1, '#f4ba5d')
+  context.fillStyle = glow
+  context.beginPath()
+  context.arc(dx + dw / 2, dy + 8, dw / 2 - 1, Math.PI, 0)
+  context.lineTo(dx + dw - 1, dy + dh)
+  context.lineTo(dx + 1, dy + dh)
+  context.closePath()
+  context.fill()
+
+  // Swung open wooden door edge inside the left side of the frame
+  rect(context, '#9c6244', dx + 1, dy + 5, 3, dh - 5)
+  rect(context, '#c9885b', dx + 2, dy + 6, 1, dh - 7)
+  context.restore()
+}
+
+export function drawVillageScene(context, villageCanvas, player, walking, facing, time, appearance, door, options = {}) {
   context.imageSmoothingEnabled = false
   context.drawImage(villageCanvas, villageBounds.x, villageBounds.y, villageBounds.width, villageBounds.height)
 
@@ -711,7 +745,7 @@ export function drawVillageScene(context, villageCanvas, player, walking, facing
 
   const renderables = []
 
-  for (const house of houses) {
+  for (const house of allHouses) {
     const img = villageImages.get('house-' + house.id)
     renderables.push({
       sortY: house.y + 1,
@@ -719,6 +753,9 @@ export function drawVillageScene(context, villageCanvas, player, walking, facing
         if (!isLoaded(img)) return
         drawEllipseShadow(context, house.x + 12, house.y + 1, 44, 9)
         context.drawImage(img, Math.round(house.x - 36), Math.round(house.y - 83), 96, 88)
+        if (options.openDoorHouse && options.openDoorHouse.id === house.id) {
+          drawOpenDoorway(context, house)
+        }
       }
     })
   }
@@ -737,10 +774,13 @@ export function drawVillageScene(context, villageCanvas, player, walking, facing
   }
 
   renderables.push({
-    sortY: player.y,
+    sortY: options.openDoorHouse ? Math.max(player.y, options.openDoorHouse.y + 2) : player.y,
     draw: () => {
-      updateAndDrawFootPuffs(context, player, walking, facing, time)
-      drawPlayer(context, player, walking, facing, time, appearance)
+      if (!options.openDoorHouse) updateAndDrawFootPuffs(context, player, walking, facing, time)
+      drawPlayer(context, player, walking, facing, time, appearance, {
+        alpha: options.playerAlpha,
+        scale: options.playerScale
+      })
     }
   })
 
@@ -886,134 +926,150 @@ function drawSideWalkGlasses(context, glassesId, col) {
   context.fillRect(lx + 2, ly + 2, 6, 6)
 }
 
-export function drawPlayer(context, player, walking, facing, time, appearance) {
+export function drawPlayer(context, player, walking, facing, time, appearance, options = {}) {
   const x = Math.round(player.x)
   const y = Math.round(player.y)
-  context.imageSmoothingEnabled = false
-  const hair = appearance?.hair ?? 'braids'
-  const outfit = appearance?.outfit ?? 'explorer'
-  const glassesId = appearance?.glasses && appearance.glasses !== 'none' ? appearance.glasses : null
-  const glassesImg = glassesId && isLoaded(glassesImages.get(glassesId)) ? glassesImages.get(glassesId) : null
-  const glassesSideImg = glassesId && isLoaded(glassesSideImages.get(glassesId)) ? glassesSideImages.get(glassesId) : null
-  const overImg = glassesImg && isLoaded(hairOverImages.get(hair)) ? hairOverImages.get(hair) : null
+  const alpha = options.alpha ?? 1
+  const scale = options.scale ?? 1
+  if (alpha <= 0) return
 
-  if (hair === 'braids' && outfit === 'explorer' && isLoaded(walkExplorerImg)) {
-    const row = facing === 'up' ? 1 : (facing === 'right' || facing === 'left') ? 2 : 0
-    const flipX = facing === 'left' ? -1 : 1
-    const col = walking && time > 0 ? WALK_CYCLE_COLS[Math.floor(time / 145) % 4] : 1
-    const stepBounce = time > 0
-      ? (walking ? (col !== 1 ? 0.65 : 0) : Math.sin(time / 480) * 0.25)
-      : 0
-    const sw = col !== 1 ? 15 : 16
-    rect(context, 'rgba(58, 86, 78, 0.30)', x - Math.round(sw / 2), y - 2, sw, 4)
-    rect(context, 'rgba(58, 86, 78, 0.22)', x - Math.round((sw - 4) / 2), y + 2, sw - 4, 1)
+  context.save()
+  try {
+    context.imageSmoothingEnabled = false
+    context.globalAlpha *= alpha
+    if (scale !== 1) {
+      context.translate(x, y)
+      context.scale(scale, scale)
+      context.translate(-x, -y)
+    }
 
-    context.save()
-    context.translate(x, y - stepBounce)
-    if (flipX < 0) context.scale(-1, 1)
-    context.translate(-20, -37)
-    context.scale(40 / 128, 40 / 128)
-    context.drawImage(walkExplorerImg, col * 128, row * 128, 128, 128, 0, 0, 128, 128)
-    if (glassesId) {
-      if (row === 0 && glassesImg) {
-        const [dx, dy] = WALK_DOWN_GLASSES_OFFSET[col] ?? [0, -1]
-        context.drawImage(glassesImg, dx, dy)
-        if (col === 1 && overImg) context.drawImage(overImg, dx, dy)
-      } else if (row === 2) {
+    const hair = appearance?.hair ?? 'braids'
+    const outfit = appearance?.outfit ?? 'explorer'
+    const glassesId = appearance?.glasses && appearance.glasses !== 'none' ? appearance.glasses : null
+    const glassesImg = glassesId && isLoaded(glassesImages.get(glassesId)) ? glassesImages.get(glassesId) : null
+    const glassesSideImg = glassesId && isLoaded(glassesSideImages.get(glassesId)) ? glassesSideImages.get(glassesId) : null
+    const overImg = glassesImg && isLoaded(hairOverImages.get(hair)) ? hairOverImages.get(hair) : null
+
+    if (hair === 'braids' && outfit === 'explorer' && isLoaded(walkExplorerImg)) {
+      const row = facing === 'up' ? 1 : (facing === 'right' || facing === 'left') ? 2 : 0
+      const flipX = facing === 'left' ? -1 : 1
+      const col = walking && time > 0 ? WALK_CYCLE_COLS[Math.floor(time / 145) % 4] : 1
+      const stepBounce = time > 0
+        ? (walking ? (col !== 1 ? 0.65 : 0) : Math.sin(time / 480) * 0.25)
+        : 0
+      const sw = col !== 1 ? 15 : 16
+      rect(context, 'rgba(58, 86, 78, 0.30)', x - Math.round(sw / 2), y - 2, sw, 4)
+      rect(context, 'rgba(58, 86, 78, 0.22)', x - Math.round((sw - 4) / 2), y + 2, sw - 4, 1)
+
+      context.save()
+      context.translate(x, y - stepBounce)
+      if (flipX < 0) context.scale(-1, 1)
+      context.translate(-20, -37)
+      context.scale(40 / 128, 40 / 128)
+      context.drawImage(walkExplorerImg, col * 128, row * 128, 128, 128, 0, 0, 128, 128)
+      if (glassesId) {
+        if (row === 0 && glassesImg) {
+          const [dx, dy] = WALK_DOWN_GLASSES_OFFSET[col] ?? [0, -1]
+          context.drawImage(glassesImg, dx, dy)
+          if (col === 1 && overImg) context.drawImage(overImg, dx, dy)
+        } else if (row === 2) {
+          if (glassesSideImg) context.drawImage(glassesSideImg, 0, 0)
+          else drawSideWalkGlasses(context, glassesId, col)
+        }
+      }
+      context.restore()
+      return
+    }
+
+    // Full 4-direction paper-doll layering for every outfit & hair whose 4-dir assets are ready
+    const walkBodyImg = walkBodyImages.get(outfit)
+    const hairUpImg = hairUpImages.get(hair)
+    const hairSideImg = hairSideImages.get(hair)
+    const hairFrontImg = hairFrontImages.get(hair)
+    const hairBackImg = hair === 'braids' ? null : hairBackImages.get(hair)
+    if (isLoaded(walkBodyImg) && isLoaded(hairUpImg) && isLoaded(hairSideImg) && isLoaded(hairFrontImg) && (hair === 'braids' || isLoaded(hairBackImg))) {
+      const row = facing === 'up' ? 1 : (facing === 'right' || facing === 'left') ? 2 : 0
+      const flipX = facing === 'left' ? -1 : 1
+      const col = walking && time > 0 ? WALK_CYCLE_COLS[Math.floor(time / 145) % 4] : 1
+      const stepBounce = time > 0
+        ? (walking ? (col !== 1 ? 0.65 : 0) : Math.sin(time / 480) * 0.25)
+        : 0
+      const blinking = time > 0 && !walking && (time % 3600 > 3470)
+      const sw = col !== 1 ? 15 : 16
+      rect(context, 'rgba(58, 86, 78, 0.30)', x - Math.round(sw / 2), y - 2, sw, 4)
+      rect(context, 'rgba(58, 86, 78, 0.22)', x - Math.round((sw - 4) / 2), y + 2, sw - 4, 1)
+
+      context.save()
+      context.translate(x, y - stepBounce)
+      if (flipX < 0) context.scale(-1, 1)
+      context.translate(-20, -37)
+      context.scale(40 / 128, 40 / 128)
+
+      if (row === 0) {
+        const headDy = col === 1 ? -1 : 0
+        if (hairBackImg) context.drawImage(hairBackImg, 0, headDy)
+        context.drawImage(walkBodyImg, col * 128, 0, 128, 128, 0, 0, 128, 128)
+        context.drawImage(hairFrontImg, 0, headDy)
+        if (blinking) {
+          context.save()
+          context.translate(0, headDy)
+          drawEyeBlink(context, hair)
+          context.restore()
+        }
+        if (glassesImg) context.drawImage(glassesImg, 0, headDy)
+        if (overImg) context.drawImage(overImg, 0, headDy)
+      } else if (row === 1) {
+        context.drawImage(walkBodyImg, col * 128, 128, 128, 128, 0, 0, 128, 128)
+        context.drawImage(hairUpImg, 0, 0)
+      } else {
+        context.drawImage(walkBodyImg, col * 128, 256, 128, 128, 0, 0, 128, 128)
+        context.drawImage(hairSideImg, 0, 0)
         if (glassesSideImg) context.drawImage(glassesSideImg, 0, 0)
-        else drawSideWalkGlasses(context, glassesId, col)
+        else if (glassesId) drawSideWalkGlasses(context, glassesId, col)
       }
-    }
-    context.restore()
-    return
-  }
 
-  // Full 4-direction paper-doll layering for every outfit & hair whose 4-dir assets are ready
-  const walkBodyImg = walkBodyImages.get(outfit)
-  const hairUpImg = hairUpImages.get(hair)
-  const hairSideImg = hairSideImages.get(hair)
-  const hairFrontImg = hairFrontImages.get(hair)
-  const hairBackImg = hair === 'braids' ? null : hairBackImages.get(hair)
-  if (isLoaded(walkBodyImg) && isLoaded(hairUpImg) && isLoaded(hairSideImg) && isLoaded(hairFrontImg) && (hair === 'braids' || isLoaded(hairBackImg))) {
-    const row = facing === 'up' ? 1 : (facing === 'right' || facing === 'left') ? 2 : 0
-    const flipX = facing === 'left' ? -1 : 1
-    const col = walking && time > 0 ? WALK_CYCLE_COLS[Math.floor(time / 145) % 4] : 1
-    const stepBounce = time > 0
-      ? (walking ? (col !== 1 ? 0.65 : 0) : Math.sin(time / 480) * 0.25)
-      : 0
-    const blinking = time > 0 && !walking && (time % 3600 > 3470)
-    const sw = col !== 1 ? 15 : 16
-    rect(context, 'rgba(58, 86, 78, 0.30)', x - Math.round(sw / 2), y - 2, sw, 4)
-    rect(context, 'rgba(58, 86, 78, 0.22)', x - Math.round((sw - 4) / 2), y + 2, sw - 4, 1)
-
-    context.save()
-    context.translate(x, y - stepBounce)
-    if (flipX < 0) context.scale(-1, 1)
-    context.translate(-20, -37)
-    context.scale(40 / 128, 40 / 128)
-
-    if (row === 0) {
-      const headDy = col === 1 ? -1 : 0
-      if (hairBackImg) context.drawImage(hairBackImg, 0, headDy)
-      context.drawImage(walkBodyImg, col * 128, 0, 128, 128, 0, 0, 128, 128)
-      context.drawImage(hairFrontImg, 0, headDy)
-      if (blinking) {
-        context.save()
-        context.translate(0, headDy)
-        drawEyeBlink(context, hair)
-        context.restore()
-      }
-      if (glassesImg) context.drawImage(glassesImg, 0, headDy)
-      if (overImg) context.drawImage(overImg, 0, headDy)
-    } else if (row === 1) {
-      context.drawImage(walkBodyImg, col * 128, 128, 128, 128, 0, 0, 128, 128)
-      context.drawImage(hairUpImg, 0, 0)
-    } else {
-      context.drawImage(walkBodyImg, col * 128, 256, 128, 128, 0, 0, 128, 128)
-      context.drawImage(hairSideImg, 0, 0)
-      if (glassesSideImg) context.drawImage(glassesSideImg, 0, 0)
-      else if (glassesId) drawSideWalkGlasses(context, glassesId, col)
+      context.restore()
+      return
     }
 
-    context.restore()
-    return
-  }
+    const layers = getHiResLayers(appearance)
+    if (layers) {
+      const hop = time > 0 ? (walking ? Math.abs(Math.sin(time / 110)) * 2.2 : Math.sin(time / 440) * 0.4) : 0
+      const tilt = time > 0 && walking ? Math.sin(time / 110) * 0.05 : 0
+      const flipX = facing === 'left' ? -1 : 1
+      const blinking = time > 0 && !walking && (time % 3600 > 3470)
 
-  const layers = getHiResLayers(appearance)
-  if (layers) {
-    const hop = time > 0 ? (walking ? Math.abs(Math.sin(time / 110)) * 2.2 : Math.sin(time / 440) * 0.4) : 0
-    const tilt = time > 0 && walking ? Math.sin(time / 110) * 0.05 : 0
-    const flipX = facing === 'left' ? -1 : 1
-    const blinking = time > 0 && !walking && (time % 3600 > 3470)
+      rect(context, 'rgba(58, 86, 78, 0.30)', x - 8, y - 2, 16, 4)
+      rect(context, 'rgba(58, 86, 78, 0.22)', x - 6, y + 2, 12, 1)
+
+      context.save()
+      context.translate(x, y - hop)
+      if (tilt) context.rotate(tilt)
+      if (flipX < 0) context.scale(-1, 1)
+      context.translate(-20, -37)
+      context.scale(40 / 128, 40 / 128)
+      if (hair === 'braids') {
+        context.drawImage(layers[0], 0, 0)
+      } else {
+        context.drawImage(layers[0], 0, 0)
+        context.drawImage(layers[1], 0, 0)
+        context.drawImage(layers[2], 0, 0)
+      }
+      if (blinking) drawEyeBlink(context, hair)
+      if (glassesImg) context.drawImage(glassesImg, 0, 0)
+      if (overImg) context.drawImage(overImg, 0, 0)
+      context.restore()
+      return
+    }
 
     rect(context, 'rgba(58, 86, 78, 0.30)', x - 8, y - 2, 16, 4)
     rect(context, 'rgba(58, 86, 78, 0.22)', x - 6, y + 2, 12, 1)
-
-    context.save()
-    context.translate(x, y - hop)
-    if (tilt) context.rotate(tilt)
-    if (flipX < 0) context.scale(-1, 1)
-    context.translate(-20, -37)
-    context.scale(40 / 128, 40 / 128)
-    if (hair === 'braids') {
-      context.drawImage(layers[0], 0, 0)
-    } else {
-      context.drawImage(layers[0], 0, 0)
-      context.drawImage(layers[1], 0, 0)
-      context.drawImage(layers[2], 0, 0)
+    context.drawImage(playerFrame(walking, facing, time, appearance), x - 16, y - 29, 32, 32)
+    if (glassesId) {
+      drawLegacyGlasses(context, glassesId, facing, x - 16, y - 29, 1)
     }
-    if (blinking) drawEyeBlink(context, hair)
-    if (glassesImg) context.drawImage(glassesImg, 0, 0)
-    if (overImg) context.drawImage(overImg, 0, 0)
+  } finally {
     context.restore()
-    return
-  }
-
-  rect(context, 'rgba(58, 86, 78, 0.30)', x - 8, y - 2, 16, 4)
-  rect(context, 'rgba(58, 86, 78, 0.22)', x - 6, y + 2, 12, 1)
-  context.drawImage(playerFrame(walking, facing, time, appearance), x - 16, y - 29, 32, 32)
-  if (glassesId) {
-    drawLegacyGlasses(context, glassesId, facing, x - 16, y - 29, 1)
   }
 }
 
@@ -1021,4 +1077,247 @@ export function drawInterior(context, house, appearance) {
   context.imageSmoothingEnabled = false
   context.drawImage(sprite('rooms', house.id), 0, 0)
   drawPlayer(context, { x: 76, y: 151 }, false, 'down', 0, appearance)
+}
+
+export function buildHomeRoom() {
+  const S = 2
+  const w = homeRoom.width * S
+  const h = homeRoom.height * S
+  const { canvas, context } = pixelSurface(w, h)
+  context.save()
+  context.scale(S, S)
+
+  // Outer timber shell around the room
+  rect(context, '#4f3342', 18, 8, 244, 178)
+  rect(context, '#8a5945', 20, 10, 240, 174)
+  rect(context, '#b9835e', 22, 12, 236, 170)
+
+  // Warm cream pastel wallpaper + subtle stripes
+  rect(context, '#fff5e0', 24, 14, 232, 52)
+  for (let x = 28; x < 252; x += 8) {
+    rect(context, '#f7e6c8', x, 14, 3, 42)
+  }
+  // Wainscoting + wood baseboard
+  rect(context, '#f0d8b6', 24, 54, 232, 10)
+  for (let x = 28; x < 252; x += 12) {
+    rect(context, '#e2c29b', x, 56, 1, 8)
+  }
+  rect(context, '#9c6a4c', 24, 53, 232, 2)
+  rect(context, '#7c4e3d', 24, 64, 232, 2)
+
+  // Cozy central window with sky, cloud & mint gingham curtains
+  rect(context, '#7c4e3d', 112, 16, 56, 34)
+  rect(context, '#cdeeff', 115, 19, 50, 26)
+  rect(context, '#eefaff', 118, 22, 14, 6)
+  rect(context, '#fffdf5', 142, 24, 12, 5)
+  rect(context, '#9c6a4c', 139, 19, 2, 26)
+  rect(context, '#9c6a4c', 115, 31, 50, 2)
+  // Mint curtains
+  rect(context, '#54aa92', 113, 18, 9, 28)
+  rect(context, '#7bd9be', 114, 19, 6, 26)
+  rect(context, '#54aa92', 158, 18, 9, 28)
+  rect(context, '#7bd9be', 160, 19, 6, 26)
+  rect(context, '#c9885b', 110, 46, 60, 4)
+
+  // Framed village picture on left-center wall
+  rect(context, '#8a5945', 94, 22, 14, 16)
+  rect(context, '#bfe7f0', 96, 24, 10, 8)
+  rect(context, '#83c478', 96, 31, 10, 5)
+  rect(context, '#ff85a0', 99, 28, 4, 3)
+
+  // Honey oak wooden plank floor
+  rect(context, '#e9c394', 24, 66, 232, 106)
+  for (let y = 76; y < 172; y += 10) {
+    rect(context, '#d5a875', 24, y, 232, 1)
+    const offset = ((y / 10) % 2) * 18
+    for (let x = 40 + offset; x < 252; x += 36) {
+      rect(context, '#d5a875', x, y - 10, 1, 10)
+    }
+  }
+  // Soft top wall floor shadow
+  rect(context, 'rgba(92, 56, 44, 0.14)', 24, 66, 232, 4)
+
+  // Large pastel mint & cream oval woven rug
+  context.fillStyle = '#c5ebd9'
+  context.beginPath()
+  context.ellipse(140, 124, 48, 26, 0, 0, Math.PI * 2)
+  context.fill()
+  context.strokeStyle = '#6ec2a6'
+  context.lineWidth = 2
+  context.stroke()
+  context.fillStyle = '#fff9ec'
+  context.beginPath()
+  context.ellipse(140, 124, 36, 18, 0, 0, Math.PI * 2)
+  context.fill()
+
+  // Front doorway recess at bottom center + sunlight beam + welcome mat
+  rect(context, '#7c4e3d', 118, 170, 44, 14)
+  rect(context, '#f5d292', 120, 170, 40, 12)
+  context.fillStyle = 'rgba(255, 242, 178, 0.32)'
+  context.beginPath()
+  context.moveTo(120, 170)
+  context.lineTo(160, 170)
+  context.lineTo(170, 150)
+  context.lineTo(110, 150)
+  context.closePath()
+  context.fill()
+
+  // Coral pastel welcome mat
+  rect(context, '#b54c68', 123, 156, 34, 12)
+  rect(context, '#ff8aa6', 124, 157, 32, 10)
+  rect(context, '#ffd6df', 127, 159, 26, 6)
+
+  context.restore()
+  return canvas
+}
+
+function drawRoomWardrobeProp(context) {
+  // Wooden double-door wardrobe (x: 32..70, y: 42..82)
+  rect(context, '#4f3342', 32, 34, 38, 48)
+  rect(context, '#c48358', 34, 36, 34, 44)
+  rect(context, '#dea072', 36, 38, 14, 34)
+  rect(context, '#dea072', 52, 38, 14, 34)
+  rect(context, '#8a553d', 50, 38, 2, 34)
+  rect(context, '#ffd45e', 47, 54, 2, 4)
+  rect(context, '#ffd45e', 53, 54, 2, 4)
+  rect(context, '#ff85a0', 38, 74, 26, 3)
+
+  // Standing full-length mirror next to wardrobe (x: 74..92, y: 44..82)
+  rect(context, '#4f3342', 74, 40, 18, 40)
+  rect(context, '#b97b55', 76, 42, 14, 36)
+  rect(context, '#dcf6ff', 78, 44, 10, 30)
+  rect(context, '#ffffff', 80, 47, 2, 10)
+  rect(context, '#ffffff', 83, 46, 1, 6)
+}
+
+function drawRoomDeskProp(context) {
+  // Study stool tucked under desk (sort behind desk top)
+  rect(context, '#4f3342', 206, 80, 18, 10)
+  rect(context, '#f09db0', 208, 81, 14, 5)
+  rect(context, '#9c6a4c', 209, 86, 3, 4)
+  rect(context, '#9c6a4c', 218, 86, 3, 4)
+
+  // Warm wooden desk (x: 182..248, y: 44..84)
+  rect(context, '#4f3342', 182, 46, 66, 38)
+  rect(context, '#d59364', 184, 48, 62, 16)
+  rect(context, '#eec08e', 186, 49, 58, 12)
+  rect(context, '#b5744c', 184, 64, 62, 18)
+  rect(context, '#9a5f3e', 194, 66, 42, 16)
+
+  // Open review notebook on desk
+  rect(context, '#7c4e3d', 202, 50, 24, 10)
+  rect(context, '#fffdf6', 203, 51, 10, 8)
+  rect(context, '#fffdf6', 215, 51, 10, 8)
+  rect(context, '#e09d78', 205, 53, 6, 1)
+  rect(context, '#e09d78', 205, 55, 5, 1)
+  rect(context, '#68b99c', 217, 53, 6, 1)
+
+  // Cozy desk lamp on left side
+  rect(context, '#4f3342', 187, 36, 12, 14)
+  rect(context, '#ffd45e', 188, 37, 10, 7)
+  rect(context, '#fff5bf', 190, 38, 4, 4)
+  rect(context, '#9c6a4c', 192, 44, 2, 5)
+
+  // Pastel pencil holder on right side
+  rect(context, '#4f3342', 233, 41, 9, 10)
+  rect(context, '#83d1b7', 234, 44, 7, 6)
+  rect(context, '#ff85a0', 235, 40, 2, 4)
+  rect(context, '#ffd45e', 238, 39, 2, 5)
+}
+
+function drawRoomBedProp(context) {
+  // Cozy coral quilt bed (x: 28..76, y: 112..162)
+  rect(context, '#4f3342', 28, 110, 48, 52)
+  rect(context, '#b5744c', 30, 112, 44, 8)
+  rect(context, '#fffaf0', 31, 120, 42, 14)
+  rect(context, '#ffefc7', 37, 122, 30, 8)
+  rect(context, '#ff8fa8', 30, 132, 44, 26)
+  rect(context, '#ffb5c6', 32, 134, 40, 14)
+  rect(context, '#9c6a4c', 30, 156, 44, 4)
+}
+
+function drawRoomPlantProp(context) {
+  // Round yellow cushion + leafy potted plant (x: 222..250, y: 126..160)
+  rect(context, '#4f3342', 204, 144, 16, 12)
+  rect(context, '#ffe07d', 205, 145, 14, 10)
+  rect(context, '#fff4bf', 207, 147, 10, 5)
+
+  rect(context, '#4f3342', 228, 142, 18, 16)
+  rect(context, '#cf7d5c', 229, 143, 16, 14)
+  rect(context, '#e69874', 228, 141, 18, 4)
+  // Green leaves
+  rect(context, '#3b7352', 224, 126, 26, 17)
+  rect(context, '#6cc482', 226, 128, 10, 12)
+  rect(context, '#85dc93', 238, 127, 10, 12)
+  rect(context, '#98ec9e', 231, 123, 12, 11)
+}
+
+function drawStarShelf(context, earnedStars) {
+  // Wooden trophy shelf on right-center wall (x: 192..242, y: 20..36)
+  rect(context, '#7c4e3d', 192, 32, 50, 4)
+  rect(context, '#b9835e', 193, 33, 48, 2)
+  for (let i = 0; i < 3; i++) {
+    const sx = 200 + i * 14
+    const earned = i < earnedStars
+    rect(context, earned ? '#a86b1a' : '#d8bea2', sx, 22, 8, 8)
+    rect(context, earned ? '#ffd45e' : '#f7e6c8', sx + 1, 23, 6, 6)
+    if (earned) rect(context, '#fff8cf', sx + 2, 24, 2, 2)
+  }
+}
+
+export function drawHomeScene(context, roomCanvas, player, walking, facing, time, appearance, activeZone, earnedStars = 0, options = {}) {
+  context.save()
+  context.setTransform(1, 0, 0, 1, 0, 0)
+  context.fillStyle = '#3b2735'
+  context.fillRect(0, 0, context.canvas.width, context.canvas.height)
+  context.restore()
+
+  context.imageSmoothingEnabled = false
+  context.drawImage(roomCanvas, 0, 0, homeRoom.width, homeRoom.height)
+  drawStarShelf(context, earnedStars)
+
+  if (activeZone) {
+    const pulse = 0.38 + 0.22 * Math.sin(time / 180)
+    context.fillStyle = `rgba(255, 229, 128, ${pulse.toFixed(2)})`
+    context.beginPath()
+    context.ellipse(activeZone.x, activeZone.y + 4, 15, 6, 0, 0, Math.PI * 2)
+    context.fill()
+    const bob = Math.round(Math.sin(time / 220) * 1.5)
+    rect(context, '#9e5a1d', activeZone.x - 7, activeZone.y + 4 + bob, 14, 5)
+    rect(context, '#ffe580', activeZone.x - 6, activeZone.y + 5 + bob, 12, 3)
+  }
+
+  const renderables = [
+    { sortY: 82, draw: () => drawRoomWardrobeProp(context) },
+    { sortY: 88, draw: () => drawRoomDeskProp(context) },
+    { sortY: 160, draw: () => drawRoomPlantProp(context) },
+    { sortY: 164, draw: () => drawRoomBedProp(context) },
+    {
+      sortY: player.y,
+      draw: () => drawPlayer(context, player, walking, facing, time, appearance, {
+        alpha: options.playerAlpha,
+        scale: options.playerScale
+      })
+    }
+  ]
+  renderables.sort((a, b) => a.sortY - b.sortY)
+  for (const item of renderables) item.draw()
+}
+
+export function drawIrisTransition(context, canvasWidth, canvasHeight, progress, focusX, focusY) {
+  if (progress <= 0) return
+  const clamped = Math.max(0, Math.min(1, progress))
+  const maxRadius = Math.hypot(canvasWidth, canvasHeight)
+  const radius = Math.max(0, maxRadius * (1 - clamped))
+
+  context.save()
+  context.setTransform(1, 0, 0, 1, 0, 0)
+  context.fillStyle = '#382436'
+  context.beginPath()
+  context.rect(0, 0, canvasWidth, canvasHeight)
+  if (radius > 0.5) {
+    context.arc(focusX, focusY, radius, 0, Math.PI * 2, true)
+  }
+  context.fill('evenodd')
+  context.restore()
 }

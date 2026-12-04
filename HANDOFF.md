@@ -23,11 +23,13 @@
 
 ## 현재 구현
 
-- 국어·영어·수학의 집에 각각 문제 5개가 있다. 오답에는 힌트가 나오고, 정답을 고르면 다음 문제로 넘어갈 수 있다.
+- 국어·영어·수학의 집에서는 `questions/`(과목별 60문항, 총 180문항)에서 미출제 문제를 랜덤으로 5개씩 뽑아 출제하며, 한 번 출제된 문제는 `siyoon-learn-used-questions:<houseId>`에 저장되어 다시 출제되지 않는다. 정답을 맞힌 문제는 `siyoon-learn-solved-questions:<houseId>`에 기록된다.
 - 세 집을 처음 완료할 때마다 별을 하나 얻는다. 같은 집을 다시 풀어도 별이 중복 지급되지 않는다. 별은 총 3개이며, 아이템을 선택해도 차감되지 않는다.
+- 마을 남서쪽에 **시윤이의 집**(`assets/house-home.png`, `(162, 290)`)이 있으며, 집(공부 집 3채 + 시윤이의 집) 앞에서는 문이 열리고 빛나는 출입구로 걸어 들어가고 걸어 나오는 애니메이션 + 원형 아이리스 화면 전환이 재생된다.
+- **시윤이의 집 내부**(`280×196` 걸어 다닐 수 있는 실내 방): 왼쪽 **옷장**에서 머리·복장·안경을 꾸밀 수 있고(`방으로` 복귀), 오른쪽 **복습 책상**에서 지금까지 푼 문제를 과목별 카드(정답·풀이 펼치기)와 랜덤 5문제 **복습 퀴즈**(별·미출제 기록에 영향 없음)로 다시 복습할 수 있다. 아래쪽 **현관문**이나 상단 `마을로 나가기` 버튼으로 마을로 돌아간다.
 - 기본 조합은 양갈래(`braids`) + 민트 탐험복(`explorer`) + 안경 없음(`none`)이다. 옷장에서 헤어스타일 16종·복장 12벌·안경 6종(안경 없음 + 5종)을 독립적으로 고를 수 있어 **총 1,152가지 조합**을 지원하며, `옆 앞머리 단발` 한 가지에서만 정면의 한쪽 눈을 가린다.
 - 누적 별 1·2·3개에서 단계별로 머리·복장·안경이 자동으로 열린다. 별 3개에서 전체 아이템을 사용할 수 있다. 잠긴 카드에는 필요한 남은 별 수가 표시되고 미리보기는 볼 수 있다. 정확한 아이템별 기준은 `game.mjs`의 `catalog`를 확인한다.
-- 고른 모습은 `128×128` 고해상도 치비 도트 페이퍼돌 합성(`hair-back → body → hair-front → glasses → hair-over`, 양갈래 기본 헤어는 `outfit-*.png` 직접 사용 후 `glasses → hair-braids-over` 순으로 합성)으로 마을 캐릭터·하단 말풍선·교실·옷장 미리보기에 반영된다. 걷기 방향이 `explorer` + 13종 준비 헤어(`HAIR_4DIR_IDS`) 조합일 때는 `384×384` 3×3 시트(`walk-explorer-braids.png`, `walk-body-explorer.png`)와 뒷·옆 헤어(`hair-*-{up,side}.png`)·측면 안경(`glasses-*-side.png`)으로 상/하/좌/우 4방향 페이퍼돌 걷기와 발밑 흙먼지·대기 눈 깜빡임을 렌더링하며, 미생성 조합(`crown`·`halfup`·`curls` 및 나머지 11벌 복장)은 기존 걷기 바운스/숨쉬기/틸트·좌우 반전 폴백으로 동작한다. 에셋 로딩 전 폴백으로 32×32 픽셀 프레임이 유지된다.
+- 고른 모습은 `128×128` 고해상도 치비 도트 페이퍼돌 합성(`hair-back → body → hair-front → glasses → hair-over`, 양갈래 기본 헤어는 `outfit-*.png` 직접 사용 후 `glasses → hair-braids-over` 순으로 합성)으로 마을 캐릭터·실내 방·하단 말풍선·교실·옷장 미리보기에 반영된다. 걷기 방향이 `explorer` + 13종 준비 헤어(`HAIR_4DIR_IDS`) 조합일 때는 `384×384` 3×3 시트(`walk-explorer-braids.png`, `walk-body-explorer.png`)와 뒷·옆 헤어(`hair-*-{up,side}.png`)·측면 안경(`glasses-*-side.png`)으로 상/하/좌/우 4방향 페이퍼돌 걷기와 발밑 흙먼지·대기 눈 깜빡임을 렌더링하며, 미생성 조합(`crown`·`halfup`·`curls` 및 나머지 11벌 복장)은 기존 걷기 바운스/숨쉬기/틸트·좌우 반전 폴백으로 동작한다. 에셋 로딩 전 폴백으로 32×32 픽셀 프레임이 유지된다.
 - 별과 착용 선택은 같은 브라우저의 `localStorage`에 저장된다. 집별 별 키는 `siyoon-learn-star:<houseId>`, 착용 키는 `siyoon-learn-wardrobe`다.
 - 맵 카메라가 플레이어를 따라가며 줌은 현재 1.55다. `PIXEL_SCALE = 2` 고해상도 마을 캔버스(`1408×880`)와 3차 베지어·픽셀 SDF 도트 길/광장·Y-정렬 렌더링을 사용하며, 키보드 방향키와 화면 방향키, 집 입구 근처 들어가기 버튼으로 이용할 수 있다.
 
@@ -35,17 +37,17 @@
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html`, `style.css` | 풀스크린 마을 HUD, 방향키, 문제 풀이, 옷장(`헤어`·`복장`·`안경` 탭) UI와 반응형 레이아웃 |
-| `game.mjs` | 입력, 카메라 업데이트, `PIXEL_SCALE = 2` 화면 렌더링, 퀴즈 진행, 별 저장, 옷장 해금(`catalog`)과 착용 |
-| `learning.mjs` | 과목별 문제, 집 위치, 맵 경계, 충돌과 카메라, 퀴즈 상태 함수 |
-| `art.mjs` | `/assets/*.png` 프리로드, `128×128` 캐릭터 페이퍼돌(`hair-over` 포함) 및 4방향 페이퍼돌 걷기(`WALK_BODY_OUTFITS`, `HAIR_4DIR_IDS`) 합성, 2× 픽셀 SDF 도트 마을 지형·Y-정렬 씬·교실 렌더링 |
-| `assets/*.png` | 고해상도 치비 도트 투명 PNG 116개 (복장 12, 분리 바디 12, 4방향 걷기 시트 2, 헤어 15종 앞/뒤 30 + `hair-braids-front` 1 + 안경 위 앞머리 16 + 뒷·옆 헤어 26, 안경 정면 5 + 측면 5, 집 3, 나무·꽃덤불·표지판 4) |
+| `index.html`, `style.css` | 풀스크린 마을·집 HUD(`마을로 나가기`), 방향키, 문제 풀이, 옷장(`헤어`·`복장`·`안경` 탭), 복습 노트(`#review`) UI와 반응형 레이아웃 |
+| `game.mjs` | 입력, 마을↔집 문 출입·아이리스 전환, 카메라 업데이트, `PIXEL_SCALE = 2` 화면 렌더링, 180문항 랜덤 퀴즈·복습 노트·복습 퀴즈, 별 저장, 옷장 해금(`catalog`)과 착용 |
+| `learning.mjs` | 과목별 문제, 집 및 시윤이의 집(`homeHouse`) 위치·실내 방(`homeRoom`), 맵 경계, 충돌·카메라·복습 문제 수집·추출 함수 |
+| `art.mjs` | `/assets/*.png` 프리로드, `128×128` 캐릭터 페이퍼돌(`hair-over` 포함)·4방향 페이퍼돌 걷기(`WALK_BODY_OUTFITS`, `HAIR_4DIR_IDS`), 2× 픽셀 SDF 도트 마을 지형·열린 문/아이리스 전환·실내 방(`buildHomeRoom`, `drawHomeScene`)·Y-정렬 렌더링 |
+| `assets/*.png` | 고해상도 치비 도트 투명 PNG 117개 (복장 12, 분리 바디 12, 4방향 걷기 시트 2, 헤어 15종 앞/뒤 30 + `hair-braids-front` 1 + 안경 위 앞머리 16 + 뒷·옆 헤어 26, 안경 정면 5 + 측면 5, 집 4(`house-home` 포함), 나무·꽃덤불·표지판 4) |
 | `character-sprites.mjs` | 32×32 파스텔 SD 기본 캐릭터(20프레임) 픽셀 그리드 및 폴백 팔레트 |
 | `docs/references/` | 고해상도 치비 도트 목표 스타일(`style-reference.png`) 및 시윤이 메인 시안(`siyoon-hires-hero.jpg`) |
 | `tools/draw-pixelbolt.mjs` | Pixelbolt 레시피 작성과 빌드. 마을·교실·캐릭터 프레임 생성 |
 | `tools/wardrobe-recipes.mjs` | 머리 앞·뒤 레이어와 복장 레시피 |
 | `pixelbolt-art.mjs` | 빌드된 픽셀 데이터. 레시피를 수정하고 다시 생성한다 |
-| `serve.mjs`, `game.test.mjs` | 개발용 HTTP 서버(`/assets/*.png` 정적 서빙 포함)와 핵심 기능 테스트 |
+| `serve.mjs`, `game.test.mjs` | 개발용 HTTP 서버(`/assets/*.png`, `/questions/*.json` 정적 서빙 포함)와 핵심 기능 테스트 |
 
 ## 실행과 확인
 
@@ -67,7 +69,7 @@ node tools/draw-pixelbolt.mjs /path/to/Pixelbolt /tmp/siyoon-pixelbolt-recipes
 
 클라우드 시안은 `/workspace/generated_images`에 있다. 최신 복장 비교는 `pixelbolt-outfits-12.png`, 추가 헤어는 `pixelbolt-hairstyles-new.png`, 옷장 화면은 `pixelbolt-wardrobe-unlock.png`다. 그래픽 빌드 소스는 위 프로젝트 파일에 포함된다.
 
-## 최근 진행 현황 및 다음 작업 (2026-12-03 업데이트)
+## 최근 진행 현황 및 다음 작업 (2026-12-04 업데이트)
 
 ### 완료된 1단계 작업 (2026-12-02)
 - **메인 화면 풀스크린 리디자인** (`index.html`, `style.css`, `game.mjs`, `learning.mjs`): 태블릿 가로(`1180×820`) 풀스크린 마을 맵 + 반투명 파스텔 플로팅 HUD(상단 타이틀·과목별 별 뱃지·옷장 버튼, 하단 둥근 방향키·캐릭터 말풍선·골드 `들어가기` 버튼) 적용. 카메라 중심을 `0.58`로 조정.
@@ -88,24 +90,29 @@ node tools/draw-pixelbolt.mjs /path/to/Pixelbolt /tmp/siyoon-pixelbolt-recipes
 - **안경·목 정렬 및 앞머리 위 레이어 보강** (`art.mjs`, `assets/`):
   - 15종 헤어 눈·턱 기준 좌표 정렬, 턱선 보호 컷 및 12종 바디(`assets/body-*.png`) 목 옆 잔여 흰 구멍 정리, 안경 5종 높이(`y=34..44`) 보정으로 볼 터치·입 노출.
   - 16종 앞머리·옆머리 오버레이(`assets/hair-*-over.png`) 추가 및 `glasses` 위 합성 적용(`옆 앞머리 단발`의 왼쪽 앞머리가 안경알 위로 자연스럽게 내려오도록 처리).
-- **검증 현황**: `npm test` 5/5 통과(`learning.mjs` 무변경), 태블릿 가로(`1180×820`) 브라우저에서 `/assets/*.png` 정상 로드·콘솔/네트워크 오류 0건·교실/옷장/마을 화면 정상 확인.
 
-### 완료된 3단계 작업 (2026-12-04, 4방향 진짜 걷기 아키텍처 & 1단계 78조합)
-- **기본 시윤이 4방향 걷기 시트 구축 & 보정** (`assets/walk-explorer-braids.png`, `art.mjs`):
-  - `384×384` 3×3 걷기 시트(Down / Up / Right, Left는 `art.mjs` 좌우 반전)를 적용하고, Down 걷기 시 `Idle`을 `outfit-explorer.png` 기준(`dy=-1`)으로 교체 및 `Step B` 상체(가방·머리핀)를 `Step A`에서 이식해 깜빡임을 제거하고 `Up Idle` 등 가방을 보정했다.
-- **13종 헤어·측면 안경·탐험복 4방향 페이퍼돌 1단계** (`assets/walk-body-explorer.png`, `assets/hair-*-{up,side}.png`, `assets/hair-braids-front.png`, `assets/glasses-*-side.png`, `art.mjs`):
-  - 13종 헤어(`braids`, `bob`, `ponytail`, `pixie`, `tucked`, `lowtwins`, `bun`, `waves`, `doubles`, `straight`, `headband`, `sidebraid`, `bubble`) 뒷·옆모습(`hair-*-{up,side}.png`), `hair-braids-front.png`, 측면 안경 5종(`glasses-*-side.png`), 숏헤어 걷기 바디 `walk-body-explorer.png`를 생성·정렬해 `art.mjs`(`WALK_BODY_OUTFITS`, `HAIR_4DIR_IDS`)에 연결하고 발밑 흙먼지(`updateAndDrawFootPuffs`)·대기 눈 깜빡임(`drawEyeBlink`)·미생성 조합 폴백을 적용했다.
-- **검증 현황**: `npm test` 6/6 통과, 태블릿 가로(`1180×820`) 브라우저에서 4방향 걷기 및 `높은 포니테일 + 민트 탐험복 + 분홍 안경` 착용 상태 콘솔/네트워크 오류 0건 확인. (이미지 생성기 429 할당량 한도로 나머지 3종 헤어 + 11벌 복장은 다음 세션 확장 대기)
+### 완료된 3단계 작업 (2026-12-03 ~ 12-04, 180문항 랜덤·4방향 걷기·시윤이의 집)
+- **180문항 랜덤·비중복 출제 연동** (`learning.mjs`, `serve.mjs`, `game.mjs`, `game.test.mjs`):
+  - `questions/*.json`(과목별 60문제, 총 180문제)을 `serve.mjs`에서 서빙하고 미출제 문제 중 랜덤 5문제씩 출제(`drawQuizQuestions`).
+  - 출제 이력을 `siyoon-learn-used-questions:<houseId>`에 저장해 중복 출제를 방지하고, 정답 풀이 설명·남은 새 문제 수·전체 완료 후 초기화 옵션을 추가.
+- **기본 시윤이 4방향 걷기 시트 & 13종 헤어·측면 안경 1단계** (`assets/walk-explorer-braids.png`, `assets/walk-body-explorer.png`, `assets/hair-*-{up,side}.png`, `assets/glasses-*-side.png`, `art.mjs`):
+  - `384×384` 3×3 걷기 시트와 13종 헤어(`HAIR_4DIR_IDS`) 뒷·옆모습, 측면 안경 5종, 발밑 흙먼지(`updateAndDrawFootPuffs`)·대기 눈 깜빡임(`drawEyeBlink`)·미생성 조합 폴백 연결.
+- **시윤이의 집, 문 출입 애니메이션, 실내 복습 & 옷장 꾸미기** (`assets/house-home.png`, `learning.mjs`, `art.mjs`, `index.html`, `style.css`, `game.mjs`):
+  - 마을 남서쪽 `(162, 290)`에 민트 지붕·하트 문패의 `시윤이의 집` 추가 및 길·앞마당 소품 재배치.
+  - 공부 집 3채와 시윤이의 집 입장·퇴장 시 문이 열리고 빛나는 출입구로 걸어 들어가고 걸어 나오는 애니메이션 + 원형 아이리스 화면 전환(`drawIrisTransition`) 구현.
+  - `280×196` 걸어 다닐 수 있는 시윤이의 집 실내(`buildHomeRoom`, `drawHomeScene`, 별 장식 선반·옷장·거울·복습 책상·침대·화분) 구현.
+  - 집 안 **옷장**에서 헤어·복장·안경 꾸미기, **복습 책상**(`#review`)에서 `siyoon-learn-solved-questions:<houseId>`에 저장된 푼 문제를 과목별 카드(정답·풀이 보기)와 랜덤 5문제 **복습 퀴즈**로 다시 풀기 지원.
+- **검증 현황**: `npm test` **9/9 통과**, 태블릿 가로(`1180×820`) Playwright E2E로 4방향 걷기·문 출입·시윤이의 집 이동·옷장/안경 착용·복습 노트/복습 퀴즈 완료·마을 복귀 및 117개 PNG/180문항 로드(오류 0건) 확인.
 
 ### 다음 추천 작업
 1. **나머지 4방향 에셋 생성으로 1,152조합 완성 (할당량 초기화 후)**:
    - ① 나머지 헤어 3종(`crown`, `halfup`, `curls`) 뒷·옆 3×2 시트 1장을 생성·슬라이싱해 `assets/hair-*-{up,side}.png`를 추가하고 `art.mjs`의 `HAIR_4DIR_IDS`에 편입.
    - ② 나머지 11벌 복장(`raincoat`~`space`) 숏헤어 3×3 걷기 바디(`assets/walk-body-<outfit>.png`)를 생성해 `art.mjs`의 `WALK_BODY_OUTFITS`에 추가.
-2. **교실 퀴즈(`#room`) 및 옷장(`#wardrobe`) 모달 UI 파스텔 리뉴얼**: 풀스크린 마을과 어울리는 동물의 숲/스타듀밸리 풍 모달 디자인·인터랙션 통일.
+2. **교실 퀴즈(`#room`) 및 옷장(`#wardrobe`) 모달 UI 파스텔 리뉴얼**: 복습 노트(`#review`)와 동일한 크림·우드 톤으로 통일.
 
 ## 후속 작업에 참고할 현재 범위
 
 - 옷장 `안경` 탭은 추가되었으나, 눈 모양·표정 등 얼굴 부위를 바꾸는 선택 UI는 아직 없다.
-- 현재 학습 콘텐츠는 집마다 고정 문제 5개다. 별은 첫 완료로 지급되는 진행 보상이다.
-- 별과 착용 설정은 브라우저 저장소에 있다. 로그인과 기기 간 게임 진행 동기화는 구현 범위에 포함되지 않았다.
+- 학습 콘텐츠는 `questions/*.json` 기준 과목별 60문제(총 180문제)이며, `learning.mjs`의 기본 5문제는 오프라인/페치 실패 폴백으로 유지된다. 별은 집별 첫 완료로 지급되는 진행 보상이다.
+- 별, 착용 설정, 출제·풀이 기록은 브라우저 `localStorage`에 있다. 로그인과 기기 간 게임 진행 동기화는 구현 범위에 포함되지 않았다.
 - 다음 에이전트는 사용자의 다음 요청을 기준으로 작업한다. 이 문서는 별도의 기능 추가나 배포 지시가 아니다.

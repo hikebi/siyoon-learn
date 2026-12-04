@@ -36,6 +36,21 @@ export const houses = [
   }
 ]
 
+export const homeHouse = {
+  id: 'home',
+  kind: 'home',
+  label: '우리집',
+  name: '시윤이의 집',
+  summary: '복습과 옷 꾸미기',
+  x: 162,
+  y: 290,
+  roof: '#6fd3b6',
+  shade: '#398974',
+  light: '#a8edd8'
+}
+
+export const allHouses = [...houses, homeHouse]
+
 export const villageBounds = { x: -94, y: -20, width: 704, height: 440 }
 
 export const island = [
@@ -73,7 +88,7 @@ export function viewToWorld(point, camera) {
 }
 
 export function nearbyHouse(player) {
-  return houses.find(house => Math.abs(player.x - house.x) <= 25 && player.y >= house.y - 1 && player.y <= house.y + 31)
+  return allHouses.find(house => Math.abs(player.x - house.x) <= 25 && player.y >= house.y - 1 && player.y <= house.y + 31)
 }
 
 function isLand(x, y) {
@@ -88,11 +103,99 @@ function isLand(x, y) {
 
 export function movePlayer(player, dx, dy) {
   const walkable = (x, y) => isLand(x - 3, y + 2) && isLand(x + 3, y + 2) &&
-    !houses.some(house => Math.abs(x - house.x) <= 32 && y > house.y - 58 && y < house.y)
+    !allHouses.some(house => Math.abs(x - house.x) <= 32 && y > house.y - 58 && y < house.y)
 
   const x = walkable(player.x + dx, player.y) ? player.x + dx : player.x
   const y = walkable(x, player.y + dy) ? player.y + dy : player.y
   return { x, y }
+}
+
+export const homeRoom = {
+  width: 280,
+  height: 196,
+  floor: { minX: 28, maxX: 252, minY: 66, maxY: 168 },
+  doorThreshold: { minX: 120, maxX: 160, minY: 166, maxY: 178 },
+  spawn: { x: 140, y: 146 },
+  entryStart: { x: 140, y: 170 },
+  obstacles: [
+    { id: 'wardrobe', minX: 30, maxX: 92, minY: 42, maxY: 82 },
+    { id: 'desk', minX: 182, maxX: 248, minY: 44, maxY: 88 },
+    { id: 'bed', minX: 28, maxX: 78, minY: 114, maxY: 164 },
+    { id: 'plant', minX: 222, maxX: 250, minY: 126, maxY: 160 }
+  ],
+  zones: [
+    {
+      id: 'wardrobe',
+      name: '옷장',
+      actionLabel: '옷 갈아입기',
+      guide: '옷장에서 머리·복장·안경을 꾸밀 수 있어요!',
+      x: 61,
+      y: 84,
+      labelX: 61,
+      labelY: 36,
+      hit: { minX: 26, maxX: 104, minY: 74, maxY: 112 },
+      tap: { minX: 24, maxX: 98, minY: 26, maxY: 94 }
+    },
+    {
+      id: 'review',
+      name: '복습 책상',
+      actionLabel: '문제 복습하기',
+      guide: '책상에서 풀었던 문제를 다시 복습할 수 있어요!',
+      x: 215,
+      y: 90,
+      labelX: 215,
+      labelY: 38,
+      hit: { minX: 172, maxX: 252, minY: 76, maxY: 114 },
+      tap: { minX: 176, maxX: 254, minY: 28, maxY: 98 }
+    },
+    {
+      id: 'exit',
+      name: '현관문',
+      actionLabel: '마을로 나가기',
+      guide: '현관문으로 나가면 공부마을로 돌아가요!',
+      x: 140,
+      y: 168,
+      labelX: 140,
+      labelY: 184,
+      hit: { minX: 114, maxX: 166, minY: 152, maxY: 182 },
+      tap: { minX: 112, maxX: 168, minY: 152, maxY: 194 }
+    }
+  ]
+}
+
+export function homeCameraFor(width, height) {
+  const padX = 28
+  const padY = 58
+  const zoom = Math.max(0.95, Math.min(2.2, Math.min(width / (homeRoom.width + padX), height / (homeRoom.height + padY))))
+  return {
+    x: (homeRoom.width - width / zoom) / 2,
+    y: (homeRoom.height - height / zoom) / 2 - 4,
+    zoom
+  }
+}
+
+export function moveHomePlayer(player, dx, dy) {
+  const inBox = (x, y, box, insetX = 0) =>
+    x >= box.minX + insetX && x <= box.maxX - insetX && y >= box.minY && y <= box.maxY
+
+  const walkable = (x, y) => {
+    const insideRoom = inBox(x, y, homeRoom.floor, 4) || inBox(x, y, homeRoom.doorThreshold, 4)
+    if (!insideRoom) return false
+    return !homeRoom.obstacles.some(box =>
+      x >= box.minX - 4 && x <= box.maxX + 4 && y >= box.minY - 2 && y <= box.maxY + 2
+    )
+  }
+
+  const x = walkable(player.x + dx, player.y) ? player.x + dx : player.x
+  const y = walkable(x, player.y + dy) ? player.y + dy : player.y
+  return { x, y }
+}
+
+export function nearbyHomeZone(player) {
+  return homeRoom.zones.find(zone =>
+    player.x >= zone.hit.minX && player.x <= zone.hit.maxX &&
+    player.y >= zone.hit.minY && player.y <= zone.hit.maxY
+  )
 }
 
 export function questionKey(item) {
@@ -111,6 +214,44 @@ export function drawQuizQuestions(pool, usedIds = new Set(), count = 5, random =
     selected,
     remainingCount: unseen.length - selected.length
   }
+}
+
+export function collectReviewQuestions(questionBanks, solvedMap, subject = 'all') {
+  const getBank = house => (questionBanks instanceof Map ? questionBanks.get(house.id) : questionBanks?.[house.id]) ?? house.questions
+  const getSolved = house => (solvedMap instanceof Map ? solvedMap.get(house.id) : solvedMap?.[house.id]) ?? []
+  const targetHouses = subject === 'all' ? houses : houses.filter(house => house.id === subject)
+  const items = []
+  const deduped = new Set()
+
+  for (const house of targetHouses) {
+    const bank = getBank(house)
+    const byKey = new Map()
+    for (const q of bank) byKey.set(questionKey(q), q)
+    for (const q of house.questions) {
+      const k = questionKey(q)
+      if (!byKey.has(k)) byKey.set(k, q)
+    }
+    const solvedList = [...getSolved(house)]
+    for (let i = solvedList.length - 1; i >= 0; i--) {
+      const key = solvedList[i]
+      const q = byKey.get(key)
+      if (!q) continue
+      const uid = house.id + ':' + key
+      if (deduped.has(uid)) continue
+      deduped.add(uid)
+      items.push({ houseId: house.id, houseName: house.name, label: house.label, question: q })
+    }
+  }
+  return items
+}
+
+export function drawReviewQuizQuestions(reviewItems, count = 5, random = Math.random) {
+  const pool = [...reviewItems]
+  for (let index = pool.length - 1; index > 0; index--) {
+    const swap = Math.floor(random() * (index + 1))
+    ;[pool[index], pool[swap]] = [pool[swap], pool[index]]
+  }
+  return pool.slice(0, count)
 }
 
 export function startQuiz(house, questions = house.questions) {

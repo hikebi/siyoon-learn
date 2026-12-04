@@ -12,7 +12,7 @@
   <main class="site">
     <section class="game" aria-label="공부마을 지도">
       <div class="stage">
-        <canvas id="world" width="500" height="290" role="img" aria-label="분홍색 국어 집, 파란색 영어 집, 주황색 수학 집이 있는 마을 지도"></canvas>
+        <canvas id="world" width="500" height="290" role="img" aria-label="분홍색 국어 집, 파란색 영어 집, 주황색 수학 집, 민트색 시윤이의 집이 있는 마을 지도"></canvas>
         <div id="map-labels" class="map-labels" aria-hidden="true"></div>
       </div>
     </section>
@@ -36,6 +36,7 @@
           </div>
           <span class="visually-hidden"><strong id="score">0</strong> / 3</span>
         </div>
+        <button type="button" id="leave-home" class="leave-home-button" hidden>마을로 나가기</button>
         <button type="button" id="open-wardrobe" class="wardrobe-button">옷장</button>
       </div>
     </header>
@@ -61,7 +62,7 @@
       <div class="action-dock action-area">
         <button type="button" id="enter" class="enter" aria-describedby="guide" disabled>
           <span class="door-icon" aria-hidden="true"></span>
-          <span>들어가기</span>
+          <span id="enter-label">들어가기</span>
         </button>
       </div>
     </section>
@@ -97,6 +98,28 @@
         </div>
         <ul id="wardrobe-items" class="wardrobe-items" aria-label="옷장 아이템"></ul>
       </div>
+    </div>
+  </dialog>
+
+  <dialog id="review" class="review" aria-labelledby="review-title">
+    <header class="review-header">
+      <div>
+        <h2 id="review-title">시윤이의 복습 노트</h2>
+        <p id="review-summary" aria-live="polite"></p>
+      </div>
+      <button type="button" id="close-review" class="exit">방으로</button>
+    </header>
+    <div class="review-body">
+      <div class="review-toolbar">
+        <div class="review-filters" role="group" aria-label="과목 선택">
+          <button type="button" data-review-subject="all" aria-pressed="true">전체</button>
+          <button type="button" data-review-subject="korean" aria-pressed="false">국어</button>
+          <button type="button" data-review-subject="english" aria-pressed="false">영어</button>
+          <button type="button" data-review-subject="math" aria-pressed="false">수학</button>
+        </div>
+        <button type="button" id="start-review-quiz" class="review-quiz-btn">복습 퀴즈 풀기</button>
+      </div>
+      <div id="review-content" class="review-content"></div>
     </div>
   </dialog>
   <script type="module" src="/game.mjs"></script>

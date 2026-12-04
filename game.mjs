@@ -1,16 +1,52 @@
-import { advanceQuiz, cameraFor, chooseAnswer, drawQuizQuestions, houses, movePlayer, nearbyHouse, questionKey, spawn, startQuiz, viewToWorld, villageBounds, worldToView } from './learning.mjs'
-import { buildVillage, drawInterior, drawPlayer, drawPortrait, drawUiGraphics, drawVillageScene, onArtReady } from './art.mjs'
+import {
+  advanceQuiz,
+  allHouses,
+  cameraFor,
+  chooseAnswer,
+  collectReviewQuestions,
+  drawQuizQuestions,
+  drawReviewQuizQuestions,
+  homeCameraFor,
+  homeHouse,
+  homeRoom,
+  houses,
+  moveHomePlayer,
+  movePlayer,
+  nearbyHomeZone,
+  nearbyHouse,
+  questionKey,
+  spawn,
+  startQuiz,
+  viewToWorld,
+  worldToView
+} from './learning.mjs'
+import {
+  buildHomeRoom,
+  buildVillage,
+  drawHomeScene,
+  drawInterior,
+  drawIrisTransition,
+  drawPortrait,
+  drawUiGraphics,
+  drawVillageScene,
+  onArtReady
+} from './art.mjs'
 
 const byId = id => document.getElementById(id)
 const world = byId('world')
 const context = world.getContext('2d')
 context.imageSmoothingEnabled = false
 const village = buildVillage()
+const homeRoomCanvas = buildHomeRoom()
 const entrance = byId('enter')
+const enterLabel = byId('enter-label')
+const leaveHomeButton = byId('leave-home')
 const room = byId('room')
 const wardrobe = byId('wardrobe')
+const reviewDialog = byId('review')
 const wardrobeButton = byId('open-wardrobe')
-const modalOpen = () => room.open || wardrobe.open
+const modalOpen = () => room.open || wardrobe.open || reviewDialog.open
+const inputLocked = () => modalOpen() || Boolean(transition)
 const wardrobeKey = 'siyoon-learn-wardrobe'
 const catalog = {
   hair: [
@@ -41,7 +77,7 @@ const quizPanel = byId('quiz')
 const guide = byId('guide')
 const scoreStars = [...document.querySelectorAll('.score-stars .pixel-star')]
 const directionButtons = [...document.querySelectorAll('[data-direction]')]
-const directions = { up: [0,-1], down: [0,1], left: [-1,0], right: [1,0] }
+const directions = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }
 const arrowKey = {
   ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
   w: 'up', W: 'up', s: 'down', S: 'down', a: 'left', A: 'left', d: 'right', D: 'right'
@@ -50,24 +86,39 @@ const icons = { korean: '가', english: 'A', math: '+' }
 const colors = { korean: ['#f7dce0', '#823d52'], english: ['#dceafa', '#315980'], math: ['#f9e7c9', '#7c491f'] }
 const starKey = id => 'siyoon-learn-star:' + id
 const usedQuestionsKey = id => 'siyoon-learn-used-questions:' + id
+const solvedQuestionsKey = id => 'siyoon-learn-solved-questions:' + id
 const activePointers = new Map()
 const activeKeys = new Set()
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const PIXEL_SCALE = 2
 let viewSize = { width: 500, height: 290 }
+let scene = 'village'
 let player = { ...spawn }
+let indoorPlayer = { ...homeRoom.spawn }
 let camera = cameraFor(player, viewSize.width, viewSize.height)
+let homeCamera = homeCameraFor(viewSize.width, viewSize.height)
 let facing = 'down'
 let door
+let homeZone
 let quiz
+let transition = null
+let lastEnteredSubject = null
 let lastFrame = 0
 let focusedOnMap
+let wardrobeReturnTarget
 const completed = loadStars()
 const usedQuestions = loadAllUsedQuestions()
+const solvedQuestions = loadAllSolvedQuestions()
 const questionBanks = new Map(houses.map(house => [house.id, house.questions]))
 let appearance = loadAppearance()
 let wardrobeKind = 'hair'
+let reviewSubject = 'all'
+let reviewQuiz = null
+const revealedReviewKeys = new Set()
+
+const clamp01 = value => Math.max(0, Math.min(1, value))
+const lerp = (start, end, t) => start + (end - start) * clamp01(t)
 
 function loadUsedQuestions(houseId) {
   try {
@@ -104,6 +155,43 @@ function markQuestionUsed(houseId, item) {
   }
 }
 
+function loadSolvedQuestions(houseId) {
+  try {
+    const raw = localStorage.getItem(solvedQuestionsKey(houseId))
+    if (raw === null) return new Set(usedQuestions.get(houseId) ?? [])
+    const parsed = JSON.parse(raw)
+    return new Set(Array.isArray(parsed) ? parsed : [])
+  } catch {
+    return new Set(usedQuestions.get(houseId) ?? [])
+  }
+}
+
+function loadAllSolvedQuestions() {
+  return new Map(houses.map(house => [house.id, loadSolvedQuestions(house.id)]))
+}
+
+function saveSolvedQuestions(houseId) {
+  try {
+    localStorage.setItem(solvedQuestionsKey(houseId), JSON.stringify([...(solvedQuestions.get(houseId) ?? [])]))
+  } catch {
+    // Keep solved-question history in memory when storage is unavailable.
+  }
+}
+
+function markQuestionSolved(houseId, item) {
+  const key = questionKey(item)
+  if (!key) return
+  let solved = solvedQuestions.get(houseId)
+  if (!solved) {
+    solved = new Set()
+    solvedQuestions.set(houseId, solved)
+  }
+  if (!solved.has(key)) {
+    solved.add(key)
+    saveSolvedQuestions(houseId)
+  }
+}
+
 async function loadQuestionBanks() {
   const bundled = typeof window !== 'undefined' ? window.__QUESTION_BANKS__ : null
   await Promise.all(houses.map(async house => {
@@ -120,6 +208,7 @@ async function loadQuestionBanks() {
       // Keep the built-in 5 fallback questions if JSON fetch fails.
     }
   }))
+  if (reviewDialog.open) renderReview()
 }
 
 function loadAppearance() {
@@ -158,12 +247,16 @@ function star() {
 }
 
 const mapLabels = new Map()
+const homeLabels = new Map()
 const missionRows = new Map()
 
-for (const house of houses) {
-  const label = element('span', 'map-label')
+for (const house of allHouses) {
+  const label = element('span', house.id === 'home' ? 'map-label home-label' : 'map-label')
+  if (house.id === 'home') label.textContent = house.name
   byId('map-labels').append(label)
   mapLabels.set(house.id, label)
+
+  if (house.id === 'home') continue
 
   const row = element('li')
   const symbol = element('span', 'subject-icon', icons[house.id])
@@ -176,6 +269,13 @@ for (const house of houses) {
   row.append(symbol, description, star())
   byId('mission-list').append(row)
   missionRows.set(house.id, { row, status })
+}
+
+for (const zone of homeRoom.zones) {
+  const label = element('span', 'map-label indoor-label', zone.name)
+  label.hidden = true
+  byId('map-labels').append(label)
+  homeLabels.set(zone.id, label)
 }
 
 function drawWardrobePortrait(canvas, selection) {
@@ -197,6 +297,7 @@ function resizeWorld() {
     world.height = pixelHeight
     context.imageSmoothingEnabled = false
     camera = cameraFor(player, viewSize.width, viewSize.height)
+    homeCamera = homeCameraFor(viewSize.width, viewSize.height)
   }
 }
 
@@ -248,10 +349,20 @@ function renderWardrobe() {
   if (focused) list.querySelector('[data-item="' + focused + '"]:enabled')?.focus({ preventScroll: true })
 }
 
+function openWardrobe(returnTarget = wardrobeButton) {
+  if (inputLocked()) return
+  wardrobeReturnTarget = returnTarget
+  clearInput()
+  byId('close-wardrobe').textContent = scene === 'home' ? '방으로' : '마을로'
+  renderWardrobe()
+  wardrobe.showModal()
+}
+
 function updateProgress() {
   appearance = availableAppearance(appearance)
   updateGuideAvatar()
   if (wardrobe.open) renderWardrobe()
+  if (reviewDialog.open) renderReview()
   byId('score').textContent = completed.size
   byId('mission-guide').hidden = completed.size !== houses.length
   scoreStars.forEach((icon, index) => icon.classList.toggle('earned', index < completed.size))
@@ -269,27 +380,74 @@ function updateProgress() {
 
 function syncDoor() {
   const nextDoor = nearbyHouse(player)
-  if (door === nextDoor) return
   if (door) {
-    missionRows.get(door.id).row.removeAttribute('aria-current')
-    mapLabels.get(door.id).classList.remove('nearby')
+    missionRows.get(door.id)?.row.removeAttribute('aria-current')
+    mapLabels.get(door.id)?.classList.remove('nearby')
   }
   door = nextDoor
+  if (scene !== 'village') return
   entrance.disabled = !door
+  enterLabel.textContent = door?.id === 'home' ? '집에 들어가기' : '들어가기'
   if (door) {
-    missionRows.get(door.id).row.setAttribute('aria-current', 'location')
-    mapLabels.get(door.id).classList.add('nearby')
-    guide.textContent = door.name + '에 들어갈 수 있어요!'
+    missionRows.get(door.id)?.row.setAttribute('aria-current', 'location')
+    mapLabels.get(door.id)?.classList.add('nearby')
+    guide.textContent = door.id === 'home'
+      ? '시윤이의 집이에요! 안에서 옷을 꾸미고 복습할 수 있어요.'
+      : door.name + '에 들어갈 수 있어요!'
   } else {
     guide.textContent = '방향키로 집 앞까지 걸어가 볼까요?'
+  }
+}
+
+function syncHomeZone() {
+  const nextZone = nearbyHomeZone(indoorPlayer)
+  if (homeZone) homeLabels.get(homeZone.id)?.classList.remove('nearby')
+  homeZone = nextZone
+  if (scene !== 'home') return
+  entrance.disabled = !homeZone
+  enterLabel.textContent = homeZone ? homeZone.actionLabel : '선택하기'
+  if (homeZone) {
+    homeLabels.get(homeZone.id)?.classList.add('nearby')
+    guide.textContent = homeZone.guide
+  } else {
+    guide.textContent = '방향키로 옷장이나 복습 책상으로 걸어가 보세요!'
+  }
+}
+
+function syncSceneUi() {
+  const inHome = scene === 'home'
+  leaveHomeButton.hidden = !inHome
+  for (const label of mapLabels.values()) label.hidden = inHome
+  for (const label of homeLabels.values()) label.hidden = !inHome
+  if (inHome) {
+    if (door) {
+      missionRows.get(door.id)?.row.removeAttribute('aria-current')
+      mapLabels.get(door.id)?.classList.remove('nearby')
+      door = undefined
+    }
+    syncHomeZone()
+  } else {
+    if (homeZone) {
+      homeLabels.get(homeZone.id)?.classList.remove('nearby')
+      homeZone = undefined
+    }
+    syncDoor()
   }
 }
 
 function steer(direction, distance) {
   const [x, y] = directions[direction]
   facing = direction
-  player = movePlayer(player, x * distance, y * distance)
-  syncDoor()
+  if (scene === 'home') {
+    indoorPlayer = moveHomePlayer(indoorPlayer, x * distance, y * distance)
+    syncHomeZone()
+    if (direction === 'down' && indoorPlayer.y >= 173 && Math.abs(indoorPlayer.x - homeRoom.spawn.x) <= 20) {
+      startExitHome()
+    }
+  } else {
+    player = movePlayer(player, x * distance, y * distance)
+    syncDoor()
+  }
 }
 
 function clearInput() {
@@ -305,39 +463,306 @@ function refreshButtons() {
   }
 }
 
+function startEnterHouse(targetHouse) {
+  if (!targetHouse || inputLocked()) return
+  focusedOnMap = document.activeElement
+  clearInput()
+
+  if (reducedMotion.matches) {
+    if (targetHouse.id === 'home') {
+      scene = 'home'
+      indoorPlayer = { ...homeRoom.spawn }
+      facing = 'up'
+      syncSceneUi()
+    } else {
+      lastEnteredSubject = targetHouse
+      openSubjectRoom(targetHouse)
+    }
+    return
+  }
+
+  transition = {
+    kind: targetHouse.id === 'home' ? 'enter-home' : 'enter-subject',
+    house: targetHouse,
+    elapsed: 0,
+    startPos: { ...player },
+    switched: false
+  }
+}
+
+function startExitHome() {
+  if (scene !== 'home' || inputLocked()) return
+  clearInput()
+
+  if (reducedMotion.matches) {
+    scene = 'village'
+    player = { x: homeHouse.x, y: homeHouse.y + 15 }
+    camera = cameraFor(player, viewSize.width, viewSize.height)
+    facing = 'down'
+    syncSceneUi()
+    return
+  }
+
+  transition = {
+    kind: 'exit-home',
+    house: homeHouse,
+    elapsed: 0,
+    startPos: { ...indoorPlayer },
+    switched: false
+  }
+}
+
+function startExitSubject(targetHouse) {
+  if (!targetHouse || reducedMotion.matches) {
+    if (targetHouse) {
+      player = { x: targetHouse.x, y: targetHouse.y + 15 }
+      facing = 'down'
+      syncDoor()
+    }
+    return
+  }
+  clearInput()
+  player = { x: targetHouse.x, y: targetHouse.y - 2 }
+  facing = 'down'
+  transition = {
+    kind: 'exit-subject',
+    house: targetHouse,
+    elapsed: 0,
+    startPos: { ...player },
+    switched: true
+  }
+}
+
+function triggerPrimaryAction() {
+  if (inputLocked()) return
+  if (scene === 'home') {
+    if (!homeZone) return
+    if (homeZone.id === 'wardrobe') openWardrobe(entrance)
+    else if (homeZone.id === 'review') openReview(entrance)
+    else if (homeZone.id === 'exit') startExitHome()
+  } else if (door) {
+    startEnterHouse(door)
+  }
+}
+
 function frame(time) {
   const elapsed = Math.min(lastFrame ? time - lastFrame : 0, 30)
   lastFrame = time
-  const held = [...activeKeys, ...activePointers.values()]
-  const moving = held.at(-1)
-  const previous = player
-  if (moving && !modalOpen()) steer(moving, elapsed * .086)
-  const walking = previous.x !== player.x || previous.y !== player.y
-  const target = cameraFor(player, viewSize.width, viewSize.height)
-  if (reducedMotion.matches) {
-    camera = target
+
+  let renderWalking = false
+  let renderVillagePlayer = player
+  let playerAlpha = 1
+  let playerScale = 1
+  let openDoorHouse = null
+  let irisProgress = 0
+  let irisFocus = { x: world.width / 2, y: world.height / 2 }
+
+  if (transition) {
+    transition.elapsed += elapsed
+    const t = transition.elapsed
+    const house = transition.house
+
+    if (transition.kind === 'enter-home') {
+      if (t < 380) {
+        const walkT = clamp01(t / 320)
+        renderVillagePlayer = {
+          x: lerp(transition.startPos.x, house.x, walkT),
+          y: lerp(transition.startPos.y, house.y - 6, walkT)
+        }
+        player = { ...renderVillagePlayer }
+        facing = 'up'
+        renderWalking = true
+        playerScale = lerp(1, 0.85, walkT)
+        playerAlpha = t < 200 ? 1 : clamp01(1 - (t - 200) / 140)
+        openDoorHouse = house
+        irisProgress = t < 180 ? 0 : clamp01((t - 180) / 200)
+        const doorView = worldToView({ x: house.x, y: house.y - 14 }, camera)
+        irisFocus = { x: doorView.x * PIXEL_SCALE, y: doorView.y * PIXEL_SCALE }
+      } else {
+        if (!transition.switched) {
+          transition.switched = true
+          scene = 'home'
+          indoorPlayer = { ...homeRoom.entryStart }
+          facing = 'up'
+          syncSceneUi()
+        }
+        const inT = clamp01((t - 380) / 280)
+        indoorPlayer = {
+          x: homeRoom.entryStart.x,
+          y: lerp(homeRoom.entryStart.y, homeRoom.spawn.y, inT)
+        }
+        facing = 'up'
+        renderWalking = inT < 1
+        playerAlpha = clamp01(0.2 + (t - 380) / 90 * 0.8)
+        irisProgress = clamp01(1 - (t - 380) / 200)
+        const spawnView = worldToView({ x: homeRoom.entryStart.x, y: homeRoom.entryStart.y - 12 }, homeCamera)
+        irisFocus = { x: spawnView.x * PIXEL_SCALE, y: spawnView.y * PIXEL_SCALE }
+        if (t >= 660) {
+          transition = null
+          indoorPlayer = { ...homeRoom.spawn }
+          syncHomeZone()
+        }
+      }
+    } else if (transition.kind === 'enter-subject') {
+      const walkT = clamp01(t / 320)
+      renderVillagePlayer = {
+        x: lerp(transition.startPos.x, house.x, walkT),
+        y: lerp(transition.startPos.y, house.y - 6, walkT)
+      }
+      player = { ...renderVillagePlayer }
+      facing = 'up'
+      renderWalking = true
+      playerScale = lerp(1, 0.86, walkT)
+      playerAlpha = t < 180 ? 1 : clamp01(1 - (t - 180) / 140)
+      openDoorHouse = house
+      irisProgress = t < 160 ? 0 : clamp01((t - 160) / 200)
+      const doorView = worldToView({ x: house.x, y: house.y - 14 }, camera)
+      irisFocus = { x: doorView.x * PIXEL_SCALE, y: doorView.y * PIXEL_SCALE }
+      if (t >= 380) {
+        lastEnteredSubject = house
+        transition = null
+        player = { x: house.x, y: house.y + 15 }
+        openSubjectRoom(house)
+      }
+    } else if (transition.kind === 'exit-home') {
+      if (t < 300) {
+        const walkT = clamp01(t / 240)
+        indoorPlayer = {
+          x: lerp(transition.startPos.x, homeRoom.entryStart.x, walkT),
+          y: lerp(transition.startPos.y, homeRoom.entryStart.y, walkT)
+        }
+        facing = 'down'
+        renderWalking = true
+        playerAlpha = t < 180 ? 1 : clamp01(1 - (t - 180) / 110)
+        irisProgress = t < 120 ? 0 : clamp01((t - 120) / 180)
+        const doorView = worldToView({ x: homeRoom.entryStart.x, y: homeRoom.entryStart.y - 10 }, homeCamera)
+        irisFocus = { x: doorView.x * PIXEL_SCALE, y: doorView.y * PIXEL_SCALE }
+      } else {
+        if (!transition.switched) {
+          transition.switched = true
+          scene = 'village'
+          player = { x: homeHouse.x, y: homeHouse.y - 2 }
+          camera = cameraFor(player, viewSize.width, viewSize.height)
+          facing = 'down'
+          syncSceneUi()
+        }
+        const outT = clamp01((t - 300) / 300)
+        renderVillagePlayer = {
+          x: homeHouse.x,
+          y: lerp(homeHouse.y - 2, homeHouse.y + 15, outT)
+        }
+        player = { ...renderVillagePlayer }
+        facing = 'down'
+        renderWalking = outT < 1
+        playerScale = lerp(0.88, 1, outT)
+        playerAlpha = clamp01(0.3 + outT * 2.2)
+        openDoorHouse = homeHouse
+        irisProgress = clamp01(1 - (t - 300) / 200)
+        const doorView = worldToView({ x: homeHouse.x, y: homeHouse.y - 14 }, camera)
+        irisFocus = { x: doorView.x * PIXEL_SCALE, y: doorView.y * PIXEL_SCALE }
+        if (t >= 600) {
+          transition = null
+          player = { x: homeHouse.x, y: homeHouse.y + 15 }
+          syncDoor()
+        }
+      }
+    } else if (transition.kind === 'exit-subject') {
+      const outT = clamp01(t / 260)
+      renderVillagePlayer = {
+        x: house.x,
+        y: lerp(house.y - 2, house.y + 15, outT)
+      }
+      player = { ...renderVillagePlayer }
+      facing = 'down'
+      renderWalking = outT < 1
+      playerScale = lerp(0.88, 1, outT)
+      playerAlpha = clamp01(0.35 + outT * 2.2)
+      openDoorHouse = house
+      if (t >= 260) {
+        transition = null
+        player = { x: house.x, y: house.y + 15 }
+        syncDoor()
+      }
+    }
   } else {
-    const blend = 1 - Math.exp(-elapsed / 75)
-    camera.x = Math.abs(target.x - camera.x) < .1 ? target.x : camera.x + (target.x - camera.x) * blend
-    camera.y = Math.abs(target.y - camera.y) < .1 ? target.y : camera.y + (target.y - camera.y) * blend
+    const held = [...activeKeys, ...activePointers.values()]
+    const moving = held.at(-1)
+    if (scene === 'home') {
+      const previous = indoorPlayer
+      if (moving && !inputLocked()) steer(moving, elapsed * .086)
+      renderWalking = previous.x !== indoorPlayer.x || previous.y !== indoorPlayer.y
+    } else {
+      const previous = player
+      if (moving && !inputLocked()) steer(moving, elapsed * .086)
+      renderWalking = previous.x !== player.x || previous.y !== player.y
+      renderVillagePlayer = player
+    }
   }
-  const { zoom } = camera
-  const scale = zoom * PIXEL_SCALE
-  context.setTransform(scale, 0, 0, scale, -camera.x * scale, -camera.y * scale)
-  drawVillageScene(context, village, player, walking && !reducedMotion.matches, facing, reducedMotion.matches ? 0 : time, appearance, door)
-  for (const house of houses) {
-    const label = mapLabels.get(house.id)
-    const position = worldToView({ x: house.x + 8, y: house.y - 62 }, camera)
-    label.style.left = (position.x * 100 / viewSize.width) + '%'
-    label.style.top = (position.y * 100 / viewSize.height) + '%'
+
+  if (scene === 'home') {
+    homeCamera = homeCameraFor(viewSize.width, viewSize.height)
+    const scale = homeCamera.zoom * PIXEL_SCALE
+    context.setTransform(scale, 0, 0, scale, -homeCamera.x * scale, -homeCamera.y * scale)
+    drawHomeScene(
+      context,
+      homeRoomCanvas,
+      indoorPlayer,
+      renderWalking && !reducedMotion.matches,
+      facing,
+      reducedMotion.matches ? 0 : time,
+      appearance,
+      homeZone,
+      completed.size,
+      { playerAlpha, playerScale }
+    )
+    for (const zone of homeRoom.zones) {
+      const label = homeLabels.get(zone.id)
+      const position = worldToView({ x: zone.labelX, y: zone.labelY }, homeCamera)
+      label.style.left = (position.x * 100 / viewSize.width) + '%'
+      label.style.top = (position.y * 100 / viewSize.height) + '%'
+    }
+  } else {
+    const target = cameraFor(player, viewSize.width, viewSize.height)
+    if (reducedMotion.matches || transition?.switched) {
+      camera = target
+    } else {
+      const blend = 1 - Math.exp(-elapsed / 75)
+      camera.x = Math.abs(target.x - camera.x) < .1 ? target.x : camera.x + (target.x - camera.x) * blend
+      camera.y = Math.abs(target.y - camera.y) < .1 ? target.y : camera.y + (target.y - camera.y) * blend
+    }
+    const { zoom } = camera
+    const scale = zoom * PIXEL_SCALE
+    context.setTransform(scale, 0, 0, scale, -camera.x * scale, -camera.y * scale)
+    drawVillageScene(
+      context,
+      village,
+      renderVillagePlayer,
+      renderWalking && !reducedMotion.matches,
+      facing,
+      reducedMotion.matches ? 0 : time,
+      appearance,
+      door,
+      { openDoorHouse, playerAlpha, playerScale }
+    )
+    for (const house of allHouses) {
+      const label = mapLabels.get(house.id)
+      const position = worldToView({ x: house.x + 8, y: house.y - 62 }, camera)
+      label.style.left = (position.x * 100 / viewSize.width) + '%'
+      label.style.top = (position.y * 100 / viewSize.height) + '%'
+    }
   }
+
+  if (irisProgress > 0) {
+    drawIrisTransition(context, world.width, world.height, irisProgress, irisFocus.x, irisFocus.y)
+  }
+
   requestAnimationFrame(frame)
 }
 
 for (const button of directionButtons) {
   const direction = button.dataset.direction
   button.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || modalOpen()) return
+    if (event.button !== 0 || inputLocked()) return
     event.preventDefault()
     button.focus({ preventScroll: true })
     button.setPointerCapture(event.pointerId)
@@ -352,12 +777,12 @@ for (const button of directionButtons) {
     })
   }
   button.addEventListener('click', event => {
-    if (event.detail === 0 && !modalOpen()) steer(direction, 14)
+    if (event.detail === 0 && !inputLocked()) steer(direction, 14)
   })
 }
 
 window.addEventListener('keydown', event => {
-  if (modalOpen() || event.altKey || event.ctrlKey || event.metaKey) return
+  if (inputLocked() || event.altKey || event.ctrlKey || event.metaKey) return
   const direction = arrowKey[event.key]
   if (direction) {
     event.preventDefault()
@@ -366,9 +791,11 @@ window.addEventListener('keydown', event => {
       steer(direction, 5)
       refreshButtons()
     }
-  } else if (event.key === 'Enter' && event.target === document.body && door) {
-    event.preventDefault()
-    enterHouse()
+  } else if (event.key === 'Enter' && event.target === document.body) {
+    if ((scene === 'village' && door) || (scene === 'home' && homeZone)) {
+      event.preventDefault()
+      triggerPrimaryAction()
+    }
   }
 })
 
@@ -383,12 +810,21 @@ window.addEventListener('storage', event => {
     appearance = loadAppearance()
   } else if (event.key === null) {
     completed.clear()
-    for (const house of houses) usedQuestions.set(house.id, new Set())
+    for (const house of houses) {
+      usedQuestions.set(house.id, new Set())
+      solvedQuestions.set(house.id, new Set())
+    }
     appearance = loadAppearance()
   } else {
     const usedHouse = houses.find(house => usedQuestionsKey(house.id) === event.key)
     if (usedHouse) {
       usedQuestions.set(usedHouse.id, loadUsedQuestions(usedHouse.id))
+      return
+    }
+    const solvedHouse = houses.find(house => solvedQuestionsKey(house.id) === event.key)
+    if (solvedHouse) {
+      solvedQuestions.set(solvedHouse.id, loadSolvedQuestions(solvedHouse.id))
+      if (reviewDialog.open) renderReview()
       return
     }
     const house = houses.find(house => starKey(house.id) === event.key)
@@ -414,15 +850,14 @@ function startHouseQuiz(targetHouse) {
   }
 }
 
-function enterHouse() {
-  if (!door || modalOpen()) return
-  focusedOnMap = document.activeElement
+function openSubjectRoom(targetHouse) {
+  if (!targetHouse || modalOpen()) return
   clearInput()
-  byId('room-title').textContent = door.name
-  room.style.setProperty('--subject-bg', colors[door.id][0])
-  room.style.setProperty('--subject-ink', colors[door.id][1])
-  drawInterior(byId('interior').getContext('2d'), door, appearance)
-  startHouseQuiz(door)
+  byId('room-title').textContent = targetHouse.name
+  room.style.setProperty('--subject-bg', colors[targetHouse.id][0])
+  room.style.setProperty('--subject-ink', colors[targetHouse.id][1])
+  drawInterior(byId('interior').getContext('2d'), targetHouse, appearance)
+  startHouseQuiz(targetHouse)
   room.showModal()
   ;(quizPanel.querySelector('.question') ?? quizPanel.querySelector('h3'))?.focus()
 }
@@ -481,6 +916,7 @@ function renderQuiz() {
         : '힌트 · ' + question.hint
       feedback.classList.toggle('is-correct', quiz.correct)
       if (quiz.correct) {
+        markQuestionSolved(quiz.house.id, question)
         for (const button of answers.children) button.disabled = true
         next.hidden = false
         next.focus()
@@ -532,21 +968,230 @@ function showReward() {
   title.focus()
 }
 
-function enterOnDoorTap(event) {
-  if (!door) return
+function openReview(returnTarget = entrance) {
+  if (inputLocked()) return
+  focusedOnMap = returnTarget
+  clearInput()
+  reviewQuiz = null
+  revealedReviewKeys.clear()
+  renderReview()
+  reviewDialog.showModal()
+}
+
+function startReviewQuiz() {
+  const items = collectReviewQuestions(questionBanks, solvedQuestions, reviewSubject)
+  if (items.length === 0) return
+  const selected = drawReviewQuizQuestions(items, 5)
+  reviewQuiz = {
+    items: selected,
+    index: 0,
+    choice: null,
+    correct: false,
+    finished: false
+  }
+  renderReview()
+}
+
+function renderReview() {
+  const totalSolved = collectReviewQuestions(questionBanks, solvedQuestions, 'all').length
+  const totalPool = houses.reduce((sum, house) => sum + (questionBanks.get(house.id) ?? house.questions).length, 0)
+  byId('review-summary').textContent = '지금까지 푼 문제 ' + totalSolved + ' / ' + totalPool + '개 · 배운 내용을 다시 살펴봐요!'
+
+  const subjectButtons = [...reviewDialog.querySelectorAll('[data-review-subject]')]
+  for (const button of subjectButtons) {
+    const subject = button.dataset.reviewSubject
+    const count = collectReviewQuestions(questionBanks, solvedQuestions, subject).length
+    const baseLabel = subject === 'all' ? '전체' : houses.find(h => h.id === subject)?.label ?? subject
+    button.textContent = baseLabel + ' (' + count + ')'
+    button.setAttribute('aria-pressed', reviewSubject === subject)
+  }
+
+  const items = collectReviewQuestions(questionBanks, solvedQuestions, reviewSubject)
+  const startQuizBtn = byId('start-review-quiz')
+  startQuizBtn.hidden = Boolean(reviewQuiz)
+  startQuizBtn.disabled = items.length === 0
+
+  const container = byId('review-content')
+  if (reviewQuiz) {
+    renderReviewQuiz(container)
+    return
+  }
+
+  if (items.length === 0) {
+    const empty = element('div', 'review-empty')
+    const emptyTitle = element('strong', '', '아직 복습할 문제가 없어요')
+    const emptyHint = element('p', '', '국어·영어·수학의 집에 가서 문제를 풀면 시윤이의 집 책상에서 언제든 다시 복습할 수 있어요!')
+    empty.append(emptyTitle, emptyHint)
+    container.replaceChildren(empty)
+    return
+  }
+
+  const list = element('ul', 'review-list')
+  for (const entry of items) {
+    const uid = entry.houseId + ':' + questionKey(entry.question)
+    const expanded = revealedReviewKeys.has(uid)
+
+    const card = element('li', 'review-card')
+    const meta = element('div', 'review-meta')
+    const tag = element('span', 'review-subject-tag', entry.label)
+    tag.style.setProperty('--subject-bg', colors[entry.houseId][0])
+    tag.style.setProperty('--subject-ink', colors[entry.houseId][1])
+    meta.append(tag)
+    if (entry.question.topic) {
+      meta.append(element('span', 'review-topic', entry.question.topic))
+    }
+
+    const prompt = element('p', 'review-prompt', entry.question.prompt)
+    const actions = element('div', 'review-card-actions')
+    const toggle = element('button', 'review-toggle', expanded ? '가리기' : '정답·풀이 보기')
+    toggle.type = 'button'
+    toggle.setAttribute('aria-expanded', expanded)
+    actions.append(toggle)
+
+    const answerBox = element('div', 'review-answer-box')
+    answerBox.hidden = !expanded
+    answerBox.append(element('div', 'review-answer-badge', '정답 · ' + entry.question.answer))
+    const detail = entry.question.explanation || entry.question.hint
+    if (detail) answerBox.append(element('p', '', detail))
+
+    toggle.addEventListener('click', () => {
+      if (revealedReviewKeys.has(uid)) revealedReviewKeys.delete(uid)
+      else revealedReviewKeys.add(uid)
+      const open = revealedReviewKeys.has(uid)
+      toggle.setAttribute('aria-expanded', open)
+      toggle.textContent = open ? '가리기' : '정답·풀이 보기'
+      answerBox.hidden = !open
+    })
+
+    card.append(meta, prompt, actions, answerBox)
+    list.append(card)
+  }
+  container.replaceChildren(list)
+}
+
+function renderReviewQuiz(container) {
+  if (reviewQuiz.finished) {
+    const box = element('div', 'reward review-quiz-box')
+    const title = element('h3', '', '복습 완료! 정말 잘했어요!')
+    title.tabIndex = -1
+    const msg = element('p', '', '방금 푼 ' + reviewQuiz.items.length + '문제를 모두 멋지게 복습했어요.')
+    const backList = element('button', 'return', '복습 노트로 돌아가기')
+    backList.type = 'button'
+    backList.addEventListener('click', () => {
+      reviewQuiz = null
+      renderReview()
+    })
+    const retry = element('button', 'exit', '한 번 더 복습 퀴즈 풀기')
+    retry.type = 'button'
+    retry.addEventListener('click', startReviewQuiz)
+    box.append(star(), title, msg, backList, retry)
+    container.replaceChildren(box)
+    title.focus()
+    return
+  }
+
+  const entry = reviewQuiz.items[reviewQuiz.index]
+  const question = entry.question
+  const current = reviewQuiz.index + 1
+  const total = reviewQuiz.items.length
+
+  const box = element('div', 'review-quiz-box')
+  const count = element('p', 'counter', current + ' / ' + total + ' 복습')
+  const bar = element('progress', 'quiz-progress')
+  bar.setAttribute('aria-label', '복습 진행')
+  bar.max = total
+  bar.value = current
+  const tag = element('span', 'review-subject-tag', entry.label)
+  tag.style.setProperty('--subject-bg', colors[entry.houseId][0])
+  tag.style.setProperty('--subject-ink', colors[entry.houseId][1])
+  const progress = element('div', 'progress-row')
+  progress.append(tag, count, bar)
+
+  const title = element('h3', 'question', question.prompt)
+  title.tabIndex = -1
+  const answers = element('div', 'answers')
+  const feedback = element('p', 'feedback')
+  feedback.setAttribute('role', 'status')
+  const next = element('button', 'next', reviewQuiz.index === total - 1 ? '복습 결과 보기' : '다음 문제')
+  next.type = 'button'
+  next.hidden = true
+
+  for (const option of question.options) {
+    const answer = element('button', 'answer', option)
+    answer.type = 'button'
+    answer.addEventListener('click', () => {
+      if (reviewQuiz.correct) return
+      const ok = option === question.answer
+      reviewQuiz.choice = option
+      reviewQuiz.correct = ok
+      answers.querySelector('.incorrect')?.classList.remove('incorrect')
+      answer.classList.add(ok ? 'correct' : 'incorrect')
+      feedback.textContent = ok
+        ? (question.explanation ? '정답이에요! ' + question.explanation : '정답이에요!')
+        : '힌트 · ' + question.hint
+      feedback.classList.toggle('is-correct', ok)
+      if (ok) {
+        for (const btn of answers.children) btn.disabled = true
+        next.hidden = false
+        next.focus()
+      }
+    })
+    answers.append(answer)
+  }
+
+  next.addEventListener('click', () => {
+    if (!reviewQuiz.correct) return
+    if (reviewQuiz.index === total - 1) {
+      reviewQuiz.finished = true
+    } else {
+      reviewQuiz.index += 1
+      reviewQuiz.choice = null
+      reviewQuiz.correct = false
+    }
+    renderReview()
+    container.querySelector('.question')?.focus()
+  })
+
+  box.append(progress, title, answers, feedback, next)
+  container.replaceChildren(box)
+}
+
+function handleWorldTap(event) {
+  if (inputLocked()) return
   const bounds = world.getBoundingClientRect()
+  if (scene === 'home') {
+    const { x, y } = viewToWorld({
+      x: (event.clientX - bounds.left) * viewSize.width / bounds.width,
+      y: (event.clientY - bounds.top) * viewSize.height / bounds.height
+    }, homeCamera)
+    const tapped = homeRoom.zones.find(zone =>
+      x >= zone.tap.minX && x <= zone.tap.maxX && y >= zone.tap.minY && y <= zone.tap.maxY
+    )
+    if (!tapped) return
+    if (tapped.id === 'wardrobe') openWardrobe(entrance)
+    else if (tapped.id === 'review') openReview(entrance)
+    else if (tapped.id === 'exit') startExitHome()
+    return
+  }
+  if (!door) return
   const { x, y } = viewToWorld({
     x: (event.clientX - bounds.left) * viewSize.width / bounds.width,
     y: (event.clientY - bounds.top) * viewSize.height / bounds.height
   }, camera)
-  if (Math.abs(x - door.x) <= 16 && y >= door.y - 29 && y <= door.y + 12) enterHouse()
+  if (Math.abs(x - door.x) <= 16 && y >= door.y - 29 && y <= door.y + 12) startEnterHouse(door)
 }
 
-entrance.addEventListener('click', enterHouse)
-world.addEventListener('click', enterOnDoorTap)
+entrance.addEventListener('click', triggerPrimaryAction)
+leaveHomeButton.addEventListener('click', startExitHome)
+world.addEventListener('click', handleWorldTap)
 byId('exit').addEventListener('click', () => room.close())
 room.addEventListener('close', () => {
   clearInput()
+  if (lastEnteredSubject) {
+    const subjectHouse = lastEnteredSubject
+    lastEnteredSubject = null
+    startExitSubject(subjectHouse)
+  }
   if (focusedOnMap instanceof HTMLElement && focusedOnMap !== document.body) {
     focusedOnMap.focus({ preventScroll: true })
   } else {
@@ -555,16 +1200,12 @@ room.addEventListener('close', () => {
 })
 
 drawUiGraphics(document.documentElement.style, byId('brand-book'))
-wardrobeButton.addEventListener('click', () => {
-  if (modalOpen()) return
-  clearInput()
-  renderWardrobe()
-  wardrobe.showModal()
-})
+wardrobeButton.addEventListener('click', () => openWardrobe(wardrobeButton))
 byId('close-wardrobe').addEventListener('click', () => wardrobe.close())
 wardrobe.addEventListener('close', () => {
   clearInput()
-  wardrobeButton.focus({ preventScroll: true })
+  const target = wardrobeReturnTarget instanceof HTMLElement ? wardrobeReturnTarget : wardrobeButton
+  target.focus({ preventScroll: true })
 })
 const filters = [...wardrobe.querySelectorAll('[data-wardrobe-kind]')]
 for (const button of filters) {
@@ -574,6 +1215,27 @@ for (const button of filters) {
     renderWardrobe()
   })
 }
+
+byId('close-review').addEventListener('click', () => reviewDialog.close())
+byId('start-review-quiz').addEventListener('click', startReviewQuiz)
+reviewDialog.addEventListener('close', () => {
+  clearInput()
+  reviewQuiz = null
+  if (focusedOnMap instanceof HTMLElement && focusedOnMap !== document.body) {
+    focusedOnMap.focus({ preventScroll: true })
+  } else {
+    entrance.focus({ preventScroll: true })
+  }
+})
+const reviewFilters = [...reviewDialog.querySelectorAll('[data-review-subject]')]
+for (const button of reviewFilters) {
+  button.addEventListener('click', () => {
+    reviewSubject = button.dataset.reviewSubject
+    reviewQuiz = null
+    renderReview()
+  })
+}
+
 onArtReady(() => {
   updateGuideAvatar()
   if (wardrobe.open) renderWardrobe()
@@ -585,7 +1247,7 @@ if (typeof ResizeObserver === 'function' && world.parentElement) {
 }
 window.addEventListener('resize', resizeWorld)
 updateProgress()
-syncDoor()
+syncSceneUi()
 refreshButtons()
 loadQuestionBanks()
 requestAnimationFrame(frame)
