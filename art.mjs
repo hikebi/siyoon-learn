@@ -16,7 +16,8 @@ const HAIR_IDS = [
 const GLASSES_IDS = ['round', 'pink', 'gold', 'mint', 'star']
 const VILLAGE_ASSET_IDS = [
   'house-korean', 'house-english', 'house-math', 'house-home',
-  'tree-green', 'tree-peach', 'bush-flowers', 'signpost'
+  'tree-green', 'tree-peach', 'bush-flowers', 'signpost',
+  'room-home-bg', 'room-wardrobe', 'room-desk', 'room-bed', 'room-plant'
 ]
 const GLASSES_COLORS = {
   round: '#7c4d3e',
@@ -1252,28 +1253,59 @@ function drawRoomPlantProp(context) {
   rect(context, '#98ec9e', 231, 123, 12, 11)
 }
 
+function drawRoomPropImage(context, id, x, y, w, h, shadow, fallback) {
+  const img = villageImages.get(id)
+  if (!isLoaded(img)) {
+    fallback()
+    return
+  }
+  if (shadow) {
+    context.fillStyle = 'rgba(72, 44, 34, 0.24)'
+    context.beginPath()
+    context.ellipse(shadow.cx, shadow.cy, shadow.rx, shadow.ry, 0, 0, Math.PI * 2)
+    context.fill()
+  }
+  const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight)
+  const dw = img.naturalWidth * scale
+  const dh = img.naturalHeight * scale
+  const dx = x + (w - dw) / 2
+  const dy = y + (h - dh)
+  context.imageSmoothingEnabled = false
+  context.drawImage(img, dx, dy, dw, dh)
+}
+
 function drawStarShelf(context, earnedStars) {
-  // Wooden trophy shelf on right-center wall (x: 192..242, y: 20..36)
-  rect(context, '#7c4e3d', 192, 32, 50, 4)
-  rect(context, '#b9835e', 193, 33, 48, 2)
+  // Compact wooden trophy shelf on upper right wall above the desk (x: 196..244, y: 15..27)
+  rect(context, '#4f3342', 196, 23, 48, 4)
+  rect(context, '#b9835e', 197, 24, 46, 2)
+  rect(context, '#7c4e3d', 201, 26, 3, 2)
+  rect(context, '#7c4e3d', 236, 26, 3, 2)
   for (let i = 0; i < 3; i++) {
-    const sx = 200 + i * 14
+    const sx = 203 + i * 13
     const earned = i < earnedStars
-    rect(context, earned ? '#a86b1a' : '#d8bea2', sx, 22, 8, 8)
-    rect(context, earned ? '#ffd45e' : '#f7e6c8', sx + 1, 23, 6, 6)
-    if (earned) rect(context, '#fff8cf', sx + 2, 24, 2, 2)
+    rect(context, '#4f3342', sx, 16, 8, 8)
+    rect(context, earned ? '#ffd45e' : '#e8d6be', sx + 1, 17, 6, 6)
+    if (earned) {
+      rect(context, '#fff8cf', sx + 2, 18, 2, 2)
+      rect(context, '#f0a629', sx + 4, 21, 3, 2)
+    }
   }
 }
 
 export function drawHomeScene(context, roomCanvas, player, walking, facing, time, appearance, activeZone, earnedStars = 0, options = {}) {
+  const bgImg = villageImages.get('room-home-bg')
   context.save()
   context.setTransform(1, 0, 0, 1, 0, 0)
-  context.fillStyle = '#3b2735'
+  context.fillStyle = isLoaded(bgImg) ? '#2c1215' : '#3b2735'
   context.fillRect(0, 0, context.canvas.width, context.canvas.height)
   context.restore()
 
   context.imageSmoothingEnabled = false
-  context.drawImage(roomCanvas, 0, 0, homeRoom.width, homeRoom.height)
+  if (isLoaded(bgImg)) {
+    context.drawImage(bgImg, 0, 0, homeRoom.width, homeRoom.height)
+  } else {
+    context.drawImage(roomCanvas, 0, 0, homeRoom.width, homeRoom.height)
+  }
   drawStarShelf(context, earnedStars)
 
   if (activeZone) {
@@ -1288,10 +1320,38 @@ export function drawHomeScene(context, roomCanvas, player, walking, facing, time
   }
 
   const renderables = [
-    { sortY: 82, draw: () => drawRoomWardrobeProp(context) },
-    { sortY: 88, draw: () => drawRoomDeskProp(context) },
-    { sortY: 160, draw: () => drawRoomPlantProp(context) },
-    { sortY: 164, draw: () => drawRoomBedProp(context) },
+    {
+      sortY: 82,
+      draw: () => drawRoomPropImage(
+        context, 'room-wardrobe', 27, 23, 70, 63,
+        { cx: 62, cy: 85, rx: 32, ry: 4 },
+        () => drawRoomWardrobeProp(context)
+      )
+    },
+    {
+      sortY: 88,
+      draw: () => drawRoomPropImage(
+        context, 'room-desk', 178, 28, 76, 63,
+        { cx: 216, cy: 89, rx: 33, ry: 4 },
+        () => drawRoomDeskProp(context)
+      )
+    },
+    {
+      sortY: 160,
+      draw: () => drawRoomPropImage(
+        context, 'room-plant', 206, 116, 46, 51,
+        { cx: 229, cy: 164, rx: 21, ry: 5 },
+        () => drawRoomPlantProp(context)
+      )
+    },
+    {
+      sortY: 164,
+      draw: () => drawRoomPropImage(
+        context, 'room-bed', 24, 103, 54, 67,
+        { cx: 51, cy: 168, rx: 25, ry: 5 },
+        () => drawRoomBedProp(context)
+      )
+    },
     {
       sortY: player.y,
       draw: () => drawPlayer(context, player, walking, facing, time, appearance, {

@@ -41,7 +41,7 @@
 | `game.mjs` | 입력, 마을↔집 문 출입·아이리스 전환, 카메라 업데이트, `PIXEL_SCALE = 2` 화면 렌더링, 180문항 랜덤 퀴즈·복습 노트·복습 퀴즈, 별 저장, 옷장 해금(`catalog`)과 착용 |
 | `learning.mjs` | 과목별 문제, 집 및 시윤이의 집(`homeHouse`) 위치·실내 방(`homeRoom`), 맵 경계, 충돌·카메라·복습 문제 수집·추출 함수 |
 | `art.mjs` | `/assets/*.png` 프리로드, `128×128` 캐릭터 페이퍼돌(`hair-over` 포함)·4방향 페이퍼돌 걷기(`WALK_BODY_OUTFITS`, `HAIR_4DIR_IDS`), 2× 픽셀 SDF 도트 마을 지형·열린 문/아이리스 전환·실내 방(`buildHomeRoom`, `drawHomeScene`)·Y-정렬 렌더링 |
-| `assets/*.png` | 고해상도 치비 도트 투명 PNG 117개 (복장 12, 분리 바디 12, 4방향 걷기 시트 2, 헤어 15종 앞/뒤 30 + `hair-braids-front` 1 + 안경 위 앞머리 16 + 뒷·옆 헤어 26, 안경 정면 5 + 측면 5, 집 4(`house-home` 포함), 나무·꽃덤불·표지판 4) |
+| `assets/*.png` | 고해상도 치비 도트 투명 PNG 122개 (복장 12, 분리 바디 12, 4방향 걷기 시트 2, 헤어 15종 앞/뒤 30 + `hair-braids-front` 1 + 안경 위 앞머리 16 + 뒷·옆 헤어 26, 안경 정면 5 + 측면 5, 집 4(`house-home` 포함), 나무·꽃덤불·표지판 4, 시윤이의 집 실내 배경·가구 5(`room-{home-bg,wardrobe,desk,bed,plant}`)) |
 | `character-sprites.mjs` | 32×32 파스텔 SD 기본 캐릭터(20프레임) 픽셀 그리드 및 폴백 팔레트 |
 | `docs/references/` | 고해상도 치비 도트 목표 스타일(`style-reference.png`) 및 시윤이 메인 시안(`siyoon-hires-hero.jpg`) |
 | `tools/draw-pixelbolt.mjs` | Pixelbolt 레시피 작성과 빌드. 마을·교실·캐릭터 프레임 생성 |
@@ -100,15 +100,37 @@ node tools/draw-pixelbolt.mjs /path/to/Pixelbolt /tmp/siyoon-pixelbolt-recipes
 - **시윤이의 집, 문 출입 애니메이션, 실내 복습 & 옷장 꾸미기** (`assets/house-home.png`, `learning.mjs`, `art.mjs`, `index.html`, `style.css`, `game.mjs`):
   - 마을 남서쪽 `(162, 290)`에 민트 지붕·하트 문패의 `시윤이의 집` 추가 및 길·앞마당 소품 재배치.
   - 공부 집 3채와 시윤이의 집 입장·퇴장 시 문이 열리고 빛나는 출입구로 걸어 들어가고 걸어 나오는 애니메이션 + 원형 아이리스 화면 전환(`drawIrisTransition`) 구현.
-  - `280×196` 걸어 다닐 수 있는 시윤이의 집 실내(`buildHomeRoom`, `drawHomeScene`, 별 장식 선반·옷장·거울·복습 책상·침대·화분) 구현.
+  - `280×196` 걸어 다닐 수 있는 시윤이의 집 실내(`buildHomeRoom`, `drawHomeScene`, 별 장식 선반·옷장·거울·복습 책상·침대·화분)를 마을 지도와 동일한 고해상도 16비트 코지 도트 에셋 5종(`room-home-bg.png`, `room-wardrobe.png`, `room-desk.png`, `room-bed.png`, `room-plant.png`)과 바닥 그림자·Y-정렬로 업그레이드(로딩 전 프로시저럴 폴백 유지).
   - 집 안 **옷장**에서 헤어·복장·안경 꾸미기, **복습 책상**(`#review`)에서 `siyoon-learn-solved-questions:<houseId>`에 저장된 푼 문제를 과목별 카드(정답·풀이 보기)와 랜덤 5문제 **복습 퀴즈**로 다시 풀기 지원.
-- **검증 현황**: `npm test` **9/9 통과**, 태블릿 가로(`1180×820`) Playwright E2E로 4방향 걷기·문 출입·시윤이의 집 이동·옷장/안경 착용·복습 노트/복습 퀴즈 완료·마을 복귀 및 117개 PNG/180문항 로드(오류 0건) 확인.
+- **검증 현황**: `npm test` **9/9 통과**, 태블릿 가로(`1180×820`) Playwright E2E로 4방향 걷기·문 출입·시윤이의 집 고해상도 실내 이동·옷장/안경 착용·복습 노트/복습 퀴즈 완료·마을 복귀 및 122개 PNG/180문항 로드(오류 0건) 확인.
 
 ### 다음 추천 작업
 1. **나머지 4방향 에셋 생성으로 1,152조합 완성 (할당량 초기화 후)**:
    - ① 나머지 헤어 3종(`crown`, `halfup`, `curls`) 뒷·옆 3×2 시트 1장을 생성·슬라이싱해 `assets/hair-*-{up,side}.png`를 추가하고 `art.mjs`의 `HAIR_4DIR_IDS`에 편입.
    - ② 나머지 11벌 복장(`raincoat`~`space`) 숏헤어 3×3 걷기 바디(`assets/walk-body-<outfit>.png`)를 생성해 `art.mjs`의 `WALK_BODY_OUTFITS`에 추가.
 2. **교실 퀴즈(`#room`) 및 옷장(`#wardrobe`) 모달 UI 파스텔 리뉴얼**: 복습 노트(`#review`)와 동일한 크림·우드 톤으로 통일.
+
+## 아트 에셋 제작 규칙 (다른 에이전트 작업 시 필수 준수)
+
+새 배경·가구·소품·캐릭터 에셋을 추가할 때는 마을 지도와 실내 방의 퀄리티 편차가 생기지 않도록 아래 규칙을 반드시 따른다.
+
+1. **레퍼런스 이미지 첨부 고정**:
+   - 이미지 생성 시 반드시 기존 기준 에셋을 레퍼런스로 함께 전달해 색감·선 굵기·픽셀 밀도를 통일한다.
+   - 기준 파일: `docs/references/style-reference.png`, `assets/house-home.png`, `assets/room-home-bg.png`, `assets/room-wardrobe.png`
+2. **화풍 및 시점 통일**:
+   - **스타일**: 스타듀밸리·동물의 숲 풍 16-bit/32-bit 코지 파스텔 도트 아트, 짙은 코코아 브라운 외곽선(`#4f3342` 계열), 따뜻한 파스텔 팔레트.
+   - **시점**: 아이소메트릭(기울어진 3/4 시점) 금지. 반드시 **정면 탑다운 RPG 직교 시점(`straight-on front-facing orthographic top-down RPG view`)**으로 생성한다.
+   - Canvas `rect()`로 임시 사각형 그래픽을 대체하는 대신 고해상도 PNG를 `assets/`에 추가하고 `art.mjs`(`VILLAGE_ASSET_IDS` 등)에 연결한다. 기존 프로시저럴 그리기는 로딩 전 폴백으로만 유지한다.
+3. **이미지 생성 핵심 프롬프트 키워드**:
+   - **실내/배경**: `cozy 16-bit/32-bit pastel pixel art, top-down RPG interior, straight-on orthographic front view, dark cocoa-brown pixel outlines, warm sunlit honey-oak wood floor, crisp pixel clusters, no text, no characters, no furniture`
+   - **단독 가구/소품**: `single game sprite on pure solid #FFFFFF white background, straight-on front-facing top-down RPG view (NOT isometric, NOT angled), matching the exact pixel density and dark cocoa-brown outline of the reference image, no ground shadow, no text`
+4. **투명 PNG 추출 규칙**:
+   - 순백(`#FFFFFF`) 배경에 단독 생성한 뒤 **외곽 flood-fill + 2-pass 흰색 테두리(fringe) 제거**로 투명 PNG를 추출한다.
+   - 공책·베개·눈동자처럼 **내부에 흰색 요소가 있는 스프라이트는 전체 내부 구멍 일괄 제거 금지** — 다리 사이 등 하단 영역만 선택 제거한다.
+5. **시각 검증 및 재생성 기준**:
+   - 반영 직후 배경+소품 합성 또는 실제 브라우저(`1180×820`) 스크린샷을 직접 확인한다.
+   - 시점이 기울어졌거나 흰 테두리(halo)·구멍이 보이면 그대로 쓰지 않고 프롬프트를 보완해 **재생성**한다.
+   - 최종적으로 `npm test` 전체 통과와 콘솔·네트워크 오류 0건을 확인한다.
 
 ## 후속 작업에 참고할 현재 범위
 
