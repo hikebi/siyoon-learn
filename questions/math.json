@@ -1,902 +1,962 @@
 [
   {
-    "id": "mat-001",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "23 + 14 = □. 빈칸에 들어갈 수는?",
+    "id": "mat-v2-001",
+    "stage": "grade-2-sem2-review",
+    "unit": "네 자리 수",
+    "topic": "네 자리 수",
+    "difficulty": "practice",
+    "prompt": "탐험 카드 번호는 5,064예요. 6이 나타내는 값은 얼마인가요?",
     "options": [
-      "37",
-      "38",
-      "27"
-    ],
-    "answer": "37",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "14를 10과 4로 나누어 더해요. 23 + 10 = 33, 여기에 4을 더하면 37예요."
-  },
-  {
-    "id": "mat-002",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "32 + 26 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "48",
-      "59",
-      "58"
-    ],
-    "answer": "58",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "26를 20과 6로 나누어 더해요. 32 + 20 = 52, 여기에 6을 더하면 58예요."
-  },
-  {
-    "id": "mat-003",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "45 + 17 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "62",
-      "52",
-      "63"
-    ],
-    "answer": "62",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "17를 10과 7로 나누어 더해요. 45 + 10 = 55, 여기에 7을 더하면 62예요."
-  },
-  {
-    "id": "mat-004",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "56 + 28 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "84",
-      "74",
-      "85"
-    ],
-    "answer": "84",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "28를 20과 8로 나누어 더해요. 56 + 20 = 76, 여기에 8을 더하면 84예요."
-  },
-  {
-    "id": "mat-005",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "37 + 49 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "87",
-      "76",
-      "86"
-    ],
-    "answer": "86",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "49를 40과 9로 나누어 더해요. 37 + 40 = 77, 여기에 9을 더하면 86예요."
-  },
-  {
-    "id": "mat-006",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "18 + 24 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "43",
-      "32",
-      "42"
-    ],
-    "answer": "42",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "24를 20과 4로 나누어 더해요. 18 + 20 = 38, 여기에 4을 더하면 42예요."
-  },
-  {
-    "id": "mat-007",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "61 + 15 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "77",
-      "76",
-      "66"
-    ],
-    "answer": "76",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "15를 10과 5로 나누어 더해요. 61 + 10 = 71, 여기에 5을 더하면 76예요."
-  },
-  {
-    "id": "mat-008",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "47 + 35 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "83",
-      "72",
-      "82"
-    ],
-    "answer": "82",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "35를 30과 5로 나누어 더해요. 47 + 30 = 77, 여기에 5을 더하면 82예요."
-  },
-  {
-    "id": "mat-009",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "29 + 34 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "64",
-      "63",
-      "53"
-    ],
-    "answer": "63",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "34를 30과 4로 나누어 더해요. 29 + 30 = 59, 여기에 4을 더하면 63예요."
-  },
-  {
-    "id": "mat-010",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 덧셈",
-    "difficulty": "basic",
-    "prompt": "58 + 36 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "95",
-      "84",
-      "94"
-    ],
-    "answer": "94",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "36를 30과 6로 나누어 더해요. 58 + 30 = 88, 여기에 6을 더하면 94예요."
-  },
-  {
-    "id": "mat-011",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "48 − 16 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "31",
-      "32",
-      "42"
-    ],
-    "answer": "32",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "16를 10과 6로 나누어 빼요. 48 − 10 = 38, 여기서 6을 빼면 32예요."
-  },
-  {
-    "id": "mat-012",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "67 − 24 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "53",
-      "43",
-      "42"
-    ],
-    "answer": "43",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "24를 20과 4로 나누어 빼요. 67 − 20 = 47, 여기서 4을 빼면 43예요."
-  },
-  {
-    "id": "mat-013",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "53 − 28 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "24",
-      "25",
-      "35"
-    ],
-    "answer": "25",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "28를 20과 8로 나누어 빼요. 53 − 20 = 33, 여기서 8을 빼면 25예요."
-  },
-  {
-    "id": "mat-014",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "71 − 36 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "35",
-      "45",
-      "34"
-    ],
-    "answer": "35",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "36를 30과 6로 나누어 빼요. 71 − 30 = 41, 여기서 6을 빼면 35예요."
-  },
-  {
-    "id": "mat-015",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "85 − 47 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "38",
-      "48",
-      "37"
-    ],
-    "answer": "38",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "47를 40과 7로 나누어 빼요. 85 − 40 = 45, 여기서 7을 빼면 38예요."
-  },
-  {
-    "id": "mat-016",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "64 − 19 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "55",
-      "44",
-      "45"
-    ],
-    "answer": "45",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "19를 10과 9로 나누어 빼요. 64 − 10 = 54, 여기서 9을 빼면 45예요."
-  },
-  {
-    "id": "mat-017",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "93 − 54 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "39",
-      "49",
-      "38"
-    ],
-    "answer": "39",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "54를 50과 4로 나누어 빼요. 93 − 50 = 43, 여기서 4을 빼면 39예요."
-  },
-  {
-    "id": "mat-018",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "76 − 32 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "43",
-      "44",
-      "54"
-    ],
-    "answer": "44",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "32를 30과 2로 나누어 빼요. 76 − 30 = 46, 여기서 2을 빼면 44예요."
-  },
-  {
-    "id": "mat-019",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "82 − 57 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "35",
-      "24",
-      "25"
-    ],
-    "answer": "25",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "57를 50과 7로 나누어 빼요. 82 − 50 = 32, 여기서 7을 빼면 25예요."
-  },
-  {
-    "id": "mat-020",
-    "stage": "grade-2-review",
-    "topic": "두 자리 수 뺄셈",
-    "difficulty": "basic",
-    "prompt": "46 − 18 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "28",
-      "38",
-      "27"
-    ],
-    "answer": "28",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "18를 10과 8로 나누어 빼요. 46 − 10 = 36, 여기서 8을 빼면 28예요."
-  },
-  {
-    "id": "mat-021",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "2 × 4 = □. 빈칸에 들어갈 수는?",
-    "options": [
+      "600",
       "6",
-      "10",
-      "8"
+      "60"
     ],
-    "answer": "8",
-    "hint": "2씩 4번 더하는 모습을 떠올려요.",
-    "explanation": "2가 4묶음이면 2 × 4 = 8예요."
+    "answer": "60",
+    "hint": "오른쪽부터 일, 십, 백, 천의 자리예요.",
+    "explanation": "6은 십의 자리에 있으므로 10이 6개인 60을 나타내요."
   },
   {
-    "id": "mat-022",
-    "stage": "grade-2-review",
+    "id": "mat-v2-002",
+    "stage": "grade-2-sem2-review",
+    "unit": "네 자리 수",
+    "topic": "네 자리 수",
+    "difficulty": "practice",
+    "prompt": "천 모형 3개, 백 모형 12개, 일 모형 5개가 있어요. 모두 얼마인가요?",
+    "options": [
+      "4,205",
+      "3,125",
+      "3,205"
+    ],
+    "answer": "4,205",
+    "hint": "백 모형 10개를 천 모형 1개로 바꿀 수 있어요.",
+    "explanation": "3,000과 1,200과 5를 더하면 4,205예요."
+  },
+  {
+    "id": "mat-v2-003",
+    "stage": "grade-2-sem2-review",
+    "unit": "네 자리 수",
+    "topic": "네 자리 수",
+    "difficulty": "practice",
+    "prompt": "마을 도서관 책 번호 3,979, 3,997, 4,007 중에서 두 번째로 큰 수는 어느 것인가요?",
+    "options": [
+      "3,979",
+      "3,997",
+      "4,007"
+    ],
+    "answer": "3,997",
+    "hint": "천의 자리부터 왼쪽에서 오른쪽으로 비교해요.",
+    "explanation": "4,007이 가장 크고, 천과 백의 자리가 같은 두 수 중 십의 자리 9가 7보다 크므로 3,997이 두 번째예요."
+  },
+  {
+    "id": "mat-v2-004",
+    "stage": "grade-2-sem2-review",
+    "unit": "네 자리 수",
+    "topic": "네 자리 수",
+    "difficulty": "practice",
+    "prompt": "마을 입장권 번호가 4,980, 4,990, 5,000으로 이어져요. 같은 규칙으로 다음 번호는 무엇인가요?",
+    "options": [
+      "5,001",
+      "5,100",
+      "5,010"
+    ],
+    "answer": "5,010",
+    "hint": "붙어 있는 두 번호가 얼마나 차이 나는지 보세요.",
+    "explanation": "번호가 10씩 커져요. 5,000에 10을 더하면 5,010이에요."
+  },
+  {
+    "id": "mat-v2-005",
+    "stage": "grade-2-sem2-review",
+    "unit": "네 자리 수",
+    "topic": "네 자리 수",
+    "difficulty": "practice",
+    "prompt": "천의 숫자는 7이고 백의 숫자는 0이에요. 십의 숫자는 4이고 일의 숫자는 십의 숫자보다 2 커요. 이 수는 얼마인가요?",
+    "options": [
+      "7,046",
+      "7,406",
+      "7,042"
+    ],
+    "answer": "7,046",
+    "hint": "각 자리의 숫자를 하나씩 정한 뒤 천의 자리부터 적어 보세요.",
+    "explanation": "일의 숫자는 4보다 2 큰 6이에요. 천, 백, 십, 일의 숫자를 차례로 쓰면 7,046이에요."
+  },
+  {
+    "id": "mat-v2-006",
+    "stage": "grade-2-sem2-review",
+    "unit": "곱셈구구",
     "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "3 × 5 = □. 빈칸에 들어갈 수는?",
+    "difficulty": "practice",
+    "prompt": "손님에게 쿠키를 7개씩 담은 봉지 4개와 쿠키 3개를 따로 건넸어요. 모두 몇 개인가요?",
+    "options": [
+      "28개",
+      "35개",
+      "31개"
+    ],
+    "answer": "31개",
+    "hint": "봉지 안에 있는 쿠키부터 세어 보세요.",
+    "explanation": "봉지 속 쿠키는 7 × 4 = 28개예요. 따로 건넨 3개를 더하면 31개예요."
+  },
+  {
+    "id": "mat-v2-007",
+    "stage": "grade-2-sem2-review",
+    "unit": "곱셈구구",
+    "topic": "곱셈구구",
+    "difficulty": "practice",
+    "prompt": "꽃집에서 꽃을 상자마다 6송이씩 담아 8상자를 만들어요. 7상자를 채웠다면 마지막 상자까지 채우려면 몇 송이가 더 필요한가요?",
+    "options": [
+      "7송이",
+      "6송이",
+      "8송이"
+    ],
+    "answer": "6송이",
+    "hint": "아직 채우지 않은 상자가 몇 개인지 생각해 보세요.",
+    "explanation": "8 − 7 = 1이므로 상자 한 개가 남아요. 한 상자에는 6송이가 들어가요."
+  },
+  {
+    "id": "mat-v2-008",
+    "stage": "grade-2-sem2-review",
+    "unit": "곱셈구구",
+    "topic": "곱셈구구",
+    "difficulty": "practice",
+    "prompt": "교실에 한 줄에 의자 8개씩 5줄이 있어요. 맨 앞줄을 치우면 의자가 몇 개 남나요?",
+    "options": [
+      "32개",
+      "39개",
+      "40개"
+    ],
+    "answer": "32개",
+    "hint": "의자가 몇 줄 남는지 먼저 구해 보세요.",
+    "explanation": "한 줄을 치우면 4줄이 남고 한 줄에 8개씩이므로 8 × 4 = 32개예요."
+  },
+  {
+    "id": "mat-v2-009",
+    "stage": "grade-2-sem2-review",
+    "unit": "곱셈구구",
+    "topic": "곱셈구구",
+    "difficulty": "practice",
+    "prompt": "빨간 상자 4개에 구슬을 9개씩 넣고, 파란 상자 5개에 구슬을 7개씩 넣었어요. 어느 쪽에 구슬이 몇 개 더 많나요?",
+    "options": [
+      "빨간 상자에 2개 더 많아요.",
+      "빨간 상자에 1개 더 많아요.",
+      "파란 상자에 4개 더 많아요."
+    ],
+    "answer": "빨간 상자에 1개 더 많아요.",
+    "hint": "빨간 상자와 파란 상자의 구슬 수를 곱셈으로 각각 구해요.",
+    "explanation": "빨간 상자에는 9 × 4 = 36개, 파란 상자에는 7 × 5 = 35개가 있어요. 빨간 상자에 36 − 35 = 1개 더 많아요."
+  },
+  {
+    "id": "mat-v2-010",
+    "stage": "grade-2-sem2-review",
+    "unit": "곱셈구구",
+    "topic": "곱셈구구",
+    "difficulty": "practice",
+    "prompt": "하루에 종이학을 7마리씩 6일 동안 접었어요. 그중 8마리를 친구에게 주면 몇 마리 남나요?",
+    "options": [
+      "41마리",
+      "34마리",
+      "48마리"
+    ],
+    "answer": "34마리",
+    "hint": "먼저 종이학을 모두 몇 마리 접었는지 구해요.",
+    "explanation": "7 × 6 = 42마리를 접었고, 여기서 8마리를 빼면 34마리가 남아요."
+  },
+  {
+    "id": "mat-v2-011",
+    "stage": "grade-2-sem2-review",
+    "unit": "길이 재기",
+    "topic": "길이 재기",
+    "difficulty": "practice",
+    "prompt": "화단 울타리 1 m 35 cm 옆에 울타리 80 cm를 빈틈없이 이어 세웠어요. 전체 길이는 얼마인가요?",
+    "options": [
+      "2 m 15 cm",
+      "1 m 15 cm",
+      "2 m 5 cm"
+    ],
+    "answer": "2 m 15 cm",
+    "hint": "센티미터를 더해 100 cm가 넘으면 1 m로 바꿔요.",
+    "explanation": "35 cm + 80 cm = 115 cm이고, 115 cm는 1 m 15 cm예요. 처음 1 m까지 합하면 2 m 15 cm예요."
+  },
+  {
+    "id": "mat-v2-012",
+    "stage": "grade-2-sem2-review",
+    "unit": "길이 재기",
+    "topic": "길이 재기",
+    "difficulty": "practice",
+    "prompt": "끈 2 m에서 65 cm를 잘라 썼어요. 남은 끈의 길이는 얼마인가요?",
+    "options": [
+      "1 m 65 cm",
+      "1 m 35 cm",
+      "1 m 45 cm"
+    ],
+    "answer": "1 m 35 cm",
+    "hint": "2 m를 1 m와 100 cm로 나눠 생각해 보세요.",
+    "explanation": "100 cm에서 65 cm를 빼면 35 cm예요. 남은 1 m를 합하면 1 m 35 cm예요."
+  },
+  {
+    "id": "mat-v2-013",
+    "stage": "grade-2-sem2-review",
+    "unit": "길이 재기",
+    "topic": "길이 재기",
+    "difficulty": "practice",
+    "prompt": "초록 길은 1 m 80 cm, 보라 길은 2 m 4 cm, 노랑 길은 195 cm예요. 가운데 길이인 것은 어느 길인가요?",
+    "options": [
+      "초록 길",
+      "노랑 길",
+      "보라 길"
+    ],
+    "answer": "노랑 길",
+    "hint": "세 길의 길이를 모두 cm로 바꿔 보세요.",
+    "explanation": "초록 길은 180 cm, 보라 길은 204 cm예요. 195 cm는 둘 사이에 있으므로 노랑 길이에요."
+  },
+  {
+    "id": "mat-v2-014",
+    "stage": "grade-2-sem2-review",
+    "unit": "길이 재기",
+    "topic": "길이 재기",
+    "difficulty": "practice",
+    "prompt": "부러진 자에 연필을 올렸더니 한 끝은 4 cm 눈금, 다른 끝은 13 cm 눈금에 닿았어요. 연필의 길이는 얼마인가요?",
+    "options": [
+      "13 cm",
+      "17 cm",
+      "9 cm"
+    ],
+    "answer": "9 cm",
+    "hint": "연필이 덮은 눈금 사이의 간격을 세어 보세요.",
+    "explanation": "4 cm에서 13 cm까지의 간격은 13 − 4 = 9 cm예요."
+  },
+  {
+    "id": "mat-v2-015",
+    "stage": "grade-2-sem2-review",
+    "unit": "길이 재기",
+    "topic": "길이 재기",
+    "difficulty": "practice",
+    "prompt": "높이 1 m 25 cm인 선반 아래에 높이 98 cm인 상자를 뒀어요. 상자 위에 남은 높이는 얼마인가요?",
+    "options": [
+      "27 cm",
+      "23 cm",
+      "37 cm"
+    ],
+    "answer": "27 cm",
+    "hint": "선반의 높이를 cm로 바꾸고 상자의 높이를 빼요.",
+    "explanation": "1 m 25 cm는 125 cm예요. 125 − 98 = 27이므로 27 cm가 남아요."
+  },
+  {
+    "id": "mat-v2-016",
+    "stage": "grade-2-sem2-review",
+    "unit": "시각과 시간",
+    "topic": "시각과 시간",
+    "difficulty": "practice",
+    "prompt": "오전 9시 45분에 출발해 35분 동안 걸었어요. 도착 시각은 언제인가요?",
+    "options": [
+      "오전 10시 10분",
+      "오전 10시 30분",
+      "오전 10시 20분"
+    ],
+    "answer": "오전 10시 20분",
+    "hint": "먼저 오전 10시까지 몇 분 걸리는지 구해요.",
+    "explanation": "9시 45분에서 15분 뒤가 10시예요. 남은 20분을 더하면 오전 10시 20분이에요."
+  },
+  {
+    "id": "mat-v2-017",
+    "stage": "grade-2-sem2-review",
+    "unit": "시각과 시간",
+    "topic": "시각과 시간",
+    "difficulty": "practice",
+    "prompt": "오후 2시 40분에 종이접기를 시작해 오후 3시 15분에 마쳤어요. 몇 분 동안 했나요?",
+    "options": [
+      "35분",
+      "25분",
+      "45분"
+    ],
+    "answer": "35분",
+    "hint": "오후 3시를 기준으로 앞뒤에 걸린 시간을 나누어 보세요.",
+    "explanation": "오후 2시 40분부터 3시까지 20분, 3시부터 3시 15분까지 15분이에요. 합하면 35분이에요."
+  },
+  {
+    "id": "mat-v2-018",
+    "stage": "grade-2-sem2-review",
+    "unit": "시각과 시간",
+    "topic": "시각과 시간",
+    "difficulty": "practice",
+    "prompt": "오전 11시 50분에 점심을 먹기 시작했어요. 20분 뒤 시각은 언제인가요?",
+    "options": [
+      "오후 12시 10분",
+      "오전 11시 30분",
+      "오후 12시 20분"
+    ],
+    "answer": "오후 12시 10분",
+    "hint": "정오인 오후 12시까지 먼저 몇 분 걸리는지 세어 보세요.",
+    "explanation": "오전 11시 50분에서 10분 후는 오후 12시예요. 10분을 더 보내면 오후 12시 10분이에요."
+  },
+  {
+    "id": "mat-v2-019",
+    "stage": "grade-2-sem2-review",
+    "unit": "시각과 시간",
+    "topic": "시각과 시간",
+    "difficulty": "practice",
+    "prompt": "오후 4시 50분에 버스를 타려면 정류장까지 25분 걸리는 집에서 늦어도 언제 출발해야 하나요?",
+    "options": [
+      "오후 4시 25분",
+      "오후 4시 15분",
+      "오후 5시 15분"
+    ],
+    "answer": "오후 4시 25분",
+    "hint": "버스가 오는 시각에서 걸리는 시간만큼 거꾸로 세어 봐요.",
+    "explanation": "오후 4시 50분에서 25분 앞선 시각은 오후 4시 25분이에요."
+  },
+  {
+    "id": "mat-v2-020",
+    "stage": "grade-2-sem2-review",
+    "unit": "시각과 시간",
+    "topic": "시각과 시간",
+    "difficulty": "practice",
+    "prompt": "토요일에 간식 준비는 1시간 10분, 놀이 준비는 55분 걸렸어요. 간식 준비가 얼마나 더 오래 걸렸나요?",
+    "options": [
+      "15분",
+      "5분",
+      "25분"
+    ],
+    "answer": "15분",
+    "hint": "1시간이 몇 분인지 떠올려요.",
+    "explanation": "1시간 10분은 70분이에요. 70 − 55 = 15이므로 15분 더 걸렸어요."
+  },
+  {
+    "id": "mat-v2-021",
+    "stage": "grade-2-sem2-review",
+    "unit": "표와 그래프",
+    "topic": "표와 그래프",
+    "difficulty": "practice",
+    "prompt": "종이배를 접은 수를 표에 적었어요. 지우 8개, 라온 5개, 시윤 7개예요. 지우가 라온에게 자기 배 한 개를 주면 두 사람은 몇 개씩 가지나요?",
+    "options": [
+      "지우 6개, 라온 7개",
+      "지우 7개, 라온 6개",
+      "지우 8개, 라온 6개"
+    ],
+    "answer": "지우 7개, 라온 6개",
+    "hint": "주는 사람의 수는 줄고 받는 사람의 수는 늘어요.",
+    "explanation": "지우는 8 − 1 = 7개, 라온은 5 + 1 = 6개를 가져요."
+  },
+  {
+    "id": "mat-v2-022",
+    "stage": "grade-2-sem2-review",
+    "unit": "표와 그래프",
+    "topic": "표와 그래프",
+    "difficulty": "practice",
+    "prompt": "꽃 그림그래프에서 ★ 하나는 꽃 한 송이예요. 장미는 ★★★★, 튤립은 ★★★★★★, 해바라기는 ★★★예요. 튤립은 해바라기보다 몇 송이 더 많나요?",
+    "options": [
+      "3송이",
+      "2송이",
+      "9송이"
+    ],
+    "answer": "3송이",
+    "hint": "튤립과 해바라기의 별 개수를 비교해 보세요.",
+    "explanation": "튤립은 6송이, 해바라기는 3송이예요. 6 − 3 = 3이므로 3송이 더 많아요."
+  },
+  {
+    "id": "mat-v2-023",
+    "stage": "grade-2-sem2-review",
+    "unit": "표와 그래프",
+    "topic": "표와 그래프",
+    "difficulty": "practice",
+    "prompt": "요일별 빌린 책의 그림그래프에서 ● 하나는 책 한 권이에요. 월요일 ●●●●, 화요일 ●●●●●, 수요일 ●●●로 표시됐어요. 월요일과 수요일을 더하면 화요일보다 몇 권 더 많나요?",
+    "options": [
+      "1권",
+      "3권",
+      "2권"
+    ],
+    "answer": "2권",
+    "hint": "월요일과 수요일의 점을 먼저 합쳐 보세요.",
+    "explanation": "월요일과 수요일을 합하면 4 + 3 = 7권이고 화요일은 5권이에요. 차이는 7 − 5 = 2권이에요."
+  },
+  {
+    "id": "mat-v2-024",
+    "stage": "grade-2-sem2-review",
+    "unit": "표와 그래프",
+    "topic": "표와 그래프",
+    "difficulty": "practice",
+    "prompt": "간식 투표에서 한 사람은 한 가지에만 투표했어요. 표에 사과 6명, 바나나 4명, 귤 7명으로 적었는데 사과에 찍은 2명을 빠뜨렸어요. 고친 표에서 가장 많은 표를 얻은 간식은 무엇인가요?",
+    "options": [
+      "귤",
+      "사과",
+      "바나나"
+    ],
+    "answer": "사과",
+    "hint": "빠뜨린 2명을 사과에 더한 뒤 세 수를 비교해요.",
+    "explanation": "사과는 6 + 2 = 8표가 돼요. 사과 8표, 귤 7표, 바나나 4표 중에서 사과가 가장 많아요."
+  },
+  {
+    "id": "mat-v2-025",
+    "stage": "grade-2-sem2-review",
+    "unit": "표와 그래프",
+    "topic": "표와 그래프",
+    "difficulty": "practice",
+    "prompt": "마을 놀이에 참여한 어린이는 모두 20명이에요. 표에는 제기차기 8명, 비석치기 5명, 공기놀이 □명으로 적혀 있어요. 한 사람은 놀이 하나에만 참여했어요. 공기놀이는 몇 명인가요?",
+    "options": [
+      "8명",
+      "13명",
+      "7명"
+    ],
+    "answer": "7명",
+    "hint": "이미 아는 두 놀이에 참여한 인원부터 더해 보세요.",
+    "explanation": "제기차기와 비석치기에 8 + 5 = 13명이 참여했어요. 나머지 20 − 13 = 7명이 공기놀이에 참여했어요."
+  },
+  {
+    "id": "mat-v2-026",
+    "stage": "grade-2-sem2-review",
+    "unit": "규칙 찾기",
+    "topic": "규칙 찾기",
+    "difficulty": "practice",
+    "prompt": "벽에 별, 별, 달, 별, 별, 달 순서로 장식을 반복해 붙여요. 일곱 번째와 여덟 번째 장식은 무엇인가요?",
+    "options": [
+      "달, 별",
+      "별, 별",
+      "별, 달"
+    ],
+    "answer": "별, 별",
+    "hint": "처음 세 장식을 한 묶음으로 보세요.",
+    "explanation": "별, 별, 달 세 개가 한 묶음이에요. 여섯 번째에서 두 묶음이 끝나므로 다음 두 장식은 별, 별이에요."
+  },
+  {
+    "id": "mat-v2-027",
+    "stage": "grade-2-sem2-review",
+    "unit": "규칙 찾기",
+    "topic": "규칙 찾기",
+    "difficulty": "practice",
+    "prompt": "화분 번호를 12, 15, 13, 16, 14, 17로 늘어놓았어요. 같은 두 가지 변화가 번갈아 이어질 때 다음 번호는 무엇인가요?",
     "options": [
       "18",
-      "12",
+      "20",
       "15"
     ],
     "answer": "15",
-    "hint": "3씩 5번 더하는 모습을 떠올려요.",
-    "explanation": "3가 5묶음이면 3 × 5 = 15예요."
+    "hint": "12에서 15로 갈 때와 15에서 13으로 갈 때의 변화를 비교해요.",
+    "explanation": "3 커지기와 2 작아지기가 번갈아 나와요. 14에서 17로 3 커졌으므로 다음은 17 − 2 = 15예요."
   },
   {
-    "id": "mat-023",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "4 × 4 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "20",
-      "12",
-      "16"
-    ],
-    "answer": "16",
-    "hint": "4씩 4번 더하는 모습을 떠올려요.",
-    "explanation": "4가 4묶음이면 4 × 4 = 16예요."
-  },
-  {
-    "id": "mat-024",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "5 × 6 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "30",
-      "25",
-      "35"
-    ],
-    "answer": "30",
-    "hint": "5씩 6번 더하는 모습을 떠올려요.",
-    "explanation": "5가 6묶음이면 5 × 6 = 30예요."
-  },
-  {
-    "id": "mat-025",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "6 × 7 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "36",
-      "48",
-      "42"
-    ],
-    "answer": "42",
-    "hint": "6씩 7번 더하는 모습을 떠올려요.",
-    "explanation": "6가 7묶음이면 6 × 7 = 42예요."
-  },
-  {
-    "id": "mat-026",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "7 × 3 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "28",
-      "14",
-      "21"
-    ],
-    "answer": "21",
-    "hint": "7씩 3번 더하는 모습을 떠올려요.",
-    "explanation": "7가 3묶음이면 7 × 3 = 21예요."
-  },
-  {
-    "id": "mat-027",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "8 × 4 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "40",
-      "32",
-      "24"
-    ],
-    "answer": "32",
-    "hint": "8씩 4번 더하는 모습을 떠올려요.",
-    "explanation": "8가 4묶음이면 8 × 4 = 32예요."
-  },
-  {
-    "id": "mat-028",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "9 × 5 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "45",
-      "36",
-      "54"
-    ],
-    "answer": "45",
-    "hint": "9씩 5번 더하는 모습을 떠올려요.",
-    "explanation": "9가 5묶음이면 9 × 5 = 45예요."
-  },
-  {
-    "id": "mat-029",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "6 × 9 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "54",
-      "60",
-      "48"
-    ],
-    "answer": "54",
-    "hint": "6씩 9번 더하는 모습을 떠올려요.",
-    "explanation": "6가 9묶음이면 6 × 9 = 54예요."
-  },
-  {
-    "id": "mat-030",
-    "stage": "grade-2-review",
-    "topic": "곱셈구구",
-    "difficulty": "basic",
-    "prompt": "7 × 8 = □. 빈칸에 들어갈 수는?",
-    "options": [
-      "49",
-      "63",
-      "56"
-    ],
-    "answer": "56",
-    "hint": "7씩 8번 더하는 모습을 떠올려요.",
-    "explanation": "7가 8묶음이면 7 × 8 = 56예요."
-  },
-  {
-    "id": "mat-031",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "세 자리 수 덧셈과 뺄셈",
+    "id": "mat-v2-028",
+    "stage": "grade-2-sem2-review",
+    "unit": "규칙 찾기",
+    "topic": "규칙 찾기",
     "difficulty": "practice",
-    "prompt": "236 + 125 = □. 빈칸에 들어갈 수는?",
+    "prompt": "한 줄에 돌을 놓아요. 첫 줄에는 2개, 둘째 줄에는 5개, 셋째 줄에는 8개를 놓았어요. 줄마다 같은 수만큼 더 놓으면 다섯째 줄에는 몇 개가 있나요?",
     "options": [
-      "362",
-      "361",
-      "351"
+      "11개",
+      "16개",
+      "14개"
     ],
-    "answer": "361",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "125를 120과 5로 나누어 더해요. 236 + 120 = 356, 여기에 5을 더하면 361예요."
+    "answer": "14개",
+    "hint": "앞 줄보다 돌을 몇 개씩 더 놓는지 찾아보세요.",
+    "explanation": "한 줄마다 3개씩 늘어요. 넷째 줄은 11개, 다섯째 줄은 14개예요."
   },
   {
-    "id": "mat-032",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "세 자리 수 덧셈과 뺄셈",
+    "id": "mat-v2-029",
+    "stage": "grade-2-sem2-review",
+    "unit": "규칙 찾기",
+    "topic": "규칙 찾기",
     "difficulty": "practice",
-    "prompt": "468 + 257 = □. 빈칸에 들어갈 수는?",
+    "prompt": "빨강, 파랑, 초록, 노랑 순서로 구슬을 꿰어요. 같은 순서를 계속 반복하면 열 번째 구슬은 무슨 색인가요?",
     "options": [
-      "715",
-      "725",
-      "726"
+      "노랑",
+      "파랑",
+      "초록"
     ],
-    "answer": "725",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "257를 250과 7로 나누어 더해요. 468 + 250 = 718, 여기에 7을 더하면 725예요."
+    "answer": "파랑",
+    "hint": "구슬 몇 개가 모이면 처음 색부터 다시 시작하는지 보세요.",
+    "explanation": "구슬 4개가 한 묶음이에요. 8번째에서 두 묶음이 끝나므로 9번째는 빨강, 10번째는 파랑이에요."
   },
   {
-    "id": "mat-033",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "세 자리 수 덧셈과 뺄셈",
+    "id": "mat-v2-030",
+    "stage": "grade-2-sem2-review",
+    "unit": "규칙 찾기",
+    "topic": "규칙 찾기",
     "difficulty": "practice",
-    "prompt": "592 + 346 = □. 빈칸에 들어갈 수는?",
+    "prompt": "상자 수와 공의 수를 짝지었어요. 상자 1개에 공 4개, 2개에 8개, 3개에 12개예요. 같은 규칙으로 상자 5개에는 공이 몇 개 있나요?",
     "options": [
-      "939",
-      "938",
-      "928"
+      "17개",
+      "24개",
+      "20개"
     ],
-    "answer": "938",
-    "hint": "일의 자리부터 더해요. 10이 되면 바로 왼쪽 자리로 1을 올려요.",
-    "explanation": "346를 340과 6로 나누어 더해요. 592 + 340 = 932, 여기에 6을 더하면 938예요."
+    "answer": "20개",
+    "hint": "상자가 하나 늘 때마다 공이 몇 개 늘어나는지 보세요.",
+    "explanation": "상자마다 공이 4개씩 들어가요. 상자 4개에는 16개, 5개에는 20개가 들어가요."
   },
   {
-    "id": "mat-034",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "세 자리 수 덧셈과 뺄셈",
-    "difficulty": "practice",
-    "prompt": "716 − 358 = □. 빈칸에 들어갈 수는?",
+    "id": "mat-v2-031",
+    "stage": "grade-3-sem1-preview",
+    "unit": "덧셈과 뺄셈",
+    "topic": "덧셈과 뺄셈",
+    "difficulty": "basic",
+    "prompt": "마을 행사 첫날에 386명, 둘째 날에 247명이 입장했어요. 이틀 동안 모두 몇 명이 입장했나요?",
     "options": [
-      "357",
-      "358",
-      "368"
+      "623명",
+      "533명",
+      "633명"
     ],
-    "answer": "358",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "358를 350과 8로 나누어 빼요. 716 − 350 = 366, 여기서 8을 빼면 358예요."
+    "answer": "633명",
+    "hint": "일의 자리와 십의 자리에서 각각 10이 모이는지 확인하세요.",
+    "explanation": "386에 200을 더하면 586, 40을 더하면 626, 7을 더하면 633이에요."
   },
   {
-    "id": "mat-035",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "세 자리 수 덧셈과 뺄셈",
-    "difficulty": "practice",
-    "prompt": "903 − 276 = □. 빈칸에 들어갈 수는?",
+    "id": "mat-v2-032",
+    "stage": "grade-3-sem1-preview",
+    "unit": "덧셈과 뺄셈",
+    "topic": "덧셈과 뺄셈",
+    "difficulty": "basic",
+    "prompt": "도서관에 책 602권이 있었어요. 그중 278권을 대출했어요. 몇 권이 남았나요?",
     "options": [
-      "637",
-      "626",
-      "627"
+      "334권",
+      "424권",
+      "324권"
     ],
-    "answer": "627",
-    "hint": "일의 자리부터 빼요. 모자라면 바로 왼쪽 자리에서 1을 빌려요.",
-    "explanation": "276를 270과 6로 나누어 빼요. 903 − 270 = 633, 여기서 6을 빼면 627예요."
+    "answer": "324권",
+    "hint": "602에서 200, 70, 8을 차례로 빼 봐요.",
+    "explanation": "602 − 200 = 402, 402 − 70 = 332, 332 − 8 = 324예요."
   },
   {
-    "id": "mat-036",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-033",
+    "stage": "grade-3-sem1-preview",
+    "unit": "덧셈과 뺄셈",
+    "topic": "덧셈과 뺄셈",
+    "difficulty": "basic",
+    "prompt": "빨간 벽돌은 452개, 노란 벽돌은 397개 있어요. 두 벽돌 수를 같게 하려면 노란 벽돌을 몇 개 더 가져와야 하나요?",
+    "options": [
+      "45개",
+      "65개",
+      "55개"
+    ],
+    "answer": "55개",
+    "hint": "적은 수에서 많은 수까지 얼마나 더 가야 하는지 구해요.",
+    "explanation": "397에서 400까지 3, 400에서 452까지 52이므로 3 + 52 = 55예요."
+  },
+  {
+    "id": "mat-v2-034",
+    "stage": "grade-3-sem1-preview",
+    "unit": "덧셈과 뺄셈",
+    "topic": "덧셈과 뺄셈",
+    "difficulty": "basic",
+    "prompt": "동아리에서 색종이 264장을 받았어요. 나중에 158장을 더 받고 그중 127장을 썼다면 몇 장이 남나요?",
+    "options": [
+      "295장",
+      "305장",
+      "549장"
+    ],
+    "answer": "295장",
+    "hint": "색종이를 모두 몇 장 받았는지 먼저 구해요.",
+    "explanation": "264 + 158 = 422장이에요. 사용한 127장을 빼면 422 − 127 = 295장이 남아요."
+  },
+  {
+    "id": "mat-v2-035",
+    "stage": "grade-3-sem1-preview",
+    "unit": "덧셈과 뺄셈",
+    "topic": "덧셈과 뺄셈",
+    "difficulty": "basic",
+    "prompt": "모금함에 이름표가 173개 있었어요. 몇 개를 더 넣으니 418개가 되었어요. 더 넣은 이름표는 몇 개인가요?",
+    "options": [
+      "245개",
+      "235개",
+      "255개"
+    ],
+    "answer": "245개",
+    "hint": "처음 수와 나중 수의 차이를 구해요.",
+    "explanation": "418 − 100 = 318, 318 − 70 = 248, 248 − 3 = 245이므로 245개를 더 넣었어요."
+  },
+  {
+    "id": "mat-v2-036",
+    "stage": "grade-3-sem1-preview",
+    "unit": "평면도형",
     "topic": "평면도형",
-    "difficulty": "practice",
-    "prompt": "직각과 가장 닮은 것은 무엇인가요?",
+    "difficulty": "basic",
+    "prompt": "종이에 점 ㄱ과 점 ㄴ을 찍고, 두 점 사이를 자로 곧게 그었어요. 양 끝이 두 점에서 멈춘 이 곧은 선은 무엇인가요?",
     "options": [
-      "활짝 펼친 부채의 둥근 가장자리",
-      "동그란 동전의 둘레",
-      "반듯한 책의 모서리에서 만나는 두 변이 이루는 각"
+      "직선 ㄱㄴ",
+      "선분 ㄱㄴ",
+      "반직선 ㄱㄴ"
     ],
-    "answer": "반듯한 책의 모서리에서 만나는 두 변이 이루는 각",
-    "hint": "정사각형 색종이의 한 귀퉁이를 떠올려요.",
-    "explanation": "반듯한 직사각형 책의 한 꼭짓점에서 만나는 두 변은 직각을 이루어요."
+    "answer": "선분 ㄱㄴ",
+    "hint": "양쪽 끝점이 있는지 생각해 보세요.",
+    "explanation": "두 점을 곧게 이은 선 중에서 양 끝이 두 점에서 끝나는 것은 선분이에요."
   },
   {
-    "id": "mat-037",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-037",
+    "stage": "grade-3-sem1-preview",
+    "unit": "평면도형",
     "topic": "평면도형",
-    "difficulty": "practice",
-    "prompt": "끝이 두 점으로 정해진 곧은 선은 무엇인가요?",
+    "difficulty": "basic",
+    "prompt": "곧은 선이 점 ㄱ에서 시작해 점 ㄴ을 지나 한쪽으로 끝없이 이어져요. 어떤 선인가요?",
     "options": [
-      "직선",
-      "선분",
-      "반직선"
+      "반직선 ㄱㄴ",
+      "직선 ㄱㄴ",
+      "선분 ㄱㄴ"
     ],
-    "answer": "선분",
-    "hint": "양쪽 끝에 점을 찍어 두었다고 생각해요.",
-    "explanation": "선분은 곧은 선의 일부로 양쪽 끝이 정해져 있어요."
+    "answer": "반직선 ㄱㄴ",
+    "hint": "끝점이 몇 개인지, 어느 쪽으로 뻗는지 살펴봐요.",
+    "explanation": "점 ㄱ에서 시작해 점 ㄴ을 지나 한 방향으로 끝없이 이어지므로 반직선 ㄱㄴ이에요."
   },
   {
-    "id": "mat-038",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-038",
+    "stage": "grade-3-sem1-preview",
+    "unit": "평면도형",
     "topic": "평면도형",
-    "difficulty": "practice",
-    "prompt": "한 점에서 출발해 한쪽으로 끝없이 뻗는 곧은 선은?",
-    "options": [
-      "반직선",
-      "직선",
-      "선분"
-    ],
-    "answer": "반직선",
-    "hint": "출발점은 하나만 있어요.",
-    "explanation": "반직선은 한쪽에 시작점이 있고 다른 쪽으로 끝없이 이어져요."
-  },
-  {
-    "id": "mat-039",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "평면도형",
-    "difficulty": "practice",
-    "prompt": "네 각이 모두 직각이고 네 변의 길이도 모두 같은 사각형은?",
-    "options": [
-      "정사각형",
-      "삼각형",
-      "마주 보는 두 변의 길이만 같은 직사각형"
-    ],
-    "answer": "정사각형",
-    "hint": "모양과 변의 길이 조건을 함께 살펴요.",
-    "explanation": "정사각형은 네 변의 길이가 같고 네 각이 모두 직각이에요."
-  },
-  {
-    "id": "mat-040",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "평면도형",
-    "difficulty": "practice",
-    "prompt": "종이 위에 그린 직사각형에는 직각이 몇 개 있나요?",
+    "difficulty": "basic",
+    "prompt": "짧은 변이 4 cm, 긴 변이 7 cm인 직사각형 종이가 있어요. 이 종이에 직각은 몇 개 있나요?",
     "options": [
       "4개",
-      "3개",
-      "2개"
+      "2개",
+      "3개"
     ],
     "answer": "4개",
-    "hint": "종이의 네 꼭짓점을 하나씩 세어 봐요.",
-    "explanation": "직사각형에는 네 각이 모두 직각이라서 직각이 4개예요."
+    "hint": "종이의 네 모서리를 공책 모서리에 맞춰 보는 모습을 떠올려요.",
+    "explanation": "직사각형의 네 각은 모두 공책 모서리처럼 꺾인 직각이에요."
   },
   {
-    "id": "mat-041",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "나눗셈",
-    "difficulty": "practice",
-    "prompt": "사탕 18개를 친구 3명에게 똑같이 나누어요. 한 사람에게 몇 개씩 갈까요?",
+    "id": "mat-v2-039",
+    "stage": "grade-3-sem1-preview",
+    "unit": "평면도형",
+    "topic": "평면도형",
+    "difficulty": "basic",
+    "prompt": "네 각이 모두 직각이고, 네 변이 각각 5 cm인 창문은 어떤 특별한 직사각형인가요?",
     "options": [
-      "7개",
-      "5개",
-      "6개"
+      "정사각형",
+      "오각형",
+      "직각삼각형"
     ],
-    "answer": "6개",
-    "hint": "3 × □ = 18이 되는 수를 찾아봐요.",
-    "explanation": "3 × 6 = 18이므로 18 ÷ 3 = 6예요. 한 사람에게 6개씩 가요."
+    "answer": "정사각형",
+    "hint": "모든 각과 모든 변의 특징을 함께 살펴봐요.",
+    "explanation": "네 각이 직각이고 네 변의 길이가 모두 같으므로 정사각형이에요."
   },
   {
-    "id": "mat-042",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-040",
+    "stage": "grade-3-sem1-preview",
+    "unit": "평면도형",
+    "topic": "평면도형",
+    "difficulty": "basic",
+    "prompt": "삼각형 종이 표지판의 각 중 하나가 공책 모서리와 꼭 맞아요. 이 표지판의 모양은 무엇인가요?",
+    "options": [
+      "직사각형",
+      "직각삼각형",
+      "정사각형"
+    ],
+    "answer": "직각삼각형",
+    "hint": "공책 모서리와 꼭 맞는 각을 직각이라고 해요.",
+    "explanation": "삼각형에 직각이 하나 있으면 직각삼각형이에요."
+  },
+  {
+    "id": "mat-v2-041",
+    "stage": "grade-3-sem1-preview",
+    "unit": "나눗셈",
     "topic": "나눗셈",
-    "difficulty": "practice",
-    "prompt": "스티커 24개를 친구 4명에게 똑같이 나누어요. 한 사람에게 몇 개씩 갈까요?",
+    "difficulty": "basic",
+    "prompt": "빵 32개를 4개의 바구니에 똑같이 나누어 담아요. 한 바구니에 몇 개씩 담나요?",
     "options": [
       "6개",
-      "5개",
+      "8개",
       "7개"
     ],
-    "answer": "6개",
-    "hint": "4 × □ = 24이 되는 수를 찾아봐요.",
-    "explanation": "4 × 6 = 24이므로 24 ÷ 4 = 6예요. 한 사람에게 6개씩 가요."
+    "answer": "8개",
+    "hint": "4에 어떤 수를 곱하면 32가 되는지 찾아보세요.",
+    "explanation": "4 × 8 = 32이므로 32 ÷ 4 = 8이에요. 한 바구니에 8개씩 담아요."
   },
   {
-    "id": "mat-043",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-042",
+    "stage": "grade-3-sem1-preview",
+    "unit": "나눗셈",
     "topic": "나눗셈",
-    "difficulty": "practice",
-    "prompt": "도토리 35개를 상자 5개에 똑같이 나누어요. 한 곳에 몇 개씩 갈까요?",
+    "difficulty": "basic",
+    "prompt": "스티커 45장을 한 봉투에 5장씩 넣으려 해요. 봉투가 몇 개 필요한가요?",
     "options": [
-      "7개",
-      "6개",
-      "8개"
-    ],
-    "answer": "7개",
-    "hint": "5 × □ = 35이 되는 수를 찾아봐요.",
-    "explanation": "5 × 7 = 35이므로 35 ÷ 5 = 7예요. 한 곳에 7개씩 가요."
-  },
-  {
-    "id": "mat-044",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "나눗셈",
-    "difficulty": "practice",
-    "prompt": "구슬 42개를 봉지 6개에 똑같이 나누어요. 한 곳에 몇 개씩 갈까요?",
-    "options": [
-      "6개",
-      "7개",
-      "8개"
-    ],
-    "answer": "7개",
-    "hint": "6 × □ = 42이 되는 수를 찾아봐요.",
-    "explanation": "6 × 7 = 42이므로 42 ÷ 6 = 7예요. 한 곳에 7개씩 가요."
-  },
-  {
-    "id": "mat-045",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "나눗셈",
-    "difficulty": "practice",
-    "prompt": "연필 48개를 모둠 6개에 똑같이 나누어요. 한 곳에 몇 개씩 갈까요?",
-    "options": [
-      "7개",
       "8개",
+      "10개",
       "9개"
     ],
-    "answer": "8개",
-    "hint": "6 × □ = 48이 되는 수를 찾아봐요.",
-    "explanation": "6 × 8 = 48이므로 48 ÷ 6 = 8예요. 한 곳에 8개씩 가요."
+    "answer": "9개",
+    "hint": "45장 속에 5장 묶음이 몇 번 들어가는지 생각해 봐요.",
+    "explanation": "5 × 9 = 45이므로 45 ÷ 5 = 9예요. 봉투 9개가 필요해요."
   },
   {
-    "id": "mat-046",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "두 자리 수와 한 자리 수의 곱셈",
-    "difficulty": "practice",
-    "prompt": "20 × 4 = □. 빈칸에 들어갈 수는?",
+    "id": "mat-v2-043",
+    "stage": "grade-3-sem1-preview",
+    "unit": "나눗셈",
+    "topic": "나눗셈",
+    "difficulty": "basic",
+    "prompt": "놀이 도구 24개를 팀마다 똑같이 나누어 줬더니 한 팀에 6개씩 돌아갔어요. 팀은 모두 몇 팀인가요?",
     "options": [
-      "80",
-      "90",
-      "70"
+      "4팀",
+      "3팀",
+      "6팀"
     ],
-    "answer": "80",
-    "hint": "20는 10이 2개 모인 수예요.",
-    "explanation": "10이 8개면 80이므로 20 × 4 = 80예요."
+    "answer": "4팀",
+    "hint": "6개씩 몇 번 모으면 24개가 되는지 찾아요.",
+    "explanation": "6 × 4 = 24이므로 24 ÷ 6 = 4예요. 모두 4팀이에요."
   },
   {
-    "id": "mat-047",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "두 자리 수와 한 자리 수의 곱셈",
-    "difficulty": "practice",
-    "prompt": "30 × 3 = □. 빈칸에 들어갈 수는?",
+    "id": "mat-v2-044",
+    "stage": "grade-3-sem1-preview",
+    "unit": "나눗셈",
+    "topic": "나눗셈",
+    "difficulty": "basic",
+    "prompt": "구슬 54개 중 금색 구슬 6개를 빼고, 나머지를 8명에게 똑같이 나누어 줬어요. 한 명이 몇 개씩 받았나요?",
     "options": [
-      "100",
-      "90",
-      "80"
+      "7개",
+      "6개",
+      "8개"
     ],
-    "answer": "90",
-    "hint": "30는 10이 3개 모인 수예요.",
-    "explanation": "10이 9개면 90이므로 30 × 3 = 90예요."
+    "answer": "6개",
+    "hint": "실제로 나누어 줄 구슬이 몇 개인지 먼저 구해요.",
+    "explanation": "54 − 6 = 48개를 나누어요. 8 × 6 = 48이므로 한 명이 6개씩 받아요."
   },
   {
-    "id": "mat-048",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "두 자리 수와 한 자리 수의 곱셈",
-    "difficulty": "practice",
-    "prompt": "12 × 4 = □. 빈칸에 들어갈 수는?",
+    "id": "mat-v2-045",
+    "stage": "grade-3-sem1-preview",
+    "unit": "나눗셈",
+    "topic": "나눗셈",
+    "difficulty": "basic",
+    "prompt": "지우는 도토리 21개를 한 접시에 3개씩, 시윤은 도토리 32개를 한 접시에 4개씩 담았어요. 접시를 누가 몇 개 더 썼나요?",
     "options": [
-      "58",
-      "48",
-      "38"
+      "지우가 1개 더 썼어요.",
+      "두 사람이 같은 수를 썼어요.",
+      "시윤이 1개 더 썼어요."
     ],
-    "answer": "48",
-    "hint": "12를 10과 2로 나누어 각각 4를 곱해요.",
-    "explanation": "10 × 4 = 40, 2 × 4 = 8이므로 합은 48예요."
+    "answer": "시윤이 1개 더 썼어요.",
+    "hint": "각자 사용한 접시 수를 나눗셈으로 구해요.",
+    "explanation": "21 ÷ 3 = 7, 32 ÷ 4 = 8이에요. 시윤이 접시를 1개 더 썼어요."
   },
   {
-    "id": "mat-049",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "두 자리 수와 한 자리 수의 곱셈",
-    "difficulty": "practice",
-    "prompt": "23 × 3 = □. 빈칸에 들어갈 수는?",
+    "id": "mat-v2-046",
+    "stage": "grade-3-sem1-preview",
+    "unit": "곱셈",
+    "topic": "곱셈",
+    "difficulty": "basic",
+    "prompt": "한 줄에 꽃이 23송이씩 자라는 화단이 있어요. 같은 줄이 3줄이면 꽃은 모두 몇 송이인가요?",
     "options": [
-      "69",
-      "59",
-      "79"
+      "69송이",
+      "66송이",
+      "79송이"
     ],
-    "answer": "69",
-    "hint": "23를 20과 3로 나누어 각각 3를 곱해요.",
-    "explanation": "20 × 3 = 60, 3 × 3 = 9이므로 합은 69예요."
+    "answer": "69송이",
+    "hint": "23을 20과 3으로 나누어서 각각 3번씩 모아요.",
+    "explanation": "20 × 3 = 60이고 3 × 3 = 9예요. 60 + 9 = 69송이예요."
   },
   {
-    "id": "mat-050",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "두 자리 수와 한 자리 수의 곱셈",
-    "difficulty": "practice",
-    "prompt": "34 × 2 = □. 빈칸에 들어갈 수는?",
+    "id": "mat-v2-047",
+    "stage": "grade-3-sem1-preview",
+    "unit": "곱셈",
+    "topic": "곱셈",
+    "difficulty": "basic",
+    "prompt": "연필이 17자루씩 든 통이 4개 있어요. 연필은 모두 몇 자루인가요?",
     "options": [
-      "78",
-      "68",
-      "58"
+      "68자루",
+      "48자루",
+      "62자루"
     ],
-    "answer": "68",
-    "hint": "34를 30과 4로 나누어 각각 2를 곱해요.",
-    "explanation": "30 × 2 = 60, 4 × 2 = 8이므로 합은 68예요."
+    "answer": "68자루",
+    "hint": "10자루씩 4묶음과 7자루씩 4묶음으로 나눠 생각해요.",
+    "explanation": "10 × 4 = 40, 7 × 4 = 28이에요. 40 + 28 = 68자루예요."
   },
   {
-    "id": "mat-051",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-048",
+    "stage": "grade-3-sem1-preview",
+    "unit": "곱셈",
+    "topic": "곱셈",
+    "difficulty": "basic",
+    "prompt": "나무판 한 장에 못이 26개 필요해요. 3장을 완성했는데 못을 9개 더 쓸 수 있어요. 처음에 준비한 못은 모두 몇 개였나요?",
+    "options": [
+      "87개",
+      "69개",
+      "78개"
+    ],
+    "answer": "87개",
+    "hint": "나무판 3장에 이미 사용한 못의 수부터 구해요.",
+    "explanation": "26 × 3 = 78개를 사용했어요. 남은 9개를 더하면 87개예요."
+  },
+  {
+    "id": "mat-v2-049",
+    "stage": "grade-3-sem1-preview",
+    "unit": "곱셈",
+    "topic": "곱셈",
+    "difficulty": "basic",
+    "prompt": "종이등 38개를 한 줄에 걸어요. 같은 줄 5개를 채우면 모두 몇 개인가요?",
+    "options": [
+      "150개",
+      "195개",
+      "190개"
+    ],
+    "answer": "190개",
+    "hint": "38을 30과 8로 나누어 각각 5를 곱해요.",
+    "explanation": "30 × 5 = 150, 8 × 5 = 40이에요. 150 + 40 = 190개예요."
+  },
+  {
+    "id": "mat-v2-050",
+    "stage": "grade-3-sem1-preview",
+    "unit": "곱셈",
+    "topic": "곱셈",
+    "difficulty": "basic",
+    "prompt": "색종이가 묶음마다 14장 들어 있어요. 6묶음을 열어서 11장을 쓰면 몇 장이 남나요?",
+    "options": [
+      "84장",
+      "73장",
+      "75장"
+    ],
+    "answer": "73장",
+    "hint": "먼저 14장을 6묶음 모았을 때 모두 몇 장인지 구해요.",
+    "explanation": "14 × 6 = 84장이고, 사용한 11장을 빼면 84 − 11 = 73장이 남아요."
+  },
+  {
+    "id": "mat-v2-051",
+    "stage": "grade-3-sem1-preview",
+    "unit": "길이와 시간",
     "topic": "길이와 시간",
-    "difficulty": "practice",
-    "prompt": "1 cm는 몇 mm인가요?",
+    "difficulty": "basic",
+    "prompt": "버스 정류장부터 숲 입구까지는 1 km 200 m예요. 숲 입구에서 쉼터까지 450 m를 더 걸으면 전체 거리는 얼마인가요?",
     "options": [
-      "10 mm",
-      "100 mm",
-      "1 mm"
+      "1 km 450 m",
+      "1 km 650 m",
+      "1 km 250 m"
     ],
-    "answer": "10 mm",
-    "hint": "자의 0부터 1 cm까지 작은 칸을 세어요.",
-    "explanation": "작은 칸 하나가 1 mm이고 10칸이 1 cm예요."
+    "answer": "1 km 650 m",
+    "hint": "킬로미터는 그대로 두고 미터로 적힌 부분을 더해 봐요.",
+    "explanation": "200 m와 450 m를 더하면 650 m예요. 처음 1 km까지 합하면 1 km 650 m예요."
   },
   {
-    "id": "mat-052",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-052",
+    "stage": "grade-3-sem1-preview",
+    "unit": "길이와 시간",
     "topic": "길이와 시간",
-    "difficulty": "practice",
-    "prompt": "2 km는 몇 m인가요?",
+    "difficulty": "basic",
+    "prompt": "종이 조각이 7 cm 4 mm이고 실이 6 cm 8 mm예요. 종이 조각이 몇 mm 더 긴가요?",
     "options": [
-      "20 m",
-      "200 m",
-      "2000 m"
+      "4 mm",
+      "6 mm",
+      "16 mm"
     ],
-    "answer": "2000 m",
-    "hint": "1 km는 1000 m예요.",
-    "explanation": "1000 m가 두 번이면 2000 m예요."
+    "answer": "6 mm",
+    "hint": "1 cm는 10 mm예요. 두 길이를 mm로 바꿔 봐요.",
+    "explanation": "7 cm 4 mm는 74 mm, 6 cm 8 mm는 68 mm예요. 차이는 74 − 68 = 6 mm예요."
   },
   {
-    "id": "mat-053",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-053",
+    "stage": "grade-3-sem1-preview",
+    "unit": "길이와 시간",
     "topic": "길이와 시간",
-    "difficulty": "practice",
-    "prompt": "1분은 몇 초인가요?",
+    "difficulty": "basic",
+    "prompt": "달리기 기록이 지우는 1분 12초, 시윤은 68초예요. 누가 몇 초 더 빨랐나요?",
     "options": [
-      "10초",
-      "100초",
-      "60초"
+      "지우가 4초 더 빨랐어요.",
+      "시윤이 4초 더 빨랐어요.",
+      "시윤이 8초 더 빨랐어요."
     ],
-    "answer": "60초",
-    "hint": "초침이 시계를 한 바퀴 도는 시간을 떠올려요.",
-    "explanation": "초침이 한 바퀴 도는 데 60초가 걸리며 그 시간이 1분이에요."
+    "answer": "시윤이 4초 더 빨랐어요.",
+    "hint": "1분은 60초예요. 시간이 적게 걸린 사람이 더 빨라요.",
+    "explanation": "지우는 60 + 12 = 72초가 걸렸어요. 시윤은 68초이므로 72 − 68 = 4초 더 빨라요."
   },
   {
-    "id": "mat-054",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-054",
+    "stage": "grade-3-sem1-preview",
+    "unit": "길이와 시간",
     "topic": "길이와 시간",
-    "difficulty": "practice",
-    "prompt": "운동을 1분 15초 동안 했어요. 모두 몇 초인가요?",
+    "difficulty": "basic",
+    "prompt": "초시계가 42초를 가리킬 때부터 25초 동안 줄넘기를 했어요. 마쳤을 때 초시계는 얼마를 가리키나요?",
     "options": [
-      "115초",
-      "75초",
-      "65초"
+      "1분 17초",
+      "1분 7초",
+      "1분 25초"
     ],
-    "answer": "75초",
-    "hint": "먼저 1분을 초로 바꾸어요.",
-    "explanation": "1분은 60초이므로 60초에 15초를 더하면 75초예요."
+    "answer": "1분 7초",
+    "hint": "42초에 25초를 더한 뒤 60초를 1분으로 바꿔 봐요.",
+    "explanation": "42 + 25 = 67초예요. 67초는 60초와 7초이므로 1분 7초예요."
   },
   {
-    "id": "mat-055",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-055",
+    "stage": "grade-3-sem1-preview",
+    "unit": "길이와 시간",
     "topic": "길이와 시간",
-    "difficulty": "practice",
-    "prompt": "지우개의 길이를 재기 알맞은 단위는 무엇인가요?",
+    "difficulty": "basic",
+    "prompt": "탐험 길은 모두 2 km예요. 지금까지 1 km 350 m를 걸었다면 몇 m 남았나요?",
     "options": [
-      "시간",
-      "cm",
-      "km"
+      "350 m",
+      "750 m",
+      "650 m"
     ],
-    "answer": "cm",
-    "hint": "지우개가 책상 위에 올라갈 만큼 작은 물건임을 생각해 봐요.",
-    "explanation": "작은 물건의 길이는 cm로 나타내기 편해요. km는 먼 거리에 쓰고 시간은 길이의 단위가 아니에요."
+    "answer": "650 m",
+    "hint": "2 km에서 먼저 1 km를 빼고, 남은 1 km를 m로 바꿔 봐요.",
+    "explanation": "2 km에서 1 km를 빼면 1,000 m예요. 여기서 350 m를 빼면 650 m가 남아요."
   },
   {
-    "id": "mat-056",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-056",
+    "stage": "grade-3-sem1-preview",
+    "unit": "분수와 소수",
     "topic": "분수와 소수",
-    "difficulty": "practice",
-    "prompt": "피자를 똑같이 4조각으로 나누었어요. 한 조각은 전체의 얼마인가요?",
+    "difficulty": "basic",
+    "prompt": "종이를 똑같이 8칸으로 나누고 3칸을 색칠했어요. 색칠한 부분은 전체의 얼마인가요?",
     "options": [
-      "1/3",
+      "3/8",
+      "5/8",
+      "3/5"
+    ],
+    "answer": "3/8",
+    "hint": "전체 칸 수는 아래, 색칠한 칸 수는 위에 써요.",
+    "explanation": "전체를 똑같이 나눈 8칸 중 3칸이므로 3/8이에요."
+  },
+  {
+    "id": "mat-v2-057",
+    "stage": "grade-3-sem1-preview",
+    "unit": "분수와 소수",
+    "topic": "분수와 소수",
+    "difficulty": "basic",
+    "prompt": "초콜릿 한 판을 크기가 같은 6조각으로 나누고 2조각을 먹었어요. 남은 부분은 초콜릿 한 판의 얼마인가요?",
+    "options": [
+      "2/6",
       "4/4",
-      "1/4"
+      "4/6"
     ],
-    "answer": "1/4",
-    "hint": "전체를 몇 조각으로 나누고 그중 몇 조각을 골랐나요?",
-    "explanation": "똑같이 4조각으로 나눈 것 중 1조각이므로 전체의 1/4이에요."
+    "answer": "4/6",
+    "hint": "먹고 남은 조각이 몇 개인지 구해요.",
+    "explanation": "처음 6조각에서 2조각을 먹어 4조각이 남아요. 한 판을 똑같이 나눈 6조각 중 4조각이므로 4/6이에요."
   },
   {
-    "id": "mat-057",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-058",
+    "stage": "grade-3-sem1-preview",
+    "unit": "분수와 소수",
     "topic": "분수와 소수",
-    "difficulty": "practice",
-    "prompt": "종이를 똑같이 5칸으로 나누고 2칸을 칠했어요. 칠한 부분은 전체의 얼마인가요?",
+    "difficulty": "basic",
+    "prompt": "같은 길이의 띠를 각각 똑같이 5칸으로 나눴어요. 민트 띠는 2칸, 노랑 띠는 4칸, 분홍 띠는 3칸을 색칠했어요. 칠한 부분이 두 번째로 긴 띠는 무엇인가요?",
     "options": [
-      "2/5",
-      "5/5",
-      "1/5"
+      "민트 띠",
+      "분홍 띠",
+      "노랑 띠"
     ],
-    "answer": "2/5",
-    "hint": "나눈 칸 수와 칠한 칸 수를 따로 세요.",
-    "explanation": "전체가 5칸이고 칠한 것이 2칸이라서 2/5예요."
+    "answer": "분홍 띠",
+    "hint": "한 칸의 길이가 같으므로 칠한 칸 수를 비교해요.",
+    "explanation": "칠한 부분의 길이는 4/5, 3/5, 2/5 순으로 길어요. 3/5를 칠한 분홍 띠가 두 번째예요."
   },
   {
-    "id": "mat-058",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-059",
+    "stage": "grade-3-sem1-preview",
+    "unit": "분수와 소수",
     "topic": "분수와 소수",
-    "difficulty": "practice",
-    "prompt": "3/8에서 분모는 무엇인가요?",
+    "difficulty": "basic",
+    "prompt": "물병에 0 L부터 1 L까지 같은 간격으로 눈금이 10칸 있어요. 0 L에서 일곱 칸 위까지 물을 채웠다면 물은 몇 L인가요?",
     "options": [
-      "8",
-      "5",
-      "3"
+      "0.3 L",
+      "0.07 L",
+      "0.7 L"
     ],
-    "answer": "8",
-    "hint": "분모는 분수에서 아래에 있는 수예요.",
-    "explanation": "3/8의 아래에 있는 수 8이 분모예요."
+    "answer": "0.7 L",
+    "hint": "눈금 한 칸마다 0.1 L씩 늘어요.",
+    "explanation": "0 L에서 일곱 칸을 올라갔으므로 0.1 L가 7개인 0.7 L예요."
   },
   {
-    "id": "mat-059",
-    "stage": "grade-3-semester-1-preview",
+    "id": "mat-v2-060",
+    "stage": "grade-3-sem1-preview",
+    "unit": "분수와 소수",
     "topic": "분수와 소수",
-    "difficulty": "practice",
-    "prompt": "0.1은 분수로 얼마인가요?",
+    "difficulty": "basic",
+    "prompt": "자에서 0과 1 사이를 똑같이 10칸으로 나눴어요. 0.4와 0.6 사이의 가운데 눈금은 얼마인가요?",
     "options": [
-      "1/2",
-      "1/10",
-      "1/100"
+      "0.05",
+      "0.7",
+      "0.5"
     ],
-    "answer": "1/10",
-    "hint": "0.1은 1을 똑같이 10개로 나눈 것 중 하나예요.",
-    "explanation": "1을 똑같이 10개로 나눈 것 중 1개는 0.1 또는 1/10로 나타내요."
-  },
-  {
-    "id": "mat-060",
-    "stage": "grade-3-semester-1-preview",
-    "topic": "분수와 소수",
-    "difficulty": "practice",
-    "prompt": "0.4와 0.7 중 더 큰 수는 무엇인가요?",
-    "options": [
-      "두 수는 같아요.",
-      "0.4",
-      "0.7"
-    ],
-    "answer": "0.7",
-    "hint": "0.1이 각각 몇 개 들어 있는지 생각해요.",
-    "explanation": "0.7은 0.1이 7개, 0.4는 0.1이 4개이므로 0.7이 더 커요."
+    "answer": "0.5",
+    "hint": "0.4에서 오른쪽으로 눈금 한 칸을 움직여 봐요.",
+    "explanation": "한 칸은 0.1이에요. 눈금은 0.4, 0.5, 0.6 순서이므로 가운데는 0.5예요."
   }
 ]

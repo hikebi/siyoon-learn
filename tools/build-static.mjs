@@ -7,6 +7,7 @@ const files = [
   'style.css',
   'game.mjs',
   'learning.mjs',
+  'question-fallbacks.mjs',
   'art.mjs',
   'character-sprites.mjs',
   'pixelbolt-art.mjs',

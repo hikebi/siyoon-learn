@@ -149,19 +149,28 @@ test('review collection orders newest solved questions first, filters by subject
     h.id,
     JSON.parse(readFileSync(new URL('./questions/' + h.id + '.json', import.meta.url), 'utf8'))
   ]))
+  const legacyBanks = new Map(houses.map(h => [
+    h.id,
+    JSON.parse(readFileSync(new URL('./questions/' + h.id + '-legacy.json', import.meta.url), 'utf8'))
+  ]))
+  const current = banks.get('korean')[0]
+  const oldOfflinePrompt = '“크다”의 반대말은 무엇일까요?'
   const solved = new Map([
-    ['korean', new Set(['kor-001', 'kor-003'])],
+    ['korean', new Set(['kor-001', oldOfflinePrompt, 'kor-003', current.id])],
     ['english', new Set(['eng-002'])],
     ['math', new Set(['mat-004', 'mat-005', 'mat-006'])]
   ])
 
-  const allReview = collectReviewQuestions(banks, solved, 'all')
-  assert.equal(allReview.length, 6)
-  // First house korean newest first -> kor-003 then kor-001
-  assert.equal(allReview[0].question.id, 'kor-003')
-  assert.equal(allReview[1].question.id, 'kor-001')
+  const allReview = collectReviewQuestions(banks, solved, 'all', legacyBanks)
+  assert.equal(allReview.length, 8)
+  assert.deepEqual(allReview.slice(0, 4).map(item => item.question), [
+    current,
+    legacyBanks.get('korean')[2],
+    { prompt: oldOfflinePrompt, options: ['높다', '작다', '길다'], answer: '작다', hint: '손바닥에 쏙 들어가는 물건은 어떤가요?' },
+    legacyBanks.get('korean')[0]
+  ])
 
-  const mathOnly = collectReviewQuestions(banks, solved, 'math')
+  const mathOnly = collectReviewQuestions(banks, solved, 'math', legacyBanks)
   assert.deepEqual(mathOnly.map(r => r.question.id), ['mat-006', 'mat-005', 'mat-004'])
 
   const snapshot = allReview.map(r => r.question.id)
@@ -170,3 +179,54 @@ test('review collection orders newest solved questions first, filters by subject
   assert.deepEqual(allReview.map(r => r.question.id), snapshot)
 })
 
+
+test('active banks use fresh IDs and built-in questions match the active bank', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { houses, questionKey, drawQuizQuestions, quizUnitGroups } = await import('./learning.mjs')
+  const load = name => JSON.parse(readFileSync(new URL('./questions/' + name + '.json', import.meta.url), 'utf8'))
+
+  for (const house of houses) {
+    const active = load(house.id)
+    const legacy = load(house.id + '-legacy')
+    const legacyIds = new Set(legacy.map(questionKey))
+    const activeIds = new Set(active.map(item => item.id))
+    assert.equal(active.length, 60)
+    assert.equal(activeIds.size, 60)
+    assert.ok(active.every(item => item.id && !legacyIds.has(item.id) && item.unit?.trim()))
+    const expectedStages = house.id === 'english'
+      ? [['grade-3-sem1-preview', 60]]
+      : [['grade-2-sem2-review', 30], ['grade-3-sem1-preview', 30]]
+    assert.deepEqual(quizUnitGroups(active).map(([stage]) => [
+      stage, active.filter(item => item.stage === stage).length
+    ]), expectedStages)
+    assert.equal(drawQuizQuestions(active, legacyIds).remainingCount, 55)
+
+    const activeById = new Map(active.map(item => [item.id, item]))
+    for (const fallback of house.questions) {
+      assert.deepEqual(fallback, activeById.get(fallback.id))
+    }
+  }
+})
+
+test('unit draws share mixed-mode history and stop when the unit is exhausted', async () => {
+  const { drawQuizQuestions, quizUnitGroups, quizUnitPool } = await import('./learning.mjs')
+  const review = 'grade-2-sem2-review'
+  const preview = 'grade-3-sem1-preview'
+  const unit = '길이'
+  const pool = [
+    { id: 'first', stage: review, unit },
+    { id: 'second', stage: review, unit },
+    { id: 'another-unit', stage: review, unit: '시각' },
+    { id: 'another-stage', stage: preview, unit }
+  ]
+
+  assert.deepEqual(quizUnitGroups(pool), [[review, new Set([unit, '시각'])], [preview, new Set([unit])]])
+  assert.equal(quizUnitPool(pool), pool)
+  const selectedUnit = quizUnitPool(pool, { stage: review, unit })
+  const used = new Set(['first'])
+  assert.deepEqual(drawQuizQuestions(selectedUnit, used), { selected: [pool[1]], remainingCount: 0 })
+  used.add('second')
+  assert.deepEqual(drawQuizQuestions(selectedUnit, used), { selected: [], remainingCount: 0 })
+  assert.deepEqual(new Set(drawQuizQuestions(pool, used).selected), new Set(pool.slice(2)))
+  assert.deepEqual([...used], ['first', 'second'])
+})

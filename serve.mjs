@@ -7,6 +7,7 @@ const files = new Map([
   ['/style.css', ['style.css', 'text/css']],
   ['/game.mjs', ['game.mjs', 'text/javascript']],
   ['/learning.mjs', ['learning.mjs', 'text/javascript']],
+  ['/question-fallbacks.mjs', ['question-fallbacks.mjs', 'text/javascript']],
   ['/art.mjs', ['art.mjs', 'text/javascript']],
   ['/character-sprites.mjs', ['character-sprites.mjs', 'text/javascript']],
   ['/pixelbolt-art.mjs', ['pixelbolt-art.mjs', 'text/javascript']],

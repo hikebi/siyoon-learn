@@ -15,6 +15,8 @@ import {
   nearbyHomeZone,
   nearbyHouse,
   questionKey,
+  quizUnitGroups,
+  quizUnitPool,
   spawn,
   startQuiz,
   viewToWorld,
@@ -83,6 +85,10 @@ const arrowKey = {
   w: 'up', W: 'up', s: 'down', S: 'down', a: 'left', A: 'left', d: 'right', D: 'right'
 }
 const icons = { korean: '가', english: 'A', math: '+' }
+const quizStageLabels = {
+  'grade-2-sem2-review': '2학년 2학기 복습',
+  'grade-3-sem1-preview': '3학년 1학기 예습'
+}
 const colors = { korean: ['#f7dce0', '#823d52'], english: ['#dceafa', '#315980'], math: ['#f9e7c9', '#7c491f'] }
 const starKey = id => 'siyoon-learn-star:' + id
 const usedQuestionsKey = id => 'siyoon-learn-used-questions:' + id
@@ -102,6 +108,7 @@ let facing = 'down'
 let door
 let homeZone
 let quiz
+let unitMenuHouse
 let transition = null
 let lastEnteredSubject = null
 let lastFrame = 0
@@ -111,6 +118,7 @@ const completed = loadStars()
 const usedQuestions = loadAllUsedQuestions()
 const solvedQuestions = loadAllSolvedQuestions()
 const questionBanks = new Map(houses.map(house => [house.id, house.questions]))
+const legacyQuestionBanks = new Map()
 let appearance = loadAppearance()
 let wardrobeKind = 'hair'
 let reviewSubject = 'all'
@@ -157,8 +165,13 @@ function markQuestionUsed(houseId, item) {
 
 function loadSolvedQuestions(houseId) {
   try {
-    const raw = localStorage.getItem(solvedQuestionsKey(houseId))
-    if (raw === null) return new Set(usedQuestions.get(houseId) ?? [])
+    const key = solvedQuestionsKey(houseId)
+    const raw = localStorage.getItem(key)
+    if (raw === null) {
+      const legacySolved = new Set(usedQuestions.get(houseId) ?? [])
+      localStorage.setItem(key, JSON.stringify([...legacySolved]))
+      return legacySolved
+    }
     const parsed = JSON.parse(raw)
     return new Set(Array.isArray(parsed) ? parsed : [])
   } catch {
@@ -192,23 +205,34 @@ function markQuestionSolved(houseId, item) {
   }
 }
 
+async function fetchQuestionBank(bankId, target, houseId) {
+  try {
+    const response = await fetch('/questions/' + bankId + '.json', { cache: 'no-cache' })
+    if (!response.ok) return
+    const data = await response.json()
+    if (Array.isArray(data) && data.length > 0) target.set(houseId, data)
+  } catch {
+    // Built-in questions remain available if a bank cannot be loaded.
+  }
+}
+
 async function loadQuestionBanks() {
-  const bundled = typeof window !== 'undefined' ? window.__QUESTION_BANKS__ : null
-  await Promise.all(houses.map(async house => {
-    if (bundled && Array.isArray(bundled[house.id]) && bundled[house.id].length > 0) {
-      questionBanks.set(house.id, bundled[house.id])
-      return
-    }
-    try {
-      const response = await fetch('/questions/' + house.id + '.json', { cache: 'no-cache' })
-      if (!response.ok) return
-      const data = await response.json()
-      if (Array.isArray(data) && data.length > 0) questionBanks.set(house.id, data)
-    } catch {
-      // Keep the built-in 5 fallback questions if JSON fetch fails.
-    }
-  }))
+  const bundled = window.__QUESTION_BANKS__
+  const pending = houses.flatMap(house => {
+    const active = bundled?.[house.id]
+    if (Array.isArray(active) && active.length > 0) questionBanks.set(house.id, active)
+    const legacy = fetchQuestionBank(house.id + '-legacy', legacyQuestionBanks, house.id)
+    return Array.isArray(active) && active.length > 0
+      ? [legacy]
+      : [legacy, fetchQuestionBank(house.id, questionBanks, house.id)]
+  })
+  await Promise.all(pending)
   if (reviewDialog.open) renderReview()
+  if (room.open && unitMenuHouse) showQuizUnits(unitMenuHouse)
+}
+
+function reviewQuestions(subject = 'all') {
+  return collectReviewQuestions(questionBanks, solvedQuestions, subject, legacyQuestionBanks)
 }
 
 function loadAppearance() {
@@ -838,16 +862,60 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) clearInput()
 })
 
-function startHouseQuiz(targetHouse) {
-  const pool = questionBanks.get(targetHouse.id) ?? targetHouse.questions
+function houseQuestionPool(house, selection) {
+  return quizUnitPool(questionBanks.get(house.id) ?? house.questions, selection)
+}
+
+function focusQuizHeading() {
+  room.scrollTop = 0
+  quizPanel.querySelector('h3')?.focus({ preventScroll: true })
+}
+
+function showQuizUnits(house) {
+  unitMenuHouse = house
+  quiz = null
+  const menu = element('div', 'quiz-units')
+  const title = element('h3', '', '풀고 싶은 단원을 골라요')
+  title.tabIndex = -1
+
+  const makeChoice = (label, selection) => {
+    const button = element('button', 'quiz-unit', label)
+    button.type = 'button'
+    button.addEventListener('click', () => startHouseQuiz(house, selection))
+    return button
+  }
+  menu.append(title, makeChoice('단원 섞어서 풀기'))
+  for (const [stage, units] of quizUnitGroups(houseQuestionPool(house))) {
+    const section = element('section', 'quiz-stage')
+    const label = house.id === 'english' ? '3학년 영어 첫걸음' : quizStageLabels[stage]
+    const choices = element('div', 'quiz-unit-choices')
+    for (const unit of units) choices.append(makeChoice(unit, { stage, unit }))
+    section.append(element('h4', '', label), choices)
+    menu.append(section)
+  }
+  quizPanel.replaceChildren(menu)
+  if (room.open) focusQuizHeading()
+}
+
+function unitMenuButton(house) {
+  const button = element('button', 'exit', '단원 다시 고르기')
+  button.type = 'button'
+  button.addEventListener('click', () => showQuizUnits(house))
+  return button
+}
+
+function startHouseQuiz(targetHouse, selection) {
+  unitMenuHouse = null
+  const pool = houseQuestionPool(targetHouse, selection)
   const seen = usedQuestions.get(targetHouse.id) ?? new Set()
   const { selected } = drawQuizQuestions(pool, seen, 5)
-  quiz = startQuiz(targetHouse, selected)
+  quiz = { ...startQuiz(targetHouse, selected), selection }
   if (selected.length === 0) {
-    showAllSolved(targetHouse, pool.length)
+    showAllSolved(targetHouse, pool.length, selection)
   } else {
     renderQuiz()
   }
+  focusQuizHeading()
 }
 
 function openSubjectRoom(targetHouse) {
@@ -857,28 +925,33 @@ function openSubjectRoom(targetHouse) {
   room.style.setProperty('--subject-bg', colors[targetHouse.id][0])
   room.style.setProperty('--subject-ink', colors[targetHouse.id][1])
   drawInterior(byId('interior').getContext('2d'), targetHouse, appearance)
-  startHouseQuiz(targetHouse)
+  showQuizUnits(targetHouse)
   room.showModal()
-  ;(quizPanel.querySelector('.question') ?? quizPanel.querySelector('h3'))?.focus()
+  focusQuizHeading()
 }
 
-function showAllSolved(house, totalCount) {
+function showAllSolved(house, totalCount, selection) {
   const reward = element('div', 'reward')
-  const title = element('h3', '', '모든 문제를 다 풀었어요!')
+  const title = element('h3', '', '남은 새 문제가 없어요')
   title.tabIndex = -1
-  const message = element('p', '', house.name + '의 ' + totalCount + '문제를 모두 완료했어요. 한 번 출제된 문제는 다시 나오지 않아요.')
+  const message = element('p', '', selection
+    ? selection.unit + ' 단원의 문제를 모두 만나 봤어요.'
+    : house.name + '의 ' + totalCount + '문제를 모두 만나 봤어요.')
   const back = element('button', 'return', '마을로 돌아가기')
   back.type = 'button'
   back.addEventListener('click', () => room.close())
-  const reset = element('button', 'exit', '문제 기록 초기화하고 다시 풀기')
-  reset.type = 'button'
-  reset.addEventListener('click', () => {
-    usedQuestions.set(house.id, new Set())
-    saveUsedQuestions(house.id)
-    startHouseQuiz(house)
-    quizPanel.querySelector('.question')?.focus()
-  })
-  reward.append(star(), title, message, back, reset)
+  reward.append(star(), title, message, back, unitMenuButton(house))
+
+  if (!selection) {
+    const reset = element('button', 'exit', '문제 기록 초기화하고 다시 풀기')
+    reset.type = 'button'
+    reset.addEventListener('click', () => {
+      usedQuestions.set(house.id, new Set())
+      saveUsedQuestions(house.id)
+      startHouseQuiz(house)
+    })
+    reward.append(reset)
+  }
   quizPanel.replaceChildren(reward)
 }
 
@@ -946,7 +1019,7 @@ function showReward() {
     // The current play session still works if browser storage is unavailable.
   }
   updateProgress()
-  const pool = questionBanks.get(quiz.house.id) ?? quiz.house.questions
+  const pool = houseQuestionPool(quiz.house, quiz.selection)
   const seen = usedQuestions.get(quiz.house.id) ?? new Set()
   const remaining = pool.filter(item => !seen.has(questionKey(item))).length
   const reward = element('div', 'reward')
@@ -955,15 +1028,16 @@ function showReward() {
   const message = completed.size === houses.length
     ? '세 집의 별을 모두 모았어요. 모험 완료!'
     : quiz.house.name + '의 문제를 모두 풀었어요.'
+  const scope = quiz.selection?.unit ?? quiz.house.name
   const remainingText = remaining > 0
-    ? '남은 새 문제 ' + remaining + '개'
-    : quiz.house.name + '의 ' + pool.length + '문제를 모두 완료했어요!'
+    ? scope + '에서 남은 새 문제 ' + remaining + '개'
+    : scope + '의 ' + pool.length + '문제를 모두 만나 봤어요!'
   const back = element('button', 'return', '마을로 돌아가기')
   back.type = 'button'
   back.addEventListener('click', () => room.close())
   reward.append(star(), title, element('p', '', message), element('p', '', remainingText))
   if (!alreadyDone) reward.append(element('p', '', '옷장에 새 머리와 복장이 열렸어요!'))
-  reward.append(back)
+  reward.append(back, unitMenuButton(quiz.house))
   quizPanel.replaceChildren(reward)
   title.focus()
 }
@@ -979,7 +1053,7 @@ function openReview(returnTarget = entrance) {
 }
 
 function startReviewQuiz() {
-  const items = collectReviewQuestions(questionBanks, solvedQuestions, reviewSubject)
+  const items = reviewQuestions(reviewSubject)
   if (items.length === 0) return
   const selected = drawReviewQuizQuestions(items, 5)
   reviewQuiz = {
@@ -993,20 +1067,19 @@ function startReviewQuiz() {
 }
 
 function renderReview() {
-  const totalSolved = collectReviewQuestions(questionBanks, solvedQuestions, 'all').length
-  const totalPool = houses.reduce((sum, house) => sum + (questionBanks.get(house.id) ?? house.questions).length, 0)
-  byId('review-summary').textContent = '지금까지 푼 문제 ' + totalSolved + ' / ' + totalPool + '개 · 배운 내용을 다시 살펴봐요!'
+  const totalSolved = reviewQuestions().length
+  byId('review-summary').textContent = '지금까지 푼 문제 ' + totalSolved + '개 · 배운 내용을 다시 살펴봐요!'
 
   const subjectButtons = [...reviewDialog.querySelectorAll('[data-review-subject]')]
   for (const button of subjectButtons) {
     const subject = button.dataset.reviewSubject
-    const count = collectReviewQuestions(questionBanks, solvedQuestions, subject).length
+    const count = reviewQuestions(subject).length
     const baseLabel = subject === 'all' ? '전체' : houses.find(h => h.id === subject)?.label ?? subject
     button.textContent = baseLabel + ' (' + count + ')'
     button.setAttribute('aria-pressed', reviewSubject === subject)
   }
 
-  const items = collectReviewQuestions(questionBanks, solvedQuestions, reviewSubject)
+  const items = reviewQuestions(reviewSubject)
   const startQuizBtn = byId('start-review-quiz')
   startQuizBtn.hidden = Boolean(reviewQuiz)
   startQuizBtn.disabled = items.length === 0
@@ -1186,6 +1259,7 @@ leaveHomeButton.addEventListener('click', startExitHome)
 world.addEventListener('click', handleWorldTap)
 byId('exit').addEventListener('click', () => room.close())
 room.addEventListener('close', () => {
+  unitMenuHouse = null
   clearInput()
   if (lastEnteredSubject) {
     const subjectHouse = lastEnteredSubject
@@ -1239,7 +1313,8 @@ for (const button of reviewFilters) {
 onArtReady(() => {
   updateGuideAvatar()
   if (wardrobe.open) renderWardrobe()
-  if (room.open && quiz?.house) drawInterior(byId('interior').getContext('2d'), quiz.house, appearance)
+  const currentHouse = unitMenuHouse ?? quiz?.house
+  if (room.open && currentHouse) drawInterior(byId('interior').getContext('2d'), currentHouse, appearance)
 })
 resizeWorld()
 if (typeof ResizeObserver === 'function' && world.parentElement) {
