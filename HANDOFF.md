@@ -56,6 +56,8 @@
 - `npm run build`로 게임 실행 파일과 `assets/`, `questions/`만 `dist/`에 모은다. `dist/`는 Git에서 제외한다.
 - 루트 `render.yaml`은 Render Static Site Blueprint 설정이다. 빌드 명령은 `npm run build`, 게시 폴더는 `dist`이며 서버·DB·환경 변수는 필요 없다.
 - 계정 연결과 실제 배포 여부는 별도로 확인한다. 절차와 저장 기록 관련 사항은 [Render 배포 안내](docs/RENDER.md)를 참고한다.
+- Render 서비스 `siyoon-learn`은 `deploy/render-static` 브랜치에서 자동 배포되며 주소는 `https://siyoon-learn.onrender.com`이다 (최초 Live 확인 완료).
+- 옷장 미리보기는 이미지 로딩 중 예전 32×32 캐릭터로 대체하지 않고 로딩 안내를 표시한다. 이미지 실패 시에도 안내를 표시하며 이미지 로드·실패 이벤트 모두 옷장을 갱신한다. 마을의 로딩 전 폴백은 유지한다.
 
 Node.js로 프로젝트 루트에서 실행한다. 게임 실행에는 npm 의존성 설치나 Pixelbolt 설치가 필요 없다.
 

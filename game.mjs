@@ -279,7 +279,7 @@ for (const zone of homeRoom.zones) {
 }
 
 function drawWardrobePortrait(canvas, selection) {
-  drawPortrait(canvas, selection)
+  drawPortrait(canvas, selection, { legacyFallback: false })
 }
 
 function resizeWorld() {
