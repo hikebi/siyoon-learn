@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node tools/build-static.mjs",
     "start": "node serve.mjs",
     "test": "node --test"
   }

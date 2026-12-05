@@ -23,7 +23,7 @@
 
 ## 현재 구현
 
-- 국어·영어·수학의 집에서는 `questions/`(과목별 60문항, 총 180문항)에서 미출제 문제를 랜덤으로 5개씩 뽑아 출제하며, 한 번 출제된 문제는 `siyoon-learn-used-questions:<houseId>`에 저장되어 다시 출제되지 않는다. 정답을 맞힌 문제는 `siyoon-learn-solved-questions:<houseId>`에 기록된다.
+- 국어·영어·수학의 집에서는 `questions/{korean,english,math}.json`(과목별 60문항, 총 180문항)에서 미출제 문제를 랜덤으로 5개씩 뽑는다. 출제 이력은 `siyoon-learn-used-questions:<houseId>`, 정답 이력은 `siyoon-learn-solved-questions:<houseId>`에 기록한다. 앞서 출제했던 180문항과 기존 ID는 `questions/*-legacy.json`에 보관하며, 맞힌 문항은 기존 ID로 복습할 수 있다.
 - 세 집을 처음 완료할 때마다 별을 하나 얻는다. 같은 집을 다시 풀어도 별이 중복 지급되지 않는다. 별은 총 3개이며, 아이템을 선택해도 차감되지 않는다.
 - 마을 남서쪽에 **시윤이의 집**(`assets/house-home.png`, `(162, 290)`)이 있으며, 집(공부 집 3채 + 시윤이의 집) 앞에서는 문이 열리고 빛나는 출입구로 걸어 들어가고 걸어 나오는 애니메이션 + 원형 아이리스 화면 전환이 재생된다.
 - **시윤이의 집 내부**(`280×196` 걸어 다닐 수 있는 실내 방): 왼쪽 **옷장**에서 머리·복장·안경을 꾸밀 수 있고(`방으로` 복귀), 오른쪽 **복습 책상**에서 지금까지 푼 문제를 과목별 카드(정답·풀이 펼치기)와 랜덤 5문제 **복습 퀴즈**(별·미출제 기록에 영향 없음)로 다시 복습할 수 있다. 아래쪽 **현관문**이나 상단 `마을로 나가기` 버튼으로 마을로 돌아간다.
@@ -50,6 +50,14 @@
 | `serve.mjs`, `game.test.mjs` | 개발용 HTTP 서버(`/assets/*.png`, `/questions/*.json` 정적 서빙 포함)와 핵심 기능 테스트 |
 
 ## 실행과 확인
+
+### Render 정적 사이트 배포 (2026-12-05 준비)
+
+- `npm run build`로 게임 실행 파일과 `assets/`, `questions/`만 `dist/`에 모은다. `dist/`는 Git에서 제외한다.
+- 루트 `render.yaml`은 Render Static Site Blueprint 설정이다. 빌드 명령은 `npm run build`, 게시 폴더는 `dist`이며 서버·DB·환경 변수는 필요 없다.
+- 계정 연결과 실제 배포 여부는 별도로 확인한다. 절차와 저장 기록 관련 사항은 [Render 배포 안내](docs/RENDER.md)를 참고한다.
+- Render 서비스 `siyoon-learn`은 `deploy/render-static` 브랜치에서 자동 배포되며 주소는 `https://siyoon-learn.onrender.com`이다 (최초 Live 확인 완료).
+- 옷장 미리보기는 이미지 로딩 중 예전 32×32 캐릭터로 대체하지 않고 로딩 안내를 표시한다. 이미지 실패 시에도 안내를 표시하며 이미지 로드·실패 이벤트 모두 옷장을 갱신한다. 마을의 로딩 전 폴백은 유지한다.
 
 Node.js로 프로젝트 루트에서 실행한다. 게임 실행에는 npm 의존성 설치나 Pixelbolt 설치가 필요 없다.
 
@@ -110,9 +118,24 @@ node tools/draw-pixelbolt.mjs /path/to/Pixelbolt /tmp/siyoon-pixelbolt-recipes
    - ② 나머지 11벌 복장(`raincoat`~`space`) 숏헤어 3×3 걷기 바디(`assets/walk-body-<outfit>.png`)를 생성해 `art.mjs`의 `WALK_BODY_OUTFITS`에 추가.
 2. **교실 퀴즈(`#room`) 및 옷장(`#wardrobe`) 모달 UI 파스텔 리뉴얼**: 복습 노트(`#review`)와 동일한 크림·우드 톤으로 통일.
 
+## 문제 출제
+
+| 과목 | 새 출제 범위 |
+| --- | --- |
+| 국어 | 초등 2학년 2학기 복습 30문항, 초등 3학년 1학기 예습 30문항 |
+| 수학 | 초등 2학년 2학기 복습 30문항, 초등 3학년 1학기 예습 30문항 |
+| 영어 | 초등 3학년 첫 영어 수업을 준비하는 입문 60문항 |
+
+[교육부 2022 개정 교육과정 고시](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0302)의 학년군별 성취기준을 참고해 범위를 잡고, 학기별 단원 배열은 EBS의 [국어 2-2](https://primary.ebs.co.kr/book/main/view?textbookId=TB1000013168), [국어 3-1](https://primary.ebs.co.kr/book/main/view?textbookId=TB1000012127), [수학 2-2](https://primary.ebs.co.kr/book/main/view?textbookId=TB1000013148), [수학 3-1](https://primary.ebs.co.kr/pleasure/course/view?courseId=100006149) 사례를 참고했다. 단원 순서는 교과서에 따라 다를 수 있다. 영어는 [EBS 초등 영어 프로그램의 3학년 과정 안내](https://primary.ebs.co.kr/customer/eventCompleteRecomment?bnnrMngId=10952)를 참고해 입문 범위를 잡았다. 발문, 지문, 보기, 힌트, 풀이는 게임에 맞게 새로 작성했다.
+
+- 각 과목의 집에서는 학기별 단원 중 하나를 선택하거나 모든 단원을 섞어 풀 수 있다. 어느 방식에서든 이미 출제한 문항은 공통으로 제외한다. 선택한 단원의 새 문항이 없으면 다른 단원을 고를 수 있다.
+- 문항의 `stage`는 학기별 묶음, `unit`은 교실에서 고르는 단원명, `topic`은 문항이 다루는 세부 학습 내용이다.
+- 기존 문항의 내용과 ID를 유지한다. 다른 문항으로 교체할 때는 새 ID를 부여해 과거 풀이 기록의 뜻이 바뀌지 않게 한다.
+- `question-fallbacks.mjs`의 과목별 5문항은 출제용 JSON에서 같은 ID와 내용으로 가져온다. JSON을 불러오지 못할 때 이 5문항을 출제하며, 이전에 기본 제공했던 문항은 기존 풀이 기록을 조회할 때 사용한다.
+
 ## 후속 작업에 참고할 현재 범위
 
 - 옷장 `안경` 탭은 추가되었으나, 눈 모양·표정 등 얼굴 부위를 바꾸는 선택 UI는 아직 없다.
-- 학습 콘텐츠는 `questions/*.json` 기준 과목별 60문제(총 180문제)이며, `learning.mjs`의 기본 5문제는 오프라인/페치 실패 폴백으로 유지된다. 별은 집별 첫 완료로 지급되는 진행 보상이다.
+- 별은 집별 첫 완료로 지급되는 진행 보상이다.
 - 별, 착용 설정, 출제·풀이 기록은 브라우저 `localStorage`에 있다. 로그인과 기기 간 게임 진행 동기화는 구현 범위에 포함되지 않았다.
 - 다음 에이전트는 사용자의 다음 요청을 기준으로 작업한다. 이 문서는 별도의 기능 추가나 배포 지시가 아니다.

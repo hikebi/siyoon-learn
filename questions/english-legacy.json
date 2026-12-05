@@ -1,0 +1,902 @@
+[
+  {
+    "id": "eng-001",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 A와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "e",
+      "i",
+      "a"
+    ],
+    "answer": "a",
+    "hint": "알파벳 순서에서 A의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 A와 소문자 a는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-002",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 B와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "b",
+      "p",
+      "d"
+    ],
+    "answer": "b",
+    "hint": "알파벳 순서에서 B의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 B와 소문자 b는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-003",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 C와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "s",
+      "c",
+      "o"
+    ],
+    "answer": "c",
+    "hint": "알파벳 순서에서 C의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 C와 소문자 c는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-004",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 D와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "d",
+      "b",
+      "p"
+    ],
+    "answer": "d",
+    "hint": "알파벳 순서에서 D의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 D와 소문자 d는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-005",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 E와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "a",
+      "f",
+      "e"
+    ],
+    "answer": "e",
+    "hint": "알파벳 순서에서 E의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 E와 소문자 e는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-006",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 G와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "g",
+      "q",
+      "j"
+    ],
+    "answer": "g",
+    "hint": "알파벳 순서에서 G의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 G와 소문자 g는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-007",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 H와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "n",
+      "m",
+      "h"
+    ],
+    "answer": "h",
+    "hint": "알파벳 순서에서 H의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 H와 소문자 h는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-008",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 M와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "w",
+      "n",
+      "m"
+    ],
+    "answer": "m",
+    "hint": "알파벳 순서에서 M의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 M와 소문자 m는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-009",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 P와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "b",
+      "q",
+      "p"
+    ],
+    "answer": "p",
+    "hint": "알파벳 순서에서 P의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 P와 소문자 p는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-010",
+    "stage": "grade-2-review",
+    "topic": "알파벳",
+    "difficulty": "basic",
+    "prompt": "대문자 R와 짝이 되는 소문자는 무엇인가요?",
+    "options": [
+      "r",
+      "n",
+      "l"
+    ],
+    "answer": "r",
+    "hint": "알파벳 순서에서 R의 이름을 소리 내어 말해 봐요.",
+    "explanation": "대문자 R와 소문자 r는 같은 알파벳이에요."
+  },
+  {
+    "id": "eng-011",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 apple와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "배",
+      "사과",
+      "바나나"
+    ],
+    "answer": "사과",
+    "hint": "한 입 베어 먹는 아삭한 과일이에요.",
+    "explanation": "apple는 “사과”라는 뜻이에요."
+  },
+  {
+    "id": "eng-012",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 dog와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "고양이",
+      "개",
+      "새"
+    ],
+    "answer": "개",
+    "hint": "“멍멍” 짖는 동물이에요.",
+    "explanation": "dog는 “개”라는 뜻이에요."
+  },
+  {
+    "id": "eng-013",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 cat와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "말",
+      "토끼",
+      "고양이"
+    ],
+    "answer": "고양이",
+    "hint": "“야옹” 하고 우는 동물이에요.",
+    "explanation": "cat는 “고양이”라는 뜻이에요."
+  },
+  {
+    "id": "eng-014",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 book와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "책",
+      "가방",
+      "연필"
+    ],
+    "answer": "책",
+    "hint": "장을 넘기며 읽어요.",
+    "explanation": "book는 “책”라는 뜻이에요."
+  },
+  {
+    "id": "eng-015",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 pen와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "펜",
+      "의자",
+      "공책"
+    ],
+    "answer": "펜",
+    "hint": "잉크로 글을 쓰는 물건이에요.",
+    "explanation": "pen는 “펜”라는 뜻이에요."
+  },
+  {
+    "id": "eng-016",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 bag와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "책상",
+      "모자",
+      "가방"
+    ],
+    "answer": "가방",
+    "hint": "책이나 물건을 담아 들고 다녀요.",
+    "explanation": "bag는 “가방”라는 뜻이에요."
+  },
+  {
+    "id": "eng-017",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 ball와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "공",
+      "신발",
+      "우산"
+    ],
+    "answer": "공",
+    "hint": "굴리거나 던지며 놀 수 있어요.",
+    "explanation": "ball는 “공”라는 뜻이에요."
+  },
+  {
+    "id": "eng-018",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 fish와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "나비",
+      "병아리",
+      "물고기"
+    ],
+    "answer": "물고기",
+    "hint": "물속에서 지느러미로 헤엄쳐요.",
+    "explanation": "fish는 “물고기”라는 뜻이에요."
+  },
+  {
+    "id": "eng-019",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 milk와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "우유",
+      "물",
+      "주스"
+    ],
+    "answer": "우유",
+    "hint": "젖소에게서 얻는 음료예요.",
+    "explanation": "milk는 “우유”라는 뜻이에요."
+  },
+  {
+    "id": "eng-020",
+    "stage": "grade-2-review",
+    "topic": "기초 단어",
+    "difficulty": "basic",
+    "prompt": "영어 낱말 hat와 뜻이 맞는 것은 무엇인가요?",
+    "options": [
+      "양말",
+      "바지",
+      "모자"
+    ],
+    "answer": "모자",
+    "hint": "머리에 쓰는 물건이에요.",
+    "explanation": "hat는 “모자”라는 뜻이에요."
+  },
+  {
+    "id": "eng-021",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "one에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": "1",
+    "hint": "수를 셀 때 맨 처음 말하는 수예요.",
+    "explanation": "one는 “1”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-022",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "two에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "2",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "hint": "양쪽 눈의 수와 같아요.",
+    "explanation": "two는 “2”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-023",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "three에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "3",
+    "hint": "삼각형의 꼭짓점 수예요.",
+    "explanation": "three는 “3”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-024",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "four에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": "4",
+    "hint": "사각형의 꼭짓점 수예요.",
+    "explanation": "four는 “4”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-025",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "five에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "6",
+      "2",
+      "5"
+    ],
+    "answer": "5",
+    "hint": "한 손의 손가락 수와 같아요.",
+    "explanation": "five는 “5”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-026",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "red에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "노란색",
+      "파란색",
+      "빨간색"
+    ],
+    "answer": "빨간색",
+    "hint": "딸기의 겉을 떠올려요.",
+    "explanation": "red는 “빨간색”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-027",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "blue에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "파란색",
+      "초록색",
+      "갈색"
+    ],
+    "answer": "파란색",
+    "hint": "맑은 날의 하늘을 떠올려요.",
+    "explanation": "blue는 “파란색”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-028",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "yellow에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "노란색",
+      "하얀색",
+      "검은색"
+    ],
+    "answer": "노란색",
+    "hint": "익은 바나나 껍질을 떠올려요.",
+    "explanation": "yellow는 “노란색”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-029",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "green에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "초록색",
+      "분홍색",
+      "보라색"
+    ],
+    "answer": "초록색",
+    "hint": "싱싱한 풀잎을 떠올려요.",
+    "explanation": "green는 “초록색”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-030",
+    "stage": "grade-2-review",
+    "topic": "수와 색깔",
+    "difficulty": "basic",
+    "prompt": "white에 해당하는 수 또는 색깔을 고르세요.",
+    "options": [
+      "검은색",
+      "하얀색",
+      "빨간색"
+    ],
+    "answer": "하얀색",
+    "hint": "갓 내린 눈의 빛깔을 떠올려요.",
+    "explanation": "white는 “하얀색”을 나타내는 말이에요."
+  },
+  {
+    "id": "eng-031",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "친구를 만나 “안녕!”이라고 인사하고 싶어요. 무엇이라고 할까요?",
+    "options": [
+      "Thank you!",
+      "Hello!",
+      "Goodbye!"
+    ],
+    "answer": "Hello!",
+    "hint": "만날 때 하는 인사를 골라요.",
+    "explanation": "Hello!는 만났을 때 “안녕!”이라고 하는 인사예요."
+  },
+  {
+    "id": "eng-032",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "친구와 헤어질 때 어떤 말을 할까요?",
+    "options": [
+      "I'm fine.",
+      "Good morning!",
+      "Goodbye!"
+    ],
+    "answer": "Goodbye!",
+    "hint": "이제 서로 다른 곳으로 가는 상황이에요.",
+    "explanation": "Goodbye!는 헤어질 때 하는 인사예요."
+  },
+  {
+    "id": "eng-033",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "아침에 선생님을 만나면 어떤 인사가 어울리나요?",
+    "options": [
+      "Good morning!",
+      "Good night!",
+      "Goodbye!"
+    ],
+    "answer": "Good morning!",
+    "hint": "morning은 ‘아침’이라는 뜻이에요.",
+    "explanation": "Good morning!은 아침에 만났을 때 하는 인사예요."
+  },
+  {
+    "id": "eng-034",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "가족이 잠자러 갈 때 어떤 말이 어울리나요?",
+    "options": [
+      "Good morning!",
+      "Good night!",
+      "Nice to meet you!"
+    ],
+    "answer": "Good night!",
+    "hint": "night는 ‘밤’이라는 뜻이에요.",
+    "explanation": "Good night!은 잠자러 가는 사람에게 “잘 자요!”라는 뜻으로 할 수 있어요."
+  },
+  {
+    "id": "eng-035",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "친구가 연필을 빌려줬어요. 고마움을 어떻게 말하나요?",
+    "options": [
+      "Thank you!",
+      "See you!",
+      "I'm sorry."
+    ],
+    "answer": "Thank you!",
+    "hint": "도움을 받았으니 고마운 마음을 전해요.",
+    "explanation": "Thank you!는 “고마워요!”라는 뜻이에요."
+  },
+  {
+    "id": "eng-036",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "실수로 친구의 발을 밟았어요. 어떤 말이 어울리나요?",
+    "options": [
+      "You're welcome.",
+      "I'm sorry.",
+      "I'm happy."
+    ],
+    "answer": "I'm sorry.",
+    "hint": "친구에게 미안한 마음을 말해요.",
+    "explanation": "I'm sorry.는 잘못했을 때 “미안해요.”라고 하는 표현이에요."
+  },
+  {
+    "id": "eng-037",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "친구가 “Thank you!”라고 했어요. “천만에요!”라고 답하려면?",
+    "options": [
+      "Good morning!",
+      "You're welcome!",
+      "What's your name?"
+    ],
+    "answer": "You're welcome!",
+    "hint": "고맙다는 말에 답하는 표현을 찾아요.",
+    "explanation": "You're welcome!은 감사를 받았을 때 “천만에요!”라고 답하는 말이에요."
+  },
+  {
+    "id": "eng-038",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "친구와 내일 다시 만날 때까지 헤어져요. “내일 봐!”는?",
+    "options": [
+      "See you tomorrow!",
+      "Good afternoon!",
+      "See you on Monday!"
+    ],
+    "answer": "See you tomorrow!",
+    "hint": "tomorrow는 ‘내일’이라는 뜻이에요.",
+    "explanation": "See you tomorrow!는 “내일 봐!”라는 인사예요."
+  },
+  {
+    "id": "eng-039",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "처음 만난 친구에게 “만나서 반가워!”라고 하려면?",
+    "options": [
+      "I'm tired.",
+      "Here you are.",
+      "Nice to meet you!"
+    ],
+    "answer": "Nice to meet you!",
+    "hint": "처음 만난 사람에게 건네는 말이에요.",
+    "explanation": "Nice to meet you!는 처음 만났을 때 “만나서 반가워요!”라는 표현이에요."
+  },
+  {
+    "id": "eng-040",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "인사와 예절",
+    "difficulty": "practice",
+    "prompt": "오후에 만났을 때 하는 인사는 어떤 말인가요?",
+    "options": [
+      "Good night!",
+      "Good afternoon!",
+      "Thank you!"
+    ],
+    "answer": "Good afternoon!",
+    "hint": "afternoon은 ‘오후’라는 뜻이에요.",
+    "explanation": "Good afternoon!은 오후에 만났을 때 하는 인사예요."
+  },
+  {
+    "id": "eng-041",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "친구의 이름을 알고 싶어요. 무엇이라고 물을까요?",
+    "options": [
+      "How are you?",
+      "What's your name?",
+      "What color is it?"
+    ],
+    "answer": "What's your name?",
+    "hint": "이름을 뜻하는 낱말은 name이에요.",
+    "explanation": "What's your name?은 “이름이 뭐니?”라는 질문이에요."
+  },
+  {
+    "id": "eng-042",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "“What's your name?”이라고 물었어요. 내 이름이 Mina일 때 어떻게 답할까요?",
+    "options": [
+      "I'm fine.",
+      "My name is Mina.",
+      "This is Mina."
+    ],
+    "answer": "My name is Mina.",
+    "hint": "“내 이름”은 my name이에요.",
+    "explanation": "My name is Mina.는 “내 이름은 미나야.”라는 뜻이에요."
+  },
+  {
+    "id": "eng-043",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "“나는 준이야.”라고 짧게 소개하려면?",
+    "options": [
+      "This is a pen.",
+      "You're Jun.",
+      "I'm Jun."
+    ],
+    "answer": "I'm Jun.",
+    "hint": "I'm은 ‘나는 …이야’라고 소개할 때 써요.",
+    "explanation": "I'm Jun.은 말하는 사람의 이름이 준이라는 뜻이에요."
+  },
+  {
+    "id": "eng-044",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "친구에게 오늘 기분이나 안부를 물어요. 무슨 말일까요?",
+    "options": [
+      "What's this?",
+      "Who is she?",
+      "How are you?"
+    ],
+    "answer": "How are you?",
+    "hint": "친구가 어떻게 지내는지 묻는 말이에요.",
+    "explanation": "How are you?는 “잘 지내니?”라는 안부 인사예요."
+  },
+  {
+    "id": "eng-045",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "“How are you?”에 “잘 지내.”라고 답하려면?",
+    "options": [
+      "I'm fine.",
+      "I'm sleepy.",
+      "I'm hungry."
+    ],
+    "answer": "I'm fine.",
+    "hint": "fine은 여기서 ‘좋은, 괜찮은’이라는 뜻이에요.",
+    "explanation": "I'm fine.은 안부에 “잘 지내요.”라고 답하는 표현이에요."
+  },
+  {
+    "id": "eng-046",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "즐거운 일이 생겨 “나는 기뻐.”라고 말해요.",
+    "options": [
+      "I'm sad.",
+      "I'm tired.",
+      "I'm happy."
+    ],
+    "answer": "I'm happy.",
+    "hint": "happy는 기쁜 마음을 나타내요.",
+    "explanation": "I'm happy.는 “나는 기뻐.”라는 뜻이에요."
+  },
+  {
+    "id": "eng-047",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "오래 뛰어서 “나는 피곤해.”라고 말하고 싶어요.",
+    "options": [
+      "I'm tired.",
+      "I'm happy.",
+      "I'm hungry."
+    ],
+    "answer": "I'm tired.",
+    "hint": "몸이 힘들고 쉬고 싶다는 표현이에요.",
+    "explanation": "tired는 ‘피곤한’이라는 뜻이므로 I'm tired.라고 해요."
+  },
+  {
+    "id": "eng-048",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "“I'm sad.”라는 말은 무슨 뜻인가요?",
+    "options": [
+      "나는 기뻐.",
+      "나는 슬퍼.",
+      "나는 배고파."
+    ],
+    "answer": "나는 슬퍼.",
+    "hint": "눈물이 날 때의 마음을 생각해요.",
+    "explanation": "sad는 ‘슬픈’이라는 뜻이에요."
+  },
+  {
+    "id": "eng-049",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "점심을 기다리며 “나는 배고파.”라고 말해요.",
+    "options": [
+      "I'm fine.",
+      "I'm hungry.",
+      "I'm sleepy."
+    ],
+    "answer": "I'm hungry.",
+    "hint": "음식을 먹고 싶은 상태예요.",
+    "explanation": "hungry는 배가 고프다는 뜻이에요."
+  },
+  {
+    "id": "eng-050",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "자기소개와 기분",
+    "difficulty": "practice",
+    "prompt": "새 친구에게 옆에 있는 민수를 소개해요. 어떤 말이 어울릴까요?",
+    "options": [
+      "My name is Minsu.",
+      "This is Minsu.",
+      "I'm Minsu."
+    ],
+    "answer": "This is Minsu.",
+    "hint": "내 이름이 아니라 함께 있는 친구를 소개해요.",
+    "explanation": "This is Minsu.는 “이 친구는 민수야.”라고 소개하는 말이에요."
+  },
+  {
+    "id": "eng-051",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "연필을 가리키며 영어로 “이건 연필이야.”라고 말하려면?",
+    "options": [
+      "It's a pencil.",
+      "It's a bag.",
+      "It's a desk."
+    ],
+    "answer": "It's a pencil.",
+    "hint": "글자를 쓰는 데 쓰고 지우개로 지울 수 있어요.",
+    "explanation": "pencil은 연필이고 It's a pencil.은 “이건 연필이야.”라는 뜻이에요."
+  },
+  {
+    "id": "eng-052",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "눈앞에 있는 물건이 무엇인지 물어요. 어떤 질문이 알맞나요?",
+    "options": [
+      "What's your name?",
+      "What's this?",
+      "How are you?"
+    ],
+    "answer": "What's this?",
+    "hint": "가까이에 있는 것은 this로 가리켜요.",
+    "explanation": "What's this?는 “이게 뭐야?”라는 질문이에요."
+  },
+  {
+    "id": "eng-053",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "“What's this?”라고 묻는데 손에 책이 있어요. 어떤 답이 맞나요?",
+    "options": [
+      "It's a pen.",
+      "It's a book.",
+      "It's a ball."
+    ],
+    "answer": "It's a book.",
+    "hint": "장을 넘겨 읽는 물건이에요.",
+    "explanation": "book은 책이라는 뜻이에요. It's a book.이라고 답할 수 있어요."
+  },
+  {
+    "id": "eng-054",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "공을 가리키며 “Is it a ball?”이라고 물었어요. 실제로 공이라면?",
+    "options": [
+      "No, it isn't.",
+      "Yes, I am.",
+      "Yes, it is."
+    ],
+    "answer": "Yes, it is.",
+    "hint": "질문에 나온 물건과 실제 물건을 비교해요.",
+    "explanation": "물건이 공일 때는 Yes, it is.라고 긍정해요."
+  },
+  {
+    "id": "eng-055",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "가방을 가리키며 “Is it a hat?”이라고 물었어요. 어떤 답이 맞나요?",
+    "options": [
+      "Yes, it is.",
+      "No, I'm not.",
+      "No, it isn't."
+    ],
+    "answer": "No, it isn't.",
+    "hint": "가방은 머리에 쓰는 물건과 달라요.",
+    "explanation": "가방은 hat이 아니므로 No, it isn't.라고 답해요."
+  },
+  {
+    "id": "eng-056",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "책의 색을 묻고 싶어요. 무엇이라고 할까요?",
+    "options": [
+      "How are you?",
+      "What's your name?",
+      "What color is it?"
+    ],
+    "answer": "What color is it?",
+    "hint": "color는 ‘색깔’이라는 뜻이에요.",
+    "explanation": "What color is it?은 “그것은 무슨 색이니?”라는 질문이에요."
+  },
+  {
+    "id": "eng-057",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "“무슨 색이야?”라는 질문을 받고 초록 연필의 색을 말해요.",
+    "options": [
+      "It's blue.",
+      "It's green.",
+      "It's yellow."
+    ],
+    "answer": "It's green.",
+    "hint": "풀잎에서 자주 보는 색이에요.",
+    "explanation": "green이 초록색이므로 It's green.이 맞아요."
+  },
+  {
+    "id": "eng-058",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "친구에게 자리를 알려 주며 “앉으세요.”라고 말하고 싶어요.",
+    "options": [
+      "Stand up, please.",
+      "Sit down, please.",
+      "Open your book, please."
+    ],
+    "answer": "Sit down, please.",
+    "hint": "의자에 앉는 동작을 떠올려요.",
+    "explanation": "Sit down, please.는 정중하게 앉아 달라는 말이에요."
+  },
+  {
+    "id": "eng-059",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "선생님이 “Open your book, please.”라고 했어요. 무엇을 하나요?",
+    "options": [
+      "책을 펴요.",
+      "책을 닫아요.",
+      "의자에서 일어나요."
+    ],
+    "answer": "책을 펴요.",
+    "hint": "open은 ‘열다’라는 뜻이에요.",
+    "explanation": "Open your book, please.는 책을 펴 달라는 말이에요."
+  },
+  {
+    "id": "eng-060",
+    "stage": "grade-3-semester-1-preview",
+    "topic": "주변 물건과 표현",
+    "difficulty": "practice",
+    "prompt": "친구에게 책을 건네면서 “여기 있어.”라고 말해요.",
+    "options": [
+      "Goodbye!",
+      "Here you are.",
+      "What's this?"
+    ],
+    "answer": "Here you are.",
+    "hint": "손에 든 물건을 상대에게 주는 상황이에요.",
+    "explanation": "Here you are.는 물건을 건네며 “여기 있어요.”라고 할 때 쓸 수 있어요."
+  }
+]

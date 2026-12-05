@@ -43,6 +43,7 @@ const glassesImages = new Map()
 const glassesSideImages = new Map()
 const villageImages = new Map()
 const artListeners = new Set()
+const failedImages = new WeakSet()
 let walkExplorerImg = null
 
 if (typeof Image !== 'undefined') {
@@ -52,6 +53,10 @@ if (typeof Image !== 'undefined') {
   const loadImage = path => {
     const img = new Image()
     img.addEventListener('load', notifyReady)
+    img.addEventListener('error', () => {
+      failedImages.add(img)
+      notifyReady()
+    })
     img.src = path
     return img
   }
@@ -91,6 +96,14 @@ export function onArtReady(listener) {
 }
 
 const isLoaded = img => Boolean(img && img.complete && img.naturalWidth > 0)
+
+function portraitBaseLayers(appearance) {
+  const hair = appearance?.hair ?? 'braids'
+  const outfit = appearance?.outfit ?? 'explorer'
+  return hair === 'braids'
+    ? [outfitImages.get(outfit)]
+    : [hairBackImages.get(hair), bodyImages.get(outfit), hairFrontImages.get(hair)]
+}
 
 function getHiResLayers(appearance) {
   const hair = appearance?.hair ?? 'braids'
@@ -831,13 +844,26 @@ export function playerFrame(walking, facing, time, appearance) {
   return canvas
 }
 
-export function drawPortrait(canvas, appearance) {
+export function drawPortrait(canvas, appearance, { legacyFallback = true } = {}) {
   const preview = canvas.getContext('2d')
   preview.imageSmoothingEnabled = false
   preview.clearRect(0, 0, canvas.width, canvas.height)
   const layers = getHiResLayers(appearance)
   if (layers) {
     for (const layer of layers) preview.drawImage(layer, 0, 0, canvas.width, canvas.height)
+    if (!legacyFallback) canvas.setAttribute('data-art-status', 'ready')
+    return
+  }
+  if (!legacyFallback) {
+    const failed = portraitBaseLayers(appearance).some(img => !img || failedImages.has(img))
+    preview.save()
+    preview.fillStyle = '#705268'
+    preview.font = `${Math.max(10, Math.round(canvas.width / 10))}px sans-serif`
+    preview.textAlign = 'center'
+    preview.textBaseline = 'middle'
+    preview.fillText(failed ? '이미지 로드 실패' : '불러오는 중…', canvas.width / 2, canvas.height / 2)
+    preview.restore()
+    canvas.setAttribute('data-art-status', failed ? 'error' : 'loading')
     return
   }
   preview.drawImage(playerFrame(false, 'down', 0, appearance), 0, 0, canvas.width, canvas.height)

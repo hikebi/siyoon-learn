@@ -1,38 +1,46 @@
+import { fallbackQuestions } from './question-fallbacks.mjs'
+
 const question = (prompt, options, answer, hint) => ({ prompt, options, answer, hint })
+
+const legacyFallbackQuestions = {
+  korean: [
+    question('“크다”의 반대말은 무엇일까요?', ['높다', '작다', '길다'], '작다', '손바닥에 쏙 들어가는 물건은 어떤가요?'),
+    question('빈칸에 들어갈 말은? “비가 와서 ___을 썼어요.”', ['우산', '안경', '장갑'], '우산', '비를 막아 주는 물건을 떠올려 보세요.'),
+    question('물어보는 문장 끝에 어울리는 기호는?', ['!', '.', '?'], '?', '“지금 몇 시야” 같은 문장을 소리 내어 읽어 보세요.'),
+    question('“사과”와 같은 종류의 낱말은 무엇일까요?', ['바나나', '연필', '구름'], '바나나', '둘 다 먹을 수 있는 과일이에요.'),
+    question('맞게 쓴 문장을 골라 보세요.', ['나는학교에가요.', '나는 학교에 가요.', '나 는학 교에가 요.'], '나는 학교에 가요.', '“나는”, “학교에”, “가요” 사이를 띄워 써요.')
+  ],
+  english: [
+    question('친구를 만났을 때 “안녕!”은 영어로?', ['Thank you', 'Hello', 'Good night'], 'Hello', 'H로 시작하는 인사말이에요.'),
+    question('“cat”은 어떤 동물일까요?', ['강아지', '토끼', '고양이'], '고양이', '“야옹” 하고 우는 동물이에요.'),
+    question('“사과”를 영어로 어떻게 쓸까요?', ['apple', 'ball', 'bird'], 'apple', 'A로 시작하는 과일 이름이에요.'),
+    question('“blue”는 어떤 색일까요?', ['노란색', '파란색', '초록색'], '파란색', '맑은 날의 하늘 색을 떠올려 보세요.'),
+    question('숫자 3은 영어로 무엇일까요?', ['two', 'five', 'three'], 'three', 'one, two 다음에 오는 수예요.')
+  ],
+  math: [
+    question('24 + 13 = ?', ['36', '37', '47'], '37', '십의 자리끼리, 일의 자리끼리 더해 보세요.'),
+    question('42 − 8 = ?', ['34', '36', '40'], '34', '42에서 2를 빼고, 한 번 더 6을 빼 보세요.'),
+    question('68, 86, 76 중에서 가장 큰 수는?', ['68', '76', '86'], '86', '십의 자리 숫자부터 비교해 보세요.'),
+    question('사탕 16개에 9개를 더하면 모두 몇 개일까요?', ['25개', '24개', '26개'], '25개', '16에 4를 더하면 20이에요. 이제 5를 더해 보세요.'),
+    question('십이 5개, 일이 3개인 수는 무엇일까요?', ['35', '50', '53'], '53', '50에 3을 더해 보세요.')
+  ]
+}
 
 export const houses = [
   {
     id: 'korean', label: '국어', name: '국어의 집', summary: '낱말과 문장',
     x: 115, y: 128, roof: '#e27181', shade: '#ae4f63', light: '#ffa3a1',
-    questions: [
-      question('“크다”의 반대말은 무엇일까요?', ['높다', '작다', '길다'], '작다', '손바닥에 쏙 들어가는 물건은 어떤가요?'),
-      question('빈칸에 들어갈 말은? “비가 와서 ___을 썼어요.”', ['우산', '안경', '장갑'], '우산', '비를 막아 주는 물건을 떠올려 보세요.'),
-      question('물어보는 문장 끝에 어울리는 기호는?', ['!', '.', '?'], '?', '“지금 몇 시야” 같은 문장을 소리 내어 읽어 보세요.'),
-      question('“사과”와 같은 종류의 낱말은 무엇일까요?', ['바나나', '연필', '구름'], '바나나', '둘 다 먹을 수 있는 과일이에요.'),
-      question('맞게 쓴 문장을 골라 보세요.', ['나는학교에가요.', '나는 학교에 가요.', '나 는학 교에가 요.'], '나는 학교에 가요.', '“나는”, “학교에”, “가요” 사이를 띄워 써요.')
-    ]
+    questions: fallbackQuestions.korean
   },
   {
     id: 'english', label: '영어', name: '영어의 집', summary: '인사와 기초 단어',
     x: 246, y: 106, roof: '#608dc6', shade: '#3f619c', light: '#90c7ee',
-    questions: [
-      question('친구를 만났을 때 “안녕!”은 영어로?', ['Thank you', 'Hello', 'Good night'], 'Hello', 'H로 시작하는 인사말이에요.'),
-      question('“cat”은 어떤 동물일까요?', ['강아지', '토끼', '고양이'], '고양이', '“야옹” 하고 우는 동물이에요.'),
-      question('“사과”를 영어로 어떻게 쓸까요?', ['apple', 'ball', 'bird'], 'apple', 'A로 시작하는 과일 이름이에요.'),
-      question('“blue”는 어떤 색일까요?', ['노란색', '파란색', '초록색'], '파란색', '맑은 날의 하늘 색을 떠올려 보세요.'),
-      question('숫자 3은 영어로 무엇일까요?', ['two', 'five', 'three'], 'three', 'one, two 다음에 오는 수예요.')
-    ]
+    questions: fallbackQuestions.english
   },
   {
     id: 'math', label: '수학', name: '수학의 집', summary: '덧셈과 뺄셈',
     x: 375, y: 134, roof: '#e49b49', shade: '#ae643d', light: '#fac777',
-    questions: [
-      question('24 + 13 = ?', ['36', '37', '47'], '37', '십의 자리끼리, 일의 자리끼리 더해 보세요.'),
-      question('42 − 8 = ?', ['34', '36', '40'], '34', '42에서 2를 빼고, 한 번 더 6을 빼 보세요.'),
-      question('68, 86, 76 중에서 가장 큰 수는?', ['68', '76', '86'], '86', '십의 자리 숫자부터 비교해 보세요.'),
-      question('사탕 16개에 9개를 더하면 모두 몇 개일까요?', ['25개', '24개', '26개'], '25개', '16에 4를 더하면 20이에요. 이제 5를 더해 보세요.'),
-      question('십이 5개, 일이 3개인 수는 무엇일까요?', ['35', '50', '53'], '53', '50에 3을 더해 보세요.')
-    ]
+    questions: fallbackQuestions.math
   }
 ]
 
@@ -202,6 +210,22 @@ export function questionKey(item) {
   return item?.id ?? item?.prompt ?? ''
 }
 
+export function quizUnitGroups(pool) {
+  const stages = new Map([
+    ['grade-2-sem2-review', new Set()],
+    ['grade-3-sem1-preview', new Set()]
+  ])
+  for (const { stage, unit } of pool) {
+    if (unit) stages.get(stage)?.add(unit)
+  }
+  return [...stages].filter(([, units]) => units.size > 0)
+}
+
+export function quizUnitPool(pool, selection) {
+  if (!selection) return pool
+  return pool.filter(item => item.stage === selection.stage && item.unit === selection.unit)
+}
+
 export function drawQuizQuestions(pool, usedIds = new Set(), count = 5, random = Math.random) {
   const seen = usedIds instanceof Set ? usedIds : new Set(usedIds)
   const unseen = pool.filter(item => !seen.has(questionKey(item)))
@@ -216,20 +240,19 @@ export function drawQuizQuestions(pool, usedIds = new Set(), count = 5, random =
   }
 }
 
-export function collectReviewQuestions(questionBanks, solvedMap, subject = 'all') {
-  const getBank = house => (questionBanks instanceof Map ? questionBanks.get(house.id) : questionBanks?.[house.id]) ?? house.questions
+export function collectReviewQuestions(questionBanks, solvedMap, subject = 'all', legacyBanks) {
+  const getBank = (banks, id) => banks instanceof Map ? banks.get(id) : banks?.[id]
   const getSolved = house => (solvedMap instanceof Map ? solvedMap.get(house.id) : solvedMap?.[house.id]) ?? []
   const targetHouses = subject === 'all' ? houses : houses.filter(house => house.id === subject)
   const items = []
   const deduped = new Set()
 
   for (const house of targetHouses) {
-    const bank = getBank(house)
     const byKey = new Map()
-    for (const q of bank) byKey.set(questionKey(q), q)
-    for (const q of house.questions) {
-      const k = questionKey(q)
-      if (!byKey.has(k)) byKey.set(k, q)
+    const bank = getBank(questionBanks, house.id) ?? house.questions
+    const legacy = getBank(legacyBanks, house.id) ?? []
+    for (const item of [...bank, ...legacy, ...legacyFallbackQuestions[house.id]]) {
+      byKey.set(questionKey(item), item)
     }
     const solvedList = [...getSolved(house)]
     for (let i = solvedList.length - 1; i >= 0; i--) {
